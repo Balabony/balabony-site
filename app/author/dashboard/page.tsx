@@ -589,7 +589,7 @@ export default async function AuthorDashboardPage() {
   // нижчі входять у кількість і середню оцінку, але без тексту, щоб різкий
   // коментар не прилітав авторові без редакції. Хто залишив відгук — не
   // показуємо ніколи.
-  type AuthorReview = { title: string; slug: string | null; rating: number; comment: string | null; created_at: string }
+  type AuthorReview = { title: string; slug: string | null; type: string | null; rating: number; comment: string | null; created_at: string }
   let myReviews: AuthorReview[] = []
   let reviewStats = { total: 0, avg: null as number | null }
   // 05.11.2026 (Богдан, після листа О. Трегубова): скільки відгуків лише з оцінкою —
@@ -607,7 +607,7 @@ export default async function AuthorDashboardPage() {
     const row = rs.rows[0] as { total: number; avg: number | null } | undefined
     reviewStats = { total: row?.total ?? 0, avg: row?.avg ?? null }
     const rv = await dbQuery(
-      `select c.title, c.slug, r.rating, r.comment, r.created_at
+      `select c.title, c.slug, c.type, r.rating, r.comment, r.created_at
          from reviews r
          join content c on c.id::text = r.content_id::text
         where c.author_id = $1
@@ -761,7 +761,7 @@ export default async function AuthorDashboardPage() {
                       {'★'.repeat(Math.max(0, Math.min(5, Math.round(r.rating))))}
                       <span style={{ color: '#9fb0c6' }}>
                         {' · '}
-                        {r.slug ? <a href={`/stories/${r.slug}`} style={{ color: '#9fb0c6' }}>«{r.title}»</a> : <>«{r.title}»</>}
+                        {r.slug ? <a href={workPath(r.type, r.slug)} style={{ color: '#9fb0c6' }}>«{r.title}»</a> : <>«{r.title}»</>}
                         {' · '}{new Date(r.created_at).toLocaleDateString('uk-UA')}
                       </span>
                     </div>
