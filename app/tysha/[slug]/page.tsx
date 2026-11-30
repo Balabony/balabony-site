@@ -20,6 +20,7 @@ import { toExcerpt, toPlainText } from '@/lib/plain-text'
 import ReaderSettings from '@/app/components/ReaderSettings'
 import EpisodeJsonLd from '@/app/components/EpisodeJsonLd'
 import ReviewButton from '@/app/components/ReviewButton'
+import CommentsSection from '@/app/components/CommentsSection'
 import FollowSeriesButton from '@/app/components/FollowSeriesButton'
 import BookmarkButton from '@/app/components/BookmarkButton'
 import ReaderActions from '@/app/components/ReaderActions'
@@ -503,6 +504,7 @@ export default async function TyshaEpisodePage({ params }: { params: Promise<{ s
             />
           )}
         />
+        {!locked && <CommentsSection contentId={ep.id} returnTo={`/tysha/${ep.slug}`} />}
       </div>
 
       {/* 6. Збір пошти — останнім, у розігрітого читача. */}

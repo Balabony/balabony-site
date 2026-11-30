@@ -28,6 +28,7 @@ import { getTeaserHtml } from '@/lib/episode-teaser'
 import ReaderSettings from '@/app/components/ReaderSettings'
 import EpisodeJsonLd from '@/app/components/EpisodeJsonLd'
 import ReviewButton from '@/app/components/ReviewButton'
+import CommentsSection from '@/app/components/CommentsSection'
 import FollowSeriesButton from '@/app/components/FollowSeriesButton'
 
 const GOLD      = '#ef9f27'
@@ -521,6 +522,9 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
           ) : undefined}
           share={<ShareButtons url={`https://balabony.com/episodes/${slug}`} title={episode.title} storyId={episode.id} season={episode.season_number} compact />}
         />
+
+        {/* Коментарі читачів (30.11.2026): видно всім, пишуть зареєстровані. */}
+        {!isLocked && <CommentsSection contentId={episode.id} returnTo={`/episodes/${episode.slug}`} />}
 
         {/* 4. Зміст сезону: увесь список під рукою, без повернення в каталог.
             Стоїть після переходу «наступна» навмисно — список із двадцяти

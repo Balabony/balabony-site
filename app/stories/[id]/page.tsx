@@ -8,6 +8,7 @@ import BookmarkButton from '@/app/components/BookmarkButton'
 import FollowAuthorButton from '@/app/components/FollowAuthorButton'
 import VoiceVoteButton from '@/app/components/VoiceVoteButton'
 import ReviewButton from '@/app/components/ReviewButton'
+import CommentsSection from '@/app/components/CommentsSection'
 import StoryReadTracker from '@/app/components/StoryReadTracker'
 import ReadingPosition from '@/app/components/ReadingPosition'
 import ReadingProgressBar from '@/app/components/ReadingProgressBar'
@@ -599,6 +600,9 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
           authorName={story.author_name ?? undefined}
           contentTitle={story.title}
         />
+
+        {/* Коментарі читачів (30.11.2026): видно всім, пишуть зареєстровані. */}
+        <CommentsSection contentId={story.id} returnTo={`/stories/${id}`} />
 
         {/* Збір пошти. Стоїть саме тут — після тексту й лайку, до опитування:
             читач із газети по QR потрапляє одразу сюди, і це єдина точка,
