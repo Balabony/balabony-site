@@ -14,6 +14,7 @@ import AuthorNewsletter from '@/app/components/AuthorNewsletter'
 import AuthorMessageForm from '@/app/components/AuthorMessageForm'
 import ContestCountdown from '@/app/components/ContestCountdown'
 import ContestIntent from '@/app/components/ContestIntent'
+import ContestSupportNote from '@/app/components/ContestSupportNote'
 import AuthorCoverUpload from '@/app/components/AuthorCoverUpload'
 import AuthorSeriesCovers from '@/app/components/AuthorSeriesCovers'
 import AuthorProfileEditor from '@/app/components/AuthorProfileEditor'
@@ -1214,6 +1215,9 @@ export default async function AuthorDashboardPage() {
         {/* Намір узяти участь. Стоїть ОДРАЗУ під анонсами: автор щойно
             побачив конкурси й строки — саме тут відповідь має сенс. */}
         <ContestIntent />
+
+        {/* 01.12.2026: заклик читати колег у «П'яти вечорах», до 08.12.2026 */}
+        <ContestSupportNote />
 
         {/* 18.09.2026, рішення Богдана: це пояснення — у кабінеті, а НЕ листом
             (листи йшли щодня, почалися відписки). Правило заліку — у
