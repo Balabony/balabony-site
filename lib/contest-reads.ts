@@ -72,6 +72,8 @@ export type PublicContestRow = {
   contest: string
   title: string
   author: string
+  /** slug першої серії — для посилання з таблиці (01.12.2026). Порожній, якщо не знайдено. */
+  slug: string
   /** Скільки серій цієї роботи вже вийшло на сайті. */
   episodes: number
   counted: number
@@ -169,10 +171,16 @@ const PUBLIC_SQL = `
      where content_status = 'published'
      group by entry_id
   )
-  select e.id::text                    as entry_id,
+  select e.id::text                    as "entryId",
          e.contest                     as contest,
          e.title                       as title,
          coalesce(e.author_name, '')   as author,
+         coalesce((select c2.slug
+                     from contest_episodes ep2
+                     join content c2 on c2.id = ep2.content_id
+                    where ep2.entry_id = e.id and ep2.content_id is not null
+                    order by ep2.ord
+                    limit 1), '')      as slug,
          l.episodes                    as episodes,
          coalesce(c.counted, 0)::int   as counted
     from contest_entries e
@@ -218,6 +226,7 @@ export async function publicCountedReads(): Promise<PublicContestRow[]> {
       contest:  String(r.contest || ''),
       title:    String(r.title || 'Без назви'),
       author:   String(r.author || ''),
+      slug:     String(r.slug || ''),
       episodes: Number(r.episodes) || 0,
       counted:  Number(r.counted) || 0,
     }))

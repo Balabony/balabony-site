@@ -21,6 +21,7 @@ type Row = {
   contest: string
   title: string
   author: string
+  slug?: string
   episodes: number
   counted: number
 }
@@ -128,7 +129,13 @@ export default function ContestReads({
           >
             <span style={{ minWidth: 0 }}>
               <strong style={{ display: 'block', fontSize: 15, color: colors.title, fontWeight: 700 }}>
-                {r.title}
+                {r.slug ? (
+                  <a href={`/stories/${r.slug}`} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                    {r.title}
+                  </a>
+                ) : (
+                  r.title
+                )}
               </strong>
               <span style={{ fontSize: 13, color: colors.body, opacity: 0.8 }}>
                 {r.author}
