@@ -10,8 +10,8 @@ export default function TelegramStrip({ where }: { where: 'verkh' | 'nyz' }) {
     <aside
       aria-label="Telegram-канал Балабонів"
       style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '.75rem', flexWrap: 'wrap',
-        background: '#14253B', color: '#FFF8EE', padding: '.4rem 1rem', fontSize: '.9rem',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '.5rem', flexWrap: 'wrap',
+        background: '#14253B', color: '#FFF8EE', padding: '.15rem .75rem', fontSize: '.78rem',
         fontFamily: "'Montserrat', Arial, sans-serif", borderBottom: '1px solid rgba(239,159,39,.3)',
       }}
     >
@@ -20,7 +20,7 @@ export default function TelegramStrip({ where }: { where: 'verkh' | 'nyz' }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ color: '#14253B', background: '#EF9F27', borderRadius: 999, padding: '.15rem .8rem', fontWeight: 700, textDecoration: 'none' }}
+        style={{ color: '#14253B', background: '#EF9F27', borderRadius: 999, padding: '0 .6rem', fontSize: '.75rem', fontWeight: 700, textDecoration: 'none' }}
       >
         Підписатися
       </a>
