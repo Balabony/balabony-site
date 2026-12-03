@@ -1,0 +1,163 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { dbQuery } from '@/lib/db'
+
+/**
+ * Автопублікація нових творів у Telegram-канал @balabony.
+ *
+ * Що робить: кожні 30 хвилин (07:00–18:00 за Києвом) бере щойно опубліковані твори
+ * (status = 'published', вийшли не більше 6 годин тому), яких ще не було в каналі,
+ * і публікує пост: назва, автор, короткий опис, обкладинка, посилання.
+ * У п'ятницю після 16:30 за Києвом додає пост «Нове за тиждень».
+ *
+ * Обмеження, щоб не засмітити канал: до 3 постів за запуск і до 12 за добу.
+ * Твори з позначкою is_adult у канал не йдуть. Тексту твору в пості немає: лише опис і посилання.
+ *
+ * Потрібні змінні Vercel (окремий бот від @BotFather, адмін каналу):
+ *   TELEGRAM_CHANNEL_BOT_TOKEN — токен бота (не плутати з TELEGRAM_BOT_TOKEN, це сповіщення адміну);
+ *   TELEGRAM_CHANNEL_ID — необов'язково, типово @balabony.
+ * Без токена роут нічого не робить.
+ *
+ * Облік: таблиця tg_channel_posted (slug), створюється тут сама, з увімкненим RLS.
+ */
+
+export const dynamic = 'force-dynamic'
+export const maxDuration = 60
+
+const SITE = 'https://balabony.com'
+const PER_RUN = 3
+const PER_DAY = 12
+const MAX_AGE_HOURS = 6
+
+function authorized(req: NextRequest): boolean {
+  const secret = process.env.CRON_SECRET
+  if (secret && req.headers.get('authorization') === `Bearer ${secret}`) return true
+  if (!secret && (req.headers.get('user-agent') ?? '').startsWith('vercel-cron/')) return true
+  const pass = process.env.ADMIN_PASSWORD
+  if (pass && req.cookies.get('admin_session')?.value === pass) return true
+  return false
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const cut = (s: string, n: number) => {
+  const t = s.replace(/\s+/g, ' ').trim()
+  if (t.length <= n) return t
+  const head = t.slice(0, n)
+  return head.slice(0, Math.max(head.lastIndexOf(' '), n * 0.6)).replace(/[,;:.\s]+$/, '') + '…'
+}
+const utm = (path: string, campaign: string) => `${SITE}${path}?utm_source=telegram&utm_medium=channel&utm_campaign=${campaign}`
+
+type Row = {
+  slug: string
+  title: string
+  description: string | null
+  cover_url: string | null
+  author_name: string | null
+  type: 'story' | 'episode'
+  series_name: string | null
+}
+
+const urlOf = (r: Row) => utm(`/${r.type === 'episode' ? 'episodes' : 'stories'}/${r.slug}`, 'novyi-tvir')
+
+async function call(token: string, method: string, body: unknown) {
+  return fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+}
+
+async function post(token: string, chat: string, r: Row): Promise<boolean> {
+  const lines = [`<b>${esc(r.title)}</b>`]
+  if (r.type === 'episode' && r.series_name) lines.push(`Серіал «${esc(r.series_name)}»`)
+  else if (r.author_name) lines.push(`Автор: ${esc(r.author_name)}`)
+  if (r.description) lines.push('', esc(cut(r.description, 350)))
+  lines.push('', `Читати й слухати: ${urlOf(r)}`)
+  const text = lines.join('\n')
+  const markup = { inline_keyboard: [[{ text: 'Читати на Балабонах', url: urlOf(r) }]] }
+  if (r.cover_url && /^https:\/\//.test(r.cover_url)) {
+    const p = await call(token, 'sendPhoto', { chat_id: chat, photo: r.cover_url, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
+    if (p.ok) return true
+  }
+  const m = await call(token, 'sendMessage', { chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', reply_markup: markup, link_preview_options: { is_disabled: true } })
+  return m.ok
+}
+
+export async function GET(req: NextRequest) {
+  if (!authorized(req)) return NextResponse.json({ error: 'forbidden' }, { status: 403 })
+  const token = process.env.TELEGRAM_CHANNEL_BOT_TOKEN
+  const chat = process.env.TELEGRAM_CHANNEL_ID || '@balabony'
+  if (!token) return NextResponse.json({ ok: true, sent: 0, reason: 'not-configured' })
+
+  try {
+    await dbQuery(`create table if not exists tg_channel_posted (slug text primary key, posted_at timestamptz not null default now())`)
+    await dbQuery(`alter table tg_channel_posted enable row level security`)
+
+    const day = await dbQuery(`select count(*)::int as n from tg_channel_posted where posted_at > now() - interval '24 hours' and slug not like 'week:%'`)
+    const left = Math.min(PER_RUN, PER_DAY - (day.rows[0].n as number))
+
+    let sent = 0
+    const failed: string[] = []
+    if (left > 0) {
+      const due = await dbQuery(
+        `select slug, title, description, cover_url, author_name, type::text as type, series_name
+           from content c
+          where status = 'published'
+            and published_at is not null
+            and published_at <= now()
+            and published_at > now() - make_interval(hours => $1)
+            and coalesce(is_adult, false) = false
+            and not exists (select 1 from tg_channel_posted p where p.slug = c.slug)
+          order by published_at
+          limit $2`,
+        [MAX_AGE_HOURS, left],
+      )
+      for (const r of due.rows as Row[]) {
+        const ins = await dbQuery(`insert into tg_channel_posted (slug) values ($1) on conflict do nothing returning slug`, [r.slug])
+        if (!ins.rowCount) continue
+        if (await post(token, chat, r)) {
+          sent++
+          await new Promise((res) => setTimeout(res, 1200))
+        } else {
+          failed.push(r.slug)
+          await dbQuery(`delete from tg_channel_posted where slug = $1`, [r.slug])
+        }
+      }
+    }
+
+    // П'ятниця з 16:30 за Києвом: «Нове за тиждень» (раз на тиждень).
+    let week = false
+    const k = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hourCycle: 'h23', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date())
+    const g = (t: string) => k.find((x) => x.type === t)?.value ?? ''
+    if (failed.length === 0 && g('weekday') === 'Fri' && Number(g('hour')) * 60 + Number(g('minute')) >= 16 * 60 + 30) {
+      const key = `week:${g('year')}-${g('month')}-${g('day')}`
+      const ins = await dbQuery(`insert into tg_channel_posted (slug) values ($1) on conflict do nothing returning slug`, [key])
+      if (ins.rowCount) {
+        const top = await dbQuery(
+          `select slug, title, type::text as type
+             from content
+            where status = 'published' and published_at > now() - interval '7 days' and published_at <= now()
+              and coalesce(is_adult, false) = false
+            order by published_at desc
+            limit 5`,
+        )
+        const rows = top.rows as { slug: string; title: string; type: string }[]
+        if (rows.length >= 3) {
+          const list = rows.map((r, i) => `${i + 1}. <a href="${utm(`/${r.type === 'episode' ? 'episodes' : 'stories'}/${r.slug}`, 'tyzhden')}">${esc(r.title)}</a>`).join('\n\n')
+          const res = await call(token, 'sendMessage', {
+            chat_id: chat,
+            text: `<b>Нове за тиждень на Балабонах</b>\n\n${list}\n\nЧитати й слухати: ${utm('/', 'tyzhden')}`,
+            parse_mode: 'HTML',
+            link_preview_options: { is_disabled: true },
+          })
+          week = res.ok
+        }
+        if (!week) await dbQuery(`delete from tg_channel_posted where slug = $1`, [key])
+      }
+    }
+
+    return NextResponse.json({ ok: failed.length === 0, sent, failed, week })
+  } catch (e) {
+    console.error('[cron/telegram-channel]', (e as Error)?.message)
+    return NextResponse.json({ ok: false, error: 'error' }, { status: 500 })
+  }
+}
