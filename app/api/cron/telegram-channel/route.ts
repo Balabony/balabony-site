@@ -167,6 +167,31 @@ export async function GET(req: NextRequest) {
       }
     }
 
+    // 2б) Нагадування за день до закінчення прийому заявок (раз на конкурс), 11:00–19:00 за Києвом.
+    if (failed.length === 0 && hour >= 11 && hour < 19) {
+      const tomorrow = new Date(Date.now() + 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Kyiv' })
+      for (const c of CONTESTS) {
+        if (!isOpen(c) || c.closesAt !== tomorrow) continue
+        const key = `contest:${c.id}:end:${c.closesAt}`
+        if (!(await claim(key))) continue
+        const url = utm(`/konkursy/${c.id}`, 'konkurs-final')
+        const text = [
+          `<b>Завтра останній день прийому заявок: ${esc(c.name.replace(/[«»]/g, ''))}</b>`,
+          '',
+          esc(c.tagline),
+          '',
+          `Умови й подача: ${url}`,
+        ].join('\n')
+        const r = await call(token, 'sendMessage', {
+          chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+          reply_markup: { inline_keyboard: [[{ text: 'Подати заявку', url }]] },
+        })
+        if (r.ok) sent++
+        else { failed.push(key); await unclaim(key) }
+        break
+      }
+    }
+
     // 3) Відкриті конкурси: нагадування раз на 3 дні для кожного, 11:00–14:00 за Києвом.
     if (failed.length === 0 && hour >= 11 && hour < 14) {
       for (const c of CONTESTS) {
