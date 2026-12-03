@@ -6,6 +6,7 @@ import WinnerBadge from '@/app/components/WinnerBadge'
 import { AWARDS as WINNERS, PLACE_LABEL } from '@/lib/contest-winners'
 import { CONTESTS, findContest, isOpen, prizeFund, prizeLine, topPrize, type Contest } from '@/lib/contests'
 import KlubCta from '@/app/components/KlubCta'
+import TelegramCta from '@/app/components/TelegramCta'
 import AiRulesNote from '@/app/components/AiRulesNote'
 import { KIDS_CONTEST, contestState } from '@/lib/kids-contest'
 
@@ -1999,6 +2000,7 @@ export default function KonkursyPage() {
         </div>
 
       </div>
+      <TelegramCta where="konkursy" text="Нагадування про відкриті конкурси, умови й дедлайни приходять у наш Telegram-канал. Підписуйтесь, щоб не проґавити прийом заявок." />
       <KlubCta text="Члени клубу першими дізнаються про нові конкурси, умови й переможців. А щогрудня найактивнішим авторам — календар у подарунок." />
     </main>
   )
