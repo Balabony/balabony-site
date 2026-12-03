@@ -33,7 +33,6 @@ import MostFinished from './components/MostFinished'
 import FeaturedAuthor from './components/FeaturedAuthor'
 import type { FeaturedAuthor as FA } from '@/lib/featured-author'
 import type { FinishedItem } from '@/lib/most-finished'
-import TelegramCta from '@/app/components/TelegramCta'
 
 
 
@@ -169,7 +168,6 @@ export default function HomeClient({
           пошук. Див. коментар у components/MostFinished.tsx. */}
       <MostFinished items={mostFinished} />
 
-      <TelegramCta where="holovna" />
 
       {/* 21.10.2026: автор тижня — сильні автори, яких не видно в рейтингу */}
       <FeaturedAuthor a={featured} />

@@ -1,3 +1,4 @@
+import TelegramStrip from '@/app/components/TelegramStrip'
 import type { Metadata, Viewport } from 'next'
 import GoogleAnalytics from './components/GoogleAnalytics'
 import './globals.css'
@@ -94,7 +95,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <A11yApplier />
+        <TelegramStrip where="verkh" />
         {children}
+        <TelegramStrip where="nyz" />
         <BottomBar />
         <UpdateBanner />
         <AnalyticsTracker />

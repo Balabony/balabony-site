@@ -21,7 +21,6 @@ import EpisodeNav from '@/app/components/EpisodeNav'
 import SeasonToc from '@/app/components/SeasonToc'
 import ReaderActions from '@/app/components/ReaderActions'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
-import TelegramCta from '@/app/components/TelegramCta'
 import AudioPlayer from '@/app/components/AudioPlayer'
 import { leadCssDeclarations, fitsLead } from '@/lib/reader-typography'
 import { toExcerpt, toPlainText } from '@/lib/plain-text'
@@ -541,7 +540,6 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
             пошту ОСТАННЬОЮ — коли читач уже або пішов у наступну серію, або
             дійшов сюди, тобто лишився з нами до кінця сторінки. */}
         <StoryEmailCapture slug={slug} />
-        <TelegramCta where="istoriya" text="Нові історії щодня, анонси конкурсів і подій. Підписуйтесь, щоб не пропустити продовження." />
 
         {/* Опитування «Як вам ця історія?» (ReaderPulse) прибрано 16.09.2026,
             рішення Богдана. Причина — дубль: на тій самій сторінці стояла

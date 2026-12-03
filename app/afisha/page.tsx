@@ -7,7 +7,6 @@ import { upcoming, upcomingPremieres, ACCESS_LABEL, fromRows, HOME_WATCH } from 
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { AccessIcon, StageArt } from './AfishaArt'
 import type { Access } from '@/lib/afisha'
-import TelegramCta from '@/app/components/TelegramCta'
 
 // 13.11.2026 (Богдан): рубрика «Афіша без бар'єрів» — вистави, кіно й читання з аудіодескрипцією,
 // субтитрами, жестовою мовою чи доступним залом. Окремої такої афіші в Україні немає — перевірено 13.11.2026.
@@ -143,7 +142,6 @@ export default async function AfishaPage() {
           </section>
           <p style={{ color: '#9fb0c8', fontSize: 14, lineHeight: 1.6, margin: 0 }}>Розклад може змінитися — перед виходом уточніть в організатора. Більше про доступність Балабонів — на сторінці <Link href="/accessibility" style={{ color: GOLD }}>«Доступність»</Link>.</p>
         </div>
-        <TelegramCta where="afisha" text="Анонси подій з аудіодескрипцією, субтитрами й доступним залом приходять у наш Telegram-канал за кілька днів до події." />
       </main>
       <Footer />
     </ThemeProvider>
