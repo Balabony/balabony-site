@@ -11,7 +11,7 @@ const FONT = "'Montserrat', Arial, sans-serif"
 export const metadata: Metadata = {
   title: 'Голоси Балабонів — ким озвучуємо твори авторів',
   description:
-    'Шість голосів, якими на Балабонах звучать твори авторів, яких найбільше читають і дочитують. Послухайте коротку фразу кожного голосу.',
+    'Шість голосів, якими на Балабонах звучать твори авторів, яких найбільше читають і дочитують. Послухайте початок історії у виконанні кожного голосу.',
   alternates: { canonical: '/holosy' },
 }
 
@@ -21,16 +21,15 @@ type VoiceCard = {
   file: string
 }
 
-// 06.12.2026: шість реальних голосів замість чотирьох умовних карток. Тут лише короткі
-// вступні фрази (25–33 с): їх досить, щоб відрізнити голоси. Довгі тексти (по ~3 хв) на
-// сторінку не виносимо.
+// 06.12.2026: шість реальних голосів замість чотирьох умовних карток. Тут фрагменти
+// початку історії по 30–40 с, вирізані з повних записів (по ~3 хв) між паузами.
 const VOICES: VoiceCard[] = [
-  { name: 'Ксеня', file: 'holos-1-oksana-vstup.mp3' },
-  { name: 'Олесь', file: 'holos-2-oles-vstup.mp3' },
-  { name: 'Тетяна', file: 'holos-3-tetiana-vstup.mp3' },
-  { name: 'Таміла', file: 'holos-4-tamila-vstup.mp3' },
-  { name: 'Наталія', file: 'holos-5-nataliia-vstup.mp3' },
-  { name: 'Оксана', file: 'holos-6-oksana-vstup.mp3' },
+  { name: 'Ксеня', file: 'holos-1-ksenia-fragment.mp3' },
+  { name: 'Олесь', file: 'holos-2-oles-fragment.mp3' },
+  { name: 'Тетяна', file: 'holos-3-tetiana-fragment.mp3' },
+  { name: 'Таміла', file: 'holos-4-tamila-fragment.mp3' },
+  { name: 'Наталія', file: 'holos-5-nataliia-fragment.mp3' },
+  { name: 'Оксана', file: 'holos-6-oksana-fragment.mp3' },
 ]
 
 /** Намальований значок звукової хвилі: у кожного голосу свій візерунок стовпчиків. */
@@ -71,7 +70,7 @@ export default function HolosyPage() {
 
           <p style={{ fontSize: 16, lineHeight: 1.65, color: '#dbe4f0', margin: '0 0 26px' }}>
             Цими голосами звучать твори авторів, яких найбільше читають і дочитують на Балабонах.
-            Нижче в кожного голосу — коротка фраза, щоб ви могли відрізнити їх на слух.{' '}
+            Нижче в кожного голосу — початок історії, 30–40 секунд, щоб ви могли відрізнити голоси на слух.{' '}
             <Link href="/cherga" style={{ color: GOLD, fontWeight: 600 }}>
               Черга на озвучення
             </Link>{' '}
@@ -100,7 +99,7 @@ export default function HolosyPage() {
                   <WaveMark seed={i} />
                   <div>
                     <div style={{ fontSize: 19, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.2 }}>{v.name}</div>
-                    <div style={{ fontSize: 12.5, color: '#8fa3c4', marginTop: 3 }}>Коротка фраза голосу</div>
+                    <div style={{ fontSize: 12.5, color: '#8fa3c4', marginTop: 3 }}>Початок історії</div>
                   </div>
                 </div>
                 <audio
