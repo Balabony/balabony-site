@@ -195,14 +195,14 @@ export default function HolosyPage() {
           </div>
 
           <div style={{ marginTop: 28 }}>
-            <h2 style={{ fontSize: 19, fontWeight: 700, color: '#f5f0e8', margin: '0 0 8px' }}>50 історій, які ми озвучуємо</h2>
+            <h2 style={{ fontSize: 19, fontWeight: 700, color: '#f5f0e8', margin: '0 0 8px' }}>Історії, які ми озвучуємо</h2>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
-              У межах проєкту ці голоси озвучать по одному–два окремих твори авторів, яких найбільше читають і дочитують на
-              Балабонах. Серіали в добірку не входять.
+              Ми озвучуємо твори авторів, яких найбільше читають і дочитують на Балабонах. Від кожного автора береться одна
+              або дві окремі історії, без серіалів.
             </p>
             <details style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
               <summary style={{ cursor: 'pointer', fontWeight: 700, color: GOLD, fontSize: 15 }}>
-                Показати список: 50 творів, {OZVUCHENNYA_50.length} авторів (ім'я автора веде до його творів)
+                Показати список: {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів (ім'я автора веде до його творів)
               </summary>
               <ol style={{ margin: '14px 0 0', paddingLeft: 22, color: '#c9d4e8', fontSize: 14.5, lineHeight: 1.7 }}>
                 {OZVUCHENNYA_50.map((a) => (

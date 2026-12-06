@@ -1,4 +1,4 @@
-// Список із 50 творів для озвучення (проєкт «Голоси, які вони можуть почути»).
+// Список творів для озвучення (проєкт «Голоси, які вони можуть почути»).
 // Автори йдуть у порядку рейтингу; у кожного автора 1–2 окремі твори, без серіалів.
 export type OzvuchennyaAuthor = { author: string; works: { title: string; slug: string }[] }
 
@@ -35,10 +35,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Друг для майже чемпіона",
         "slug": "druh-dlia-maizhe-chempiona"
-      },
-      {
-        "title": "Найкраща у світі ялинка. Серія 1",
-        "slug": "naikrashcha-u-sviti-ialynka-seriia-1"
       }
     ]
   },
@@ -61,10 +57,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Дім номер один",
         "slug": "dim-nomer-odyn"
-      },
-      {
-        "title": "П'ять пальців долі. Серія 1",
-        "slug": "piat-paltsiv-doli-seriia-1"
       }
     ]
   },
@@ -85,11 +77,11 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "author": "Наталія Осипчук",
     "works": [
       {
-        "title": "Ти просто нагадав мені, якою я є справжньою…",
+        "title": "Щоденник у вагоні",
         "slug": "ti-prosto-nagadav-meni-yakoyu-ya-ye-spravzhnoyu"
       },
       {
-        "title": "…і зберегти крихкого світу пам’ять",
+        "title": "Крихкий світ",
         "slug": "i-zberegti-krihkogo-svitu-pam-yat"
       }
     ]
@@ -108,15 +100,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     ]
   },
   {
-    "author": "Олена Гаражина",
-    "works": [
-      {
-        "title": "Війна. Люди та звіри. Серія 1",
-        "slug": "viina-liudy-ta-zviry-seriia-1"
-      }
-    ]
-  },
-  {
     "author": "Андрій Романцов",
     "works": [
       {
@@ -126,15 +109,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Писати про Одесу",
         "slug": "pysaty-pro-odesu"
-      }
-    ]
-  },
-  {
-    "author": "Олена Міхалець",
-    "works": [
-      {
-        "title": "Покута або лік від гріха Серія 1",
-        "slug": "pokuta-abo-lik-vid-hrikha-seriia-1"
       }
     ]
   },
@@ -165,33 +139,11 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     ]
   },
   {
-    "author": "Олександр Трегубов",
-    "works": [
-      {
-        "title": "Вилізти з болота. Серія 1",
-        "slug": "vylizty-z-bolota-seriia-1"
-      }
-    ]
-  },
-  {
     "author": "Ганна Мельник",
     "works": [
       {
         "title": "Пригоди міли та пана кота",
         "slug": "prigodi-mili-ta-pana-kota"
-      },
-      {
-        "title": "ТЕПЛІ ІСТОРІЇ ПАНА КОТА. П'ятниця",
-        "slug": "tepli-istoriyi-pana-kota"
-      }
-    ]
-  },
-  {
-    "author": "Наталі Артріч",
-    "works": [
-      {
-        "title": "Повна ж... (Частина 1)",
-        "slug": "povna-zh-chastyna-1"
       }
     ]
   },
@@ -236,10 +188,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Тортик з вишенькою і фіолетові коти",
         "slug": "tortik-z-vishenkoyu-i-fioletovi-koti"
-      },
-      {
-        "title": "Зворотна сепарація. 1. Комета",
-        "slug": "zvorotna-separatsiia-01-kometa"
       }
     ]
   },
@@ -340,6 +288,54 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Пирогів",
         "slug": "pyrohiv"
+      }
+    ]
+  },
+  {
+    "author": "Анна Бурбан",
+    "works": [
+      {
+        "title": "Гість нізвідки",
+        "slug": "gist-nizvidki"
+      },
+      {
+        "title": "«Хороші» друзі…",
+        "slug": "horoshi-druzi"
+      }
+    ]
+  },
+  {
+    "author": "Оксана Кришталева",
+    "works": [
+      {
+        "title": "Цей мужчина тільки мій!",
+        "slug": "cej-muzhchina-tilki-mij"
+      },
+      {
+        "title": "Вишневе бакелітове намисто",
+        "slug": "vishneve-bakelitove-namisto"
+      }
+    ]
+  },
+  {
+    "author": "Марійка Чародійка",
+    "works": [
+      {
+        "title": "Зайчик, який збирав тишу",
+        "slug": "zaichyk-iakyi-zbyrav-tyshu"
+      }
+    ]
+  },
+  {
+    "author": "Наталія Хаммоуда",
+    "works": [
+      {
+        "title": "Чужениця",
+        "slug": "chuzhenytsia"
+      },
+      {
+        "title": "Будулай змінив план",
+        "slug": "budulaj-zminiv-plan"
       }
     ]
   }
