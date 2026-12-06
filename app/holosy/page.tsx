@@ -48,19 +48,6 @@ export default function HolosyPage() {
       <Header />
       <main style={{ background: NAVY_DEEP, padding: '48px 20px 72px', fontFamily: FONT }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
-          <div
-            style={{
-              fontSize: 12,
-              fontWeight: 800,
-              letterSpacing: 2,
-              color: GOLD,
-              textTransform: 'uppercase',
-              marginBottom: 12,
-            }}
-          >
-            Балабони · Озвучення
-          </div>
-
           <h1 style={{ fontSize: 32, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 14px' }}>
             Голоси Балабонів
           </h1>
