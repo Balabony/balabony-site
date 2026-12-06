@@ -1,40 +1,18 @@
 // Список творів для озвучення (проєкт «Голоси, які вони можуть почути»).
-// Автори йдуть у порядку рейтингу; у кожного автора 1–2 окремі твори, без серіалів.
+// Автори йдуть у порядку рейтингу дочитувань; у кожного 1–3 окремі твори, без серіалів.
 export type OzvuchennyaAuthor = { author: string; works: { title: string; slug: string }[] }
 
 export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
   {
-    "author": "Зоряна Грабар",
-    "works": [
-      {
-        "title": "Порожнє крісло або Історія однієї зради",
-        "slug": "porozhnie-krislo-abo-istoriia-odniiei-zrady"
-      },
-      {
-        "title": "Майбутнє щастя",
-        "slug": "majbutnye-shastya"
-      }
-    ]
-  },
-  {
     "author": "Оксана Ільків",
     "works": [
       {
-        "title": "Анна",
-        "slug": "anna"
+        "title": "Сестра",
+        "slug": "sestra"
       },
       {
-        "title": "Хіба серцю заборониш?",
-        "slug": "hiba-sercyu-zaboronish"
-      }
-    ]
-  },
-  {
-    "author": "Таміла Тарасенко",
-    "works": [
-      {
-        "title": "Друг для майже чемпіона",
-        "slug": "druh-dlia-maizhe-chempiona"
+        "title": "Помилка",
+        "slug": "pomilka"
       }
     ]
   },
@@ -42,12 +20,77 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "author": "Анна Войченко",
     "works": [
       {
-        "title": "Квартира №13",
-        "slug": "kvartira-13"
+        "title": "Зимова казка",
+        "slug": "zimova-kazka"
       },
       {
-        "title": "Таємний лист",
-        "slug": "tayemnij-list"
+        "title": "Щасливий камінь",
+        "slug": "shaslivij-kamin"
+      }
+    ]
+  },
+  {
+    "author": "Наталія Шевель",
+    "works": [
+      {
+        "title": "Півонії з далеких днів",
+        "slug": "pivoniyi-z-dalekih-dniv"
+      },
+      {
+        "title": "Сім зізнань у любові",
+        "slug": "sim-ziznan-u-lyubovi"
+      }
+    ]
+  },
+  {
+    "author": "Наталія Осипчук",
+    "works": [
+      {
+        "title": "Зустріч наша пізня…",
+        "slug": "zustrich-nasha-piznya"
+      },
+      {
+        "title": "Таємне життя зразкового сім’янина",
+        "slug": "tayemne-zhittya-zrazkovogo-sim-yanina"
+      }
+    ]
+  },
+  {
+    "author": "Наталія Василів",
+    "works": [
+      {
+        "title": "Вікно навпроти",
+        "slug": "vikno-navproti"
+      },
+      {
+        "title": "Іван Лідович, або Щирі молитви",
+        "slug": "ivan-lidovich-abo-shiri-molitvi"
+      }
+    ]
+  },
+  {
+    "author": "Аліна Слюта",
+    "works": [
+      {
+        "title": "Що таке щастя?",
+        "slug": "sho-take-shastya"
+      },
+      {
+        "title": "Сонечко",
+        "slug": "sonechko368"
+      }
+    ]
+  },
+  {
+    "author": "Тетяна Біденко",
+    "works": [
+      {
+        "title": "Якби не війна, якби не вона...",
+        "slug": "iakby-ne-viina-iakby-ne-vona"
+      },
+      {
+        "title": "Реанімація вальсу",
+        "slug": "reanimatsiia-valsu"
       }
     ]
   },
@@ -57,45 +100,198 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Дім номер один",
         "slug": "dim-nomer-odyn"
+      },
+      {
+        "title": "Коли гасне світло",
+        "slug": "koly-hasne-svitlo"
       }
     ]
   },
   {
-    "author": "Наталія Шевель",
+    "author": "Оксана Герасим",
     "works": [
       {
-        "title": "Пробач",
-        "slug": "probach"
-      },
-      {
-        "title": "В обiймах ночi",
-        "slug": "v-obijmah-nochi"
+        "title": "Рідна кров",
+        "slug": "ridna-krov"
       }
     ]
   },
   {
-    "author": "Наталія Осипчук",
+    "author": "Анастасія Добра",
     "works": [
       {
-        "title": "Щоденник у вагоні",
-        "slug": "ti-prosto-nagadav-meni-yakoyu-ya-ye-spravzhnoyu"
+        "title": "Зірка різдвяного дива",
+        "slug": "zirka-rizdvianoho-dyva"
       },
       {
-        "title": "Крихкий світ",
-        "slug": "i-zberegti-krihkogo-svitu-pam-yat"
+        "title": "Микита і забутий ставок",
+        "slug": "mykyta-i-zabutyi-stavok"
+      },
+      {
+        "title": "Маленька хазяйка і кухлик молока",
+        "slug": "malenka-khaziaika-i-kukhlyk-moloka"
       }
     ]
   },
   {
-    "author": "Наталія Василів",
+    "author": "Ірина Агафонова-Ясінська",
     "works": [
       {
-        "title": "Троянда чи будяк",
-        "slug": "troyanda-chi-budyak2"
+        "title": "До останнього скельця",
+        "slug": "do-ostannogo-skelcya"
       },
       {
-        "title": "Щаслива, наперекір батькам",
-        "slug": "shasliva-naperekir-batkam953"
+        "title": "Тонкий паросток",
+        "slug": "tonkij-parostok"
+      }
+    ]
+  },
+  {
+    "author": "Катерина Піскану",
+    "works": [
+      {
+        "title": "Внуця. Історія про другу дружину мого діда",
+        "slug": "vnutsia-istoriia-pro-druhu-druzhynu-moho-dida"
+      },
+      {
+        "title": "Відьма, відьма!",
+        "slug": "vidma-vidma"
+      }
+    ]
+  },
+  {
+    "author": "Тетяна Новацька-Тітаренко",
+    "works": [
+      {
+        "title": "Добрий знак",
+        "slug": "dobrij-znak"
+      },
+      {
+        "title": "Добрий чоловік",
+        "slug": "dobrij-cholovik625"
+      }
+    ]
+  },
+  {
+    "author": "Тетяна Комар",
+    "works": [
+      {
+        "title": "Родинні тенета",
+        "slug": "rodinni-teneta"
+      }
+    ]
+  },
+  {
+    "author": "Ніна Кочубей",
+    "works": [
+      {
+        "title": "Продав дружка",
+        "slug": "prodav-druzhka2"
+      },
+      {
+        "title": "Гроші й дим",
+        "slug": "groshi-j-dim"
+      }
+    ]
+  },
+  {
+    "author": "Олександр Трегубов",
+    "works": [
+      {
+        "title": "Ексклюзивне інтерв’ю",
+        "slug": "ekskliuzyvne-interviu"
+      }
+    ]
+  },
+  {
+    "author": "Людмила Ходаківська",
+    "works": [
+      {
+        "title": "Інші",
+        "slug": "inshi"
+      },
+      {
+        "title": "Пирогів",
+        "slug": "pyrohiv"
+      }
+    ]
+  },
+  {
+    "author": "Наталія Хаммоуда",
+    "works": [
+      {
+        "title": "Диво",
+        "slug": "divo"
+      },
+      {
+        "title": "Дякуй Богові, що ти не вона",
+        "slug": "dyakuj-bogovi-sho-ti-ne-vona"
+      }
+    ]
+  },
+  {
+    "author": "Любов Шишацька",
+    "works": [
+      {
+        "title": "Щасливий білет",
+        "slug": "shaslivij-bilet"
+      },
+      {
+        "title": "Наснись мені живою",
+        "slug": "nasnis-meni-zhivoyu"
+      }
+    ]
+  },
+  {
+    "author": "Марта Рожко",
+    "works": [
+      {
+        "title": "Хвороба серця",
+        "slug": "khvoroba-sertsia"
+      }
+    ]
+  },
+  {
+    "author": "Олександр Дубовик",
+    "works": [
+      {
+        "title": "Підступна дієта",
+        "slug": "pidstupna-diyeta"
+      }
+    ]
+  },
+  {
+    "author": "Ольга-Варвара Відєєва",
+    "works": [
+      {
+        "title": "Відьма з окраїни",
+        "slug": "vidma-z-okrayini"
+      },
+      {
+        "title": "Революція",
+        "slug": "revolyuciya"
+      }
+    ]
+  },
+  {
+    "author": "Юрій Багрянцев",
+    "works": [
+      {
+        "title": "Сповідь вчительки",
+        "slug": "spovid-vchitelki"
+      }
+    ]
+  },
+  {
+    "author": "Ірина Омельченко",
+    "works": [
+      {
+        "title": "Симпатюля",
+        "slug": "simpatyulya"
+      },
+      {
+        "title": "Поліна",
+        "slug": "polina"
       }
     ]
   },
@@ -113,150 +309,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     ]
   },
   {
-    "author": "Аліна Слюта",
-    "works": [
-      {
-        "title": "Життя продовжується",
-        "slug": "zhyttia-prodovzhuietsia"
-      },
-      {
-        "title": "Жіноче щастя",
-        "slug": "zhinoche-shchastia"
-      }
-    ]
-  },
-  {
-    "author": "Тетяна Біденко",
-    "works": [
-      {
-        "title": "Небо знає",
-        "slug": "nebo-znaie"
-      },
-      {
-        "title": "На гостини до юності",
-        "slug": "na-hostyny-do-iunosti"
-      }
-    ]
-  },
-  {
-    "author": "Ганна Мельник",
-    "works": [
-      {
-        "title": "Пригоди міли та пана кота",
-        "slug": "prigodi-mili-ta-pana-kota"
-      }
-    ]
-  },
-  {
-    "author": "Оксана Герасим",
-    "works": [
-      {
-        "title": "Як Сонечко небо прикрашало",
-        "slug": "yak-sonechko-nebo-prykrashalo"
-      },
-      {
-        "title": "Заповіт старої яресьчихи",
-        "slug": "zapovit-staroyi-yareschihi"
-      }
-    ]
-  },
-  {
-    "author": "Анастасія Добра",
-    "works": [
-      {
-        "title": "Маленька хазяйка і кухлик молока",
-        "slug": "malenka-khaziaika-i-kukhlyk-moloka"
-      },
-      {
-        "title": "Зірка різдвяного дива",
-        "slug": "zirka-rizdvianoho-dyva"
-      }
-    ]
-  },
-  {
-    "author": "Тетяна Комар",
-    "works": [
-      {
-        "title": "Доля",
-        "slug": "dolya"
-      }
-    ]
-  },
-  {
-    "author": "Леонід Данільчик",
-    "works": [
-      {
-        "title": "Тортик з вишенькою і фіолетові коти",
-        "slug": "tortik-z-vishenkoyu-i-fioletovi-koti"
-      }
-    ]
-  },
-  {
-    "author": "Катерина Піскану",
-    "works": [
-      {
-        "title": "Відьма, відьма!",
-        "slug": "vidma-vidma"
-      },
-      {
-        "title": "Внуця. Історія про другу дружину мого діда",
-        "slug": "vnutsia-istoriia-pro-druhu-druzhynu-moho-dida"
-      }
-    ]
-  },
-  {
-    "author": "Тетяна Новацька-Тітаренко",
-    "works": [
-      {
-        "title": "Добрий знак",
-        "slug": "dobrij-znak"
-      },
-      {
-        "title": "Добре діло роби сміло",
-        "slug": "dobre-dilo-roby-smilo"
-      }
-    ]
-  },
-  {
-    "author": "Анастасія Доброван",
-    "works": [
-      {
-        "title": "Яромир і карпатська легенда",
-        "slug": "iaromyr-i-karpatska-lehenda"
-      },
-      {
-        "title": "Микита і пригода в лісі",
-        "slug": "mykyta-i-pryhoda-v-lisi"
-      }
-    ]
-  },
-  {
-    "author": "Ніна Кочубей",
-    "works": [
-      {
-        "title": "Продав дружка",
-        "slug": "prodav-druzhka2"
-      },
-      {
-        "title": "Відбився від рук",
-        "slug": "vidbivsya-vid-ruk"
-      }
-    ]
-  },
-  {
-    "author": "Руслана Цицюра",
-    "works": [
-      {
-        "title": "Нерівний шлюб",
-        "slug": "nerivnij-shlyub"
-      },
-      {
-        "title": "Зять пізнається в біді",
-        "slug": "zyat-piznayetsya-v-bidi"
-      }
-    ]
-  },
-  {
     "author": "Тетяна Безушко-Граб",
     "works": [
       {
@@ -266,54 +318,11 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     ]
   },
   {
-    "author": "Олександра Магомедова",
+    "author": "Зоряна Грабар",
     "works": [
       {
-        "title": "Лісова пригода песика Фітька",
-        "slug": "lisova-pryhoda-pesyka-fitka"
-      },
-      {
-        "title": "Одиниця в подарунок",
-        "slug": "odynytsia-v-podarunok"
-      }
-    ]
-  },
-  {
-    "author": "Ходаківська Людмила",
-    "works": [
-      {
-        "title": "Інші",
-        "slug": "inshi"
-      },
-      {
-        "title": "Пирогів",
-        "slug": "pyrohiv"
-      }
-    ]
-  },
-  {
-    "author": "Анна Бурбан",
-    "works": [
-      {
-        "title": "Гість нізвідки",
-        "slug": "gist-nizvidki"
-      },
-      {
-        "title": "«Хороші» друзі…",
-        "slug": "horoshi-druzi"
-      }
-    ]
-  },
-  {
-    "author": "Оксана Кришталева",
-    "works": [
-      {
-        "title": "Цей мужчина тільки мій!",
-        "slug": "cej-muzhchina-tilki-mij"
-      },
-      {
-        "title": "Вишневе бакелітове намисто",
-        "slug": "vishneve-bakelitove-namisto"
+        "title": "Як ми з Ронею впіймали привида",
+        "slug": "yak-my-z-roneyu-upiymaly-pryvyda"
       }
     ]
   },
@@ -323,19 +332,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Зайчик, який збирав тишу",
         "slug": "zaichyk-iakyi-zbyrav-tyshu"
-      }
-    ]
-  },
-  {
-    "author": "Наталія Хаммоуда",
-    "works": [
-      {
-        "title": "Чужениця",
-        "slug": "chuzhenytsia"
-      },
-      {
-        "title": "Будулай змінив план",
-        "slug": "budulaj-zminiv-plan"
       }
     ]
   },
