@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { ThemeProvider } from '../context/ThemeContext'
+import { OZVUCHENNYA_50 } from './ozvuchennia-50-tvoriv'
 
 const NAVY_DEEP = '#0a1628'
 const GOLD = '#ef9f27'
@@ -186,6 +187,35 @@ export default function HolosyPage() {
                 реалізується за підтримки uCare (програма uCare Empowerment).
               </span>
             </div>
+          </div>
+
+          <div style={{ marginTop: 28 }}>
+            <h2 style={{ fontSize: 19, fontWeight: 700, color: '#f5f0e8', margin: '0 0 8px' }}>50 історій, які ми озвучуємо</h2>
+            <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
+              У межах проєкту ці голоси озвучать по одному–два окремих твори авторів, яких найбільше читають і дочитують на
+              Балабонах. Серіали в добірку не входять.
+            </p>
+            <details style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 700, color: GOLD, fontSize: 15 }}>
+                Показати список: 50 творів, {OZVUCHENNYA_50.length} авторів
+              </summary>
+              <ol style={{ margin: '14px 0 0', paddingLeft: 22, color: '#c9d4e8', fontSize: 14.5, lineHeight: 1.7 }}>
+                {OZVUCHENNYA_50.map((a) => (
+                  <li key={a.author} style={{ marginBottom: 8 }}>
+                    <strong style={{ color: '#f5f0e8' }}>{a.author}</strong>
+                    {' — '}
+                    {a.works.map((w, i) => (
+                      <span key={w.slug}>
+                        {i > 0 ? ', ' : ''}
+                        <Link href={`/stories/${w.slug}`} style={{ color: GOLD, textDecoration: 'underline' }}>
+                          {w.title}
+                        </Link>
+                      </span>
+                    ))}
+                  </li>
+                ))}
+              </ol>
+            </details>
           </div>
         </div>
       </main>
