@@ -19,31 +19,22 @@ type VoiceCard = {
   /** Підпис над програвачем (лише ім'я). */
   name: string
   file: string
+  /** Фото зі студії запису (файл на lvivdim.com). */
+  photo: number
 }
 
 // 06.12.2026: шість реальних голосів замість чотирьох умовних карток. Тут фрагменти
 // початку історії по 30–40 с, вирізані з повних записів (по ~3 хв) між паузами.
-const VOICES: VoiceCard[] = [
-  { name: 'Ксеня', file: 'holos-1-ksenia-fragment.mp3' },
-  { name: 'Олесь', file: 'holos-2-oles-fragment.mp3' },
-  { name: 'Тетяна', file: 'holos-3-tetiana-fragment.mp3' },
-  { name: 'Таміла', file: 'holos-4-tamila-fragment.mp3' },
-  { name: 'Наталія', file: 'holos-5-nataliia-fragment.mp3' },
-  { name: 'Оксана', file: 'holos-6-oksana-fragment.mp3' },
-]
+const PHOTO_BASE = 'https://lvivdim.com/wp-content/uploads/igs-media/ucare-studio-'
 
-/** Намальований значок звукової хвилі: у кожного голосу свій візерунок стовпчиків. */
-function WaveMark({ seed }: { seed: number }) {
-  const bars = [0, 1, 2, 3, 4, 5, 6].map((k) => 5 + ((seed * 7 + k * 11 + k * k * 3) % 17))
-  return (
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <circle cx="22" cy="22" r="21" fill="rgba(239,159,39,0.10)" stroke="rgba(239,159,39,0.45)" />
-      {bars.map((h, k) => (
-        <rect key={k} x={9.5 + k * 4.2} y={22 - h / 2} width="2.4" height={h} rx="1.2" fill="#ef9f27" />
-      ))}
-    </svg>
-  )
-}
+const VOICES: VoiceCard[] = [
+  { name: 'Ксеня', file: 'holos-1-ksenia-fragment.mp3', photo: 1 },
+  { name: 'Олесь', file: 'holos-2-oles-fragment.mp3', photo: 2 },
+  { name: 'Тетяна', file: 'holos-3-tetiana-fragment.mp3', photo: 3 },
+  { name: 'Таміла', file: 'holos-4-tamila-fragment.mp3', photo: 4 },
+  { name: 'Наталія', file: 'holos-5-nataliia-fragment.mp3', photo: 5 },
+  { name: 'Оксана', file: 'holos-6-oksana-fragment.mp3', photo: 6 },
+]
 
 export default function HolosyPage() {
   return (
@@ -96,7 +87,24 @@ export default function HolosyPage() {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
-                  <WaveMark seed={i} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`${PHOTO_BASE}${v.photo}.jpg`}
+                    alt=""
+                    width={68}
+                    height={68}
+                    loading="lazy"
+                    style={{
+                      width: 68,
+                      height: 68,
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                      objectPosition: 'center 22%',
+                      border: '2px solid rgba(239,159,39,0.55)',
+                      flexShrink: 0,
+                      background: '#0f1e3a',
+                    }}
+                  />
                   <div>
                     <div style={{ fontSize: 19, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.2 }}>{v.name}</div>
                     <div style={{ fontSize: 12.5, color: '#8fa3c4', marginTop: 3 }}>Початок історії</div>
