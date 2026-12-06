@@ -7,12 +7,12 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "author": "Зоряна Грабар",
     "works": [
       {
-        "title": "Сновида",
-        "slug": "snovida"
-      },
-      {
         "title": "Як ми з Ронею впіймали привида",
         "slug": "yak-my-z-roneyu-upiymaly-pryvyda"
+      },
+      {
+        "title": "Сновида",
+        "slug": "snovida"
       }
     ]
   },
@@ -155,16 +155,16 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "author": "Анастасія Добра",
     "works": [
       {
+        "title": "Маленька хазяйка і кухлик молока",
+        "slug": "malenka-khaziaika-i-kukhlyk-moloka"
+      },
+      {
         "title": "Зірка різдвяного дива",
         "slug": "zirka-rizdvianoho-dyva"
       },
       {
         "title": "Микита і забутий ставок",
         "slug": "mykyta-i-zabutyi-stavok"
-      },
-      {
-        "title": "Маленька хазяйка і кухлик молока",
-        "slug": "malenka-khaziaika-i-kukhlyk-moloka"
       }
     ]
   },
@@ -185,12 +185,12 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "author": "Катерина Піскану",
     "works": [
       {
-        "title": "Внуця. Історія про другу дружину мого діда",
-        "slug": "vnutsia-istoriia-pro-druhu-druzhynu-moho-dida"
-      },
-      {
         "title": "Відьма, відьма!",
         "slug": "vidma-vidma"
+      },
+      {
+        "title": "Внуця. Історія про другу дружину мого діда",
+        "slug": "vnutsia-istoriia-pro-druhu-druzhynu-moho-dida"
       }
     ]
   },
