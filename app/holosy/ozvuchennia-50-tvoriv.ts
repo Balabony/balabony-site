@@ -69,6 +69,15 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     ]
   },
   {
+    "author": "Таміла Тарасенко",
+    "works": [
+      {
+        "title": "День секонду",
+        "slug": "den-sekondu"
+      }
+    ]
+  },
+  {
     "author": "Аліна Слюта",
     "works": [
       {
@@ -187,10 +196,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Продав дружка",
         "slug": "prodav-druzhka2"
-      },
-      {
-        "title": "Гроші й дим",
-        "slug": "groshi-j-dim"
       }
     ]
   },
@@ -198,7 +203,7 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "author": "Олександр Трегубов",
     "works": [
       {
-        "title": "Ексклюзивне інтерв’ю",
+        "title": "Практикантка",
         "slug": "ekskliuzyvne-interviu"
       }
     ]
@@ -339,7 +344,7 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "author": "Олександр Пономаренко",
     "works": [
       {
-        "title": "…коли у серці біль",
+        "title": "Твір про біль",
         "slug": "koly-u-sertsi-bil"
       },
       {
