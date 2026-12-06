@@ -214,8 +214,7 @@ export default function HolosyPage() {
             </p>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
               Усього 50 аудіоепізодів. Сорок із них озвучуємо за підтримки uCare, ще десять записуємо за власний кошт
-              Балабонів і редакції. Загальна тривалість понад 14 годин: додаткові години понад заявлені 13 ми також
-              виконуємо за власний кошт Балабонів і редакції.
+              Балабонів і редакції. Загальна тривалість понад 14 годин.
             </p>
             <details style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
               <summary style={{ cursor: 'pointer', fontWeight: 700, color: GOLD, fontSize: 15 }}>
