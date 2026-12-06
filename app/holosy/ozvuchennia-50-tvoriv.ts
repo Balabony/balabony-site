@@ -4,6 +4,19 @@ export type OzvuchennyaAuthor = { author: string; works: { title: string; slug: 
 
 export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
   {
+    "author": "Зоряна Грабар",
+    "works": [
+      {
+        "title": "Сновида",
+        "slug": "snovida"
+      },
+      {
+        "title": "Як ми з Ронею впіймали привида",
+        "slug": "yak-my-z-roneyu-upiymaly-pryvyda"
+      }
+    ]
+  },
+  {
     "author": "Оксана Ільків",
     "works": [
       {
@@ -65,6 +78,19 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Іван Лідович, або Щирі молитви",
         "slug": "ivan-lidovich-abo-shiri-molitvi"
+      }
+    ]
+  },
+  {
+    "author": "Андрій Романцов",
+    "works": [
+      {
+        "title": "Синдром чиновника",
+        "slug": "syndrom-chynovnyka"
+      },
+      {
+        "title": "Писати про Одесу",
+        "slug": "pysaty-pro-odesu"
       }
     ]
   },
@@ -200,6 +226,15 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     ]
   },
   {
+    "author": "Тетяна Безушко-Граб",
+    "works": [
+      {
+        "title": "Мрії здійснюються",
+        "slug": "mriyi-zdijsnyuyutsya"
+      }
+    ]
+  },
+  {
     "author": "Олександр Трегубов",
     "works": [
       {
@@ -231,6 +266,15 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Дякуй Богові, що ти не вона",
         "slug": "dyakuj-bogovi-sho-ti-ne-vona"
+      }
+    ]
+  },
+  {
+    "author": "Марійка Чародійка",
+    "works": [
+      {
+        "title": "Зайчик, який збирав тишу",
+        "slug": "zaichyk-iakyi-zbyrav-tyshu"
       }
     ]
   },
@@ -271,10 +315,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Відьма з окраїни",
         "slug": "vidma-z-okrayini"
-      },
-      {
-        "title": "Революція",
-        "slug": "revolyuciya"
       }
     ]
   },
@@ -297,46 +337,6 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Поліна",
         "slug": "polina"
-      }
-    ]
-  },
-  {
-    "author": "Андрій Романцов",
-    "works": [
-      {
-        "title": "Синдром чиновника",
-        "slug": "syndrom-chynovnyka"
-      },
-      {
-        "title": "Писати про Одесу",
-        "slug": "pysaty-pro-odesu"
-      }
-    ]
-  },
-  {
-    "author": "Тетяна Безушко-Граб",
-    "works": [
-      {
-        "title": "Мрії здійснюються",
-        "slug": "mriyi-zdijsnyuyutsya"
-      }
-    ]
-  },
-  {
-    "author": "Зоряна Грабар",
-    "works": [
-      {
-        "title": "Як ми з Ронею впіймали привида",
-        "slug": "yak-my-z-roneyu-upiymaly-pryvyda"
-      }
-    ]
-  },
-  {
-    "author": "Марійка Чародійка",
-    "works": [
-      {
-        "title": "Зайчик, який збирав тишу",
-        "slug": "zaichyk-iakyi-zbyrav-tyshu"
       }
     ]
   },
