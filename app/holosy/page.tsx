@@ -9,39 +9,28 @@ const GOLD = '#ef9f27'
 const FONT = "'Montserrat', Arial, sans-serif"
 
 export const metadata: Metadata = {
-  title: 'Голоси платформи · Балабони',
+  title: 'Голоси Балабонів — ким озвучуємо твори авторів',
   description:
-    'Голоси, якими Балабони озвучуватимуть історії та серіали. Багатоголосе озвучення в розробці; читачі вже голосують, що озвучити першим.',
+    'Шість голосів, якими на Балабонах звучать твори авторів, яких найбільше читають і дочитують. Послухайте коротку фразу кожного голосу.',
   alternates: { canonical: '/holosy' },
 }
 
 type VoiceCard = {
+  /** Підпис над програвачем (лише ім'я). */
   name: string
-  timbre: string
-  about: string
+  file: string
 }
 
+// 06.12.2026: шість реальних голосів замість чотирьох умовних карток. Тут лише короткі
+// вступні фрази (25–33 с): їх досить, щоб відрізнити голоси. Довгі тексти (по ~3 хв) на
+// сторінку не виносимо.
 const VOICES: VoiceCard[] = [
-  {
-    name: 'Чоловічий · зрілий',
-    timbre: 'Теплий, неквапливий',
-    about: 'Оповідач для родинних історій і серій «Балабонів». Той голос, яким читають онукам.',
-  },
-  {
-    name: 'Жіночий · зрілий',
-    timbre: 'М’який, рівний',
-    about: 'Для казок і ліричної прози. Спокійний темп, чітка дикція без театральності.',
-  },
-  {
-    name: 'Чоловічий · молодий',
-    timbre: 'Стриманий, сухуватий',
-    about: 'Для авторських серіалів 18+, зокрема «Тиші». Без пафосу й без надриву.',
-  },
-  {
-    name: 'Багатоголосе',
-    timbre: 'Кілька дикторів',
-    about: 'Репліки читають різні голоси — ближче до аудіодрами, ніж до начитки. Головний напрямок роботи.',
-  },
+  { name: 'Ксеня', file: 'holos-1-oksana-vstup.mp3' },
+  { name: 'Олесь', file: 'holos-2-oles-vstup.mp3' },
+  { name: 'Тетяна', file: 'holos-3-tetiana-vstup.mp3' },
+  { name: 'Таміла', file: 'holos-4-tamila-vstup.mp3' },
+  { name: 'Наталія', file: 'holos-5-nataliia-vstup.mp3' },
+  { name: 'Оксана', file: 'holos-6-oksana-vstup.mp3' },
 ]
 
 export default function HolosyPage() {
@@ -64,42 +53,17 @@ export default function HolosyPage() {
           </div>
 
           <h1 style={{ fontSize: 32, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 14px' }}>
-            Голоси платформи
+            Голоси Балабонів
           </h1>
 
-          {/* Чесна плашка про стан */}
-          <div
-            style={{
-              display: 'flex',
-              gap: 12,
-              alignItems: 'flex-start',
-              background: 'rgba(239,159,39,0.09)',
-              border: `1px solid ${GOLD}44`,
-              borderLeft: `3px solid ${GOLD}`,
-              borderRadius: 12,
-              padding: '16px 18px',
-              margin: '0 0 26px',
-            }}
-          >
-            <span style={{ fontSize: 18, lineHeight: 1.2 }} aria-hidden>
-              🎙
-            </span>
-            <p style={{ fontSize: 15.5, lineHeight: 1.65, color: '#dbe4f0', margin: 0 }}>
-              {/* 09.09.2026: тут стояло «запис заплановано на вересень 2026» —
-                  вересень настав, запису немає. Дати більше не називаємо: коштів
-                  на озвучення поки немає, і ми сказали про це авторам прямо.
-                  Замість дати — те, на що читач може вплинути вже сьогодні. */}
-              <strong style={{ color: '#f5f0e8' }}>Голосів поки немає.</strong> Сьогодні платформа текстова.
-              Озвучення впирається не в бажання, а в гроші: студія, диктори, зведення. Щойно з’явиться
-              фінансування — почнемо запис, і ця сторінка наповниться зразками. Дату не називаємо,
-              поки не будемо певні, що витримаємо її.{' '}
-              <Link href="/cherga" style={{ color: GOLD, fontWeight: 600 }}>
-                Черга на озвучення
-              </Link>{' '}
-              — читачі вже голосують за те, що ми озвучимо першим. Нижче — голоси, які готуємо,
-              і те, для чого кожен призначений.
-            </p>
-          </div>
+          <p style={{ fontSize: 16, lineHeight: 1.65, color: '#dbe4f0', margin: '0 0 26px' }}>
+            Цими голосами звучать твори авторів, яких найбільше читають і дочитують на Балабонах.
+            Нижче в кожного голосу — коротка фраза, щоб ви могли відрізнити їх на слух.{' '}
+            <Link href="/cherga" style={{ color: GOLD, fontWeight: 600 }}>
+              Черга на озвучення
+            </Link>{' '}
+            — читачі голосують, що озвучити далі.
+          </p>
 
           <div
             style={{
@@ -119,45 +83,16 @@ export default function HolosyPage() {
                   padding: '20px 20px 22px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
-                  <span style={{ fontSize: 16.5, fontWeight: 700, color: '#f5f0e8', lineHeight: 1.3 }}>{v.name}</span>
-                  <span
-                    style={{
-                      flexShrink: 0,
-                      fontSize: 10.5,
-                      fontWeight: 800,
-                      letterSpacing: 0.8,
-                      textTransform: 'uppercase',
-                      color: GOLD,
-                      border: `1px solid ${GOLD}66`,
-                      borderRadius: 5,
-                      padding: '3px 7px',
-                    }}
-                  >
-                    Готуємо
-                  </span>
+                <div style={{ fontSize: 16.5, fontWeight: 700, color: '#f5f0e8', lineHeight: 1.3, marginBottom: 12 }}>
+                  {v.name}
                 </div>
-
-                <div style={{ fontSize: 13.5, fontWeight: 600, color: GOLD, marginBottom: 8 }}>{v.timbre}</div>
-
-                <p style={{ fontSize: 15, lineHeight: 1.6, color: '#b9c6db', margin: 0 }}>{v.about}</p>
-
-                {/* Місце під програвач — зʼявиться разом із записом */}
-                <div
-                  style={{
-                    marginTop: 16,
-                    height: 40,
-                    borderRadius: 8,
-                    border: '1px dashed rgba(200,212,232,0.22)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: 13,
-                    color: 'rgba(200,212,232,0.5)',
-                  }}
-                >
-                  Зразок з’явиться після запису
-                </div>
+                <audio
+                  controls
+                  preload="none"
+                  src={`/audio/holosy/${v.file}`}
+                  aria-label={`Голос: ${v.name}`}
+                  style={{ width: '100%' }}
+                />
               </div>
             ))}
           </div>
@@ -202,6 +137,32 @@ export default function HolosyPage() {
             </Link>{' '}
             — порахуємо вартість під ваш текст, коли запис стартує.
           </p>
+
+          <div
+            style={{
+              marginTop: 40,
+              paddingTop: 22,
+              borderTop: '1px solid rgba(200,212,232,0.18)',
+              fontSize: 14,
+              lineHeight: 1.6,
+              color: '#8fa3c4',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/ucare-logo.png"
+                alt="uCare"
+                width={120}
+                height={48}
+                style={{ display: 'block', flexShrink: 0 }}
+              />
+              <span style={{ flex: '1 1 280px' }}>
+                Проєкт «Голоси, які вони можуть почути: українські аудіокниги для ветеранів, які втратили зір»
+                реалізується за підтримки uCare (програма uCare Empowerment).
+              </span>
+            </div>
+          </div>
         </div>
       </main>
       <Footer />
