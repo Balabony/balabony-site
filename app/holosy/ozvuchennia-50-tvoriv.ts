@@ -338,5 +338,18 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "slug": "budulaj-zminiv-plan"
       }
     ]
+  },
+  {
+    "author": "Олександр Пономаренко",
+    "works": [
+      {
+        "title": "…коли у серці біль",
+        "slug": "koly-u-sertsi-bil"
+      },
+      {
+        "title": "Дитячі сповіді",
+        "slug": "dityachi-spovidi"
+      }
+    ]
   }
 ]

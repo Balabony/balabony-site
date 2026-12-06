@@ -129,6 +129,32 @@ export default function HolosyPage() {
 
           <div
             style={{
+              background: 'linear-gradient(180deg, #11234a 0%, #0f1e3a 100%)',
+              border: '1px solid rgba(239,159,39,0.4)',
+              borderRadius: 14,
+              padding: '22px 20px',
+              marginBottom: 28,
+            }}
+          >
+            <h2 style={{ fontSize: 19, fontWeight: 700, color: '#f5f0e8', margin: '0 0 10px' }}>
+              Для слухачів з інвалідністю й ветеранів, які втратили зір
+            </h2>
+            <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 10px' }}>
+              Аудіоепізоди створюються для ветеранів і людей з інвалідністю, які не можуть читати самостійно. Кожен епізод
+              перед публікацією перевірятимуть слухачі з інвалідністю: на слух і в мобільному застосунку Балабонів, разом
+              з екранним читанням. Їхні зауваження до звучання й зручності ми враховуємо до виходу запису.
+            </p>
+            <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
+              Ветерани, люди з інвалідністю та переміщені особи з підтвердженим статусом отримують безкоштовний доступ через
+              «Дію»: без паперів, лікарських довідок і поїздок.
+            </p>
+            <Link href="/vstanovyty" style={{ color: GOLD, fontWeight: 700, textDecoration: 'underline', fontSize: 14.5 }}>
+              Як встановити застосунок на телефон
+            </Link>
+          </div>
+
+          <div
+            style={{
               background: '#0f1e3a',
               border: '1px solid rgba(239,159,39,0.22)',
               borderRadius: 14,
@@ -198,8 +224,9 @@ export default function HolosyPage() {
           <div style={{ marginTop: 28 }}>
             <h2 style={{ fontSize: 19, fontWeight: 700, color: '#f5f0e8', margin: '0 0 8px' }}>Історії, які ми озвучуємо</h2>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
-              Ми озвучуємо твори авторів, яких найбільше читають і дочитують на Балабонах. Від кожного автора береться одна
-              або дві окремі історії, без серіалів.
+              Ми записуємо як багатоголосе аудіо сучасну українську прозу авторів, яких найбільше читають і дочитують на
+              Балабонах. Від кожного автора береться одна або дві окремі історії, без серіалів: кожен епізод сприймається як
+              окреме прослуховування.
             </p>
             <details style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
               <summary style={{ cursor: 'pointer', fontWeight: 700, color: GOLD, fontSize: 15 }}>
