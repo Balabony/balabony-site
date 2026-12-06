@@ -27,6 +27,10 @@ type VoiceCard = {
 
 // 06.12.2026: шість реальних голосів замість чотирьох умовних карток. Тут фрагменти
 // початку історії по 30–40 с, вирізані з повних записів (по ~3 хв) між паузами.
+// Аудіо в /public кешується браузером на рік (immutable). Після заміни файлів підніміть версію,
+// інакше слухачі й далі бачитимуть старі записи.
+const AUDIO_VERSION = '20261206b'
+
 const PHOTO_BASE = 'https://lvivdim.com/wp-content/uploads/igs-media/ucare-studio-'
 
 const VOICES: VoiceCard[] = [
@@ -115,7 +119,7 @@ export default function HolosyPage() {
                 <audio
                   controls
                   preload="none"
-                  src={`/audio/holosy/${v.file}`}
+                  src={`/audio/holosy/${v.file}?v=${AUDIO_VERSION}`}
                   aria-label={`Голос: ${v.name}`}
                   style={{ width: '100%', height: 40 }}
                 />
