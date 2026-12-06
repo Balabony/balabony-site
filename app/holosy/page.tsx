@@ -33,6 +33,19 @@ const VOICES: VoiceCard[] = [
   { name: 'Оксана', file: 'holos-6-oksana-vstup.mp3' },
 ]
 
+/** Намальований значок звукової хвилі: у кожного голосу свій візерунок стовпчиків. */
+function WaveMark({ seed }: { seed: number }) {
+  const bars = [0, 1, 2, 3, 4, 5, 6].map((k) => 5 + ((seed * 7 + k * 11 + k * k * 3) % 17))
+  return (
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style={{ flexShrink: 0 }}>
+      <circle cx="22" cy="22" r="21" fill="rgba(239,159,39,0.10)" stroke="rgba(239,159,39,0.45)" />
+      {bars.map((h, k) => (
+        <rect key={k} x={9.5 + k * 4.2} y={22 - h / 2} width="2.4" height={h} rx="1.2" fill="#ef9f27" />
+      ))}
+    </svg>
+  )
+}
+
 export default function HolosyPage() {
   return (
     <ThemeProvider>
@@ -68,30 +81,34 @@ export default function HolosyPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
               gap: 16,
               marginBottom: 32,
             }}
           >
-            {VOICES.map((v) => (
+            {VOICES.map((v, i) => (
               <div
                 key={v.name}
                 style={{
-                  background: '#0f1e3a',
-                  border: '1px solid rgba(239,159,39,0.22)',
-                  borderRadius: 14,
-                  padding: '20px 20px 22px',
+                  background: 'linear-gradient(180deg, #11234a 0%, #0f1e3a 100%)',
+                  border: '1px solid rgba(239,159,39,0.28)',
+                  borderRadius: 16,
+                  padding: '22px 20px 20px',
                 }}
               >
-                <div style={{ fontSize: 16.5, fontWeight: 700, color: '#f5f0e8', lineHeight: 1.3, marginBottom: 12 }}>
-                  {v.name}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
+                  <WaveMark seed={i} />
+                  <div>
+                    <div style={{ fontSize: 19, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.2 }}>{v.name}</div>
+                    <div style={{ fontSize: 12.5, color: '#8fa3c4', marginTop: 3 }}>Коротка фраза голосу</div>
+                  </div>
                 </div>
                 <audio
                   controls
                   preload="none"
                   src={`/audio/holosy/${v.file}`}
                   aria-label={`Голос: ${v.name}`}
-                  style={{ width: '100%' }}
+                  style={{ width: '100%', height: 40 }}
                 />
               </div>
             ))}
