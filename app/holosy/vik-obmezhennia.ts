@@ -1,0 +1,26 @@
+// Віковий рейтинг творів: 0+, 6+, 12+, 16+, 18+. Ключ — slug історії.
+// Для творів без запису в цьому списку значок не показуємо (або 18+, якщо в базі стоїть is_adult).
+export type VikRating = '0+' | '6+' | '12+' | '16+' | '18+'
+
+export const VIK_ZA_SLUG: Record<string, VikRating> = {
+  'zaichyk-iakyi-zbyrav-tyshu': '0+',
+  'malenka-khaziaika-i-kukhlyk-moloka': '0+',
+  'yak-my-z-roneyu-upiymaly-pryvyda': '6+',
+  'mykyta-i-zabutyi-stavok': '6+',
+  'zirka-rizdvianoho-dyva': '6+',
+  'mriyi-zdijsnyuyutsya': '12+',
+  'zimova-kazka': '16+',
+  'den-sekondu': '16+',
+}
+
+export function vikDlyaSlug(slug: string, isAdult?: boolean | null): VikRating | undefined {
+  return VIK_ZA_SLUG[slug] ?? (isAdult ? '18+' : undefined)
+}
+
+export const VIK_KOLIR: Record<VikRating, string> = {
+  '0+': '#2f8f6b',
+  '6+': '#2f8f6b',
+  '12+': '#b8801a',
+  '16+': '#b5571f',
+  '18+': '#9b1b1e',
+}
