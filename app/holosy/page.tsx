@@ -165,39 +165,6 @@ export default async function HolosyPage() {
             </Link>
           </div>
 
-          <div
-            style={{
-              background: '#0f1e3a',
-              border: '1px solid rgba(239,159,39,0.22)',
-              borderRadius: 14,
-              padding: '22px 20px',
-              marginBottom: 28,
-            }}
-          >
-            <h2 style={{ fontSize: 19, fontWeight: 700, color: '#f5f0e8', margin: '0 0 10px' }}>
-              Пробний запис
-            </h2>
-            <p style={{ fontSize: 15, lineHeight: 1.65, color: '#b9c6db', margin: '0 0 16px' }}>
-              Серія «Панас і 5G на вишні» — щоб почути темп і манеру читання.
-              Це чернетка, а не фінальний голос платформи.
-            </p>
-            <Link
-              href="/demo"
-              style={{
-                display: 'inline-block',
-                background: GOLD,
-                color: NAVY_DEEP,
-                borderRadius: 10,
-                padding: '13px 24px',
-                fontSize: 15,
-                fontWeight: 700,
-                textDecoration: 'none',
-              }}
-            >
-              Послухати демо →
-            </Link>
-          </div>
-
           <p style={{ fontSize: 15, lineHeight: 1.65, color: '#8fa3c4', margin: 0 }}>
             Хочете аудіоверсію своєї книги чи серіалу?{' '}
             <Link href="/become-author" style={{ color: GOLD, fontWeight: 600 }}>
