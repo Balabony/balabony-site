@@ -101,7 +101,8 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "День секонду",
-        "slug": "den-sekondu"
+        "slug": "den-sekondu",
+        "audio": "/audio/istorii/den-sekondu.mp3"
       }
     ]
   },
