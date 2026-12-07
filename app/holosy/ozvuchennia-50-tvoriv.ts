@@ -1,6 +1,8 @@
 // Список творів для озвучення (проєкт «Голоси, які вони можуть почути»).
 // Автори йдуть у порядку рейтингу дочитувань; у кожного 1–3 окремі твори, без серіалів.
-export type OzvuchennyaAuthor = { author: string; works: { title: string; slug: string }[] }
+// audio і video: шлях до файлу в /public або повне посилання. Додаємо лише тоді, коли запис справді готовий.
+export type OzvuchennyaWork = { title: string; slug: string; audio?: string; video?: string }
+export type OzvuchennyaAuthor = { author: string; works: OzvuchennyaWork[] }
 
 export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
   {
@@ -274,7 +276,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Зайчик, який збирав тишу",
-        "slug": "zaichyk-iakyi-zbyrav-tyshu"
+        "slug": "zaichyk-iakyi-zbyrav-tyshu",
+        "audio": "/audio/istorii/zaichyk-iakyi-zbyrav-tyshu.mp3",
+        "video": "/video/istorii/zaichyk-iakyi-zbyrav-tyshu.mp4"
       }
     ]
   },

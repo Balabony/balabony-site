@@ -31,7 +31,26 @@ type VoiceCard = {
 // інакше слухачі й далі бачитимуть старі записи.
 const AUDIO_VERSION = '20261206c'
 
-const PHOTO_BASE = 'https://lvivdim.com/wp-content/uploads/igs-media/ucare-studio-'
+const MEDIA_BTN: React.CSSProperties = {
+  cursor: 'pointer',
+  listStyle: 'none',
+  display: 'inline-block',
+  border: '1px solid rgba(239,159,39,0.6)',
+  borderRadius: 999,
+  padding: '3px 12px',
+  fontSize: 13,
+  fontWeight: 700,
+  color: GOLD,
+}
+
+const MEDIA_BTN_LINK: React.CSSProperties = {
+  ...MEDIA_BTN,
+  textDecoration: 'none',
+  color: '#f5f0e8',
+  borderColor: 'rgba(245,240,232,0.4)',
+}
+
+const PHOTO_BASE ='https://lvivdim.com/wp-content/uploads/igs-media/ucare-studio-'
 
 const VOICES: VoiceCard[] = [
   { name: 'Ксеня', file: 'holos-1-ksenia-fragment.mp3', photo: 1 },
@@ -227,12 +246,40 @@ export default function HolosyPage() {
                     </Link>
                     {' — '}
                     {a.works.map((w, i) => (
-                      <span key={w.slug}>
-                        {i > 0 ? ', ' : ''}
+                      <div key={w.slug} style={{ display: 'block', marginTop: i > 0 ? 8 : 4 }}>
                         <Link href={`/stories/${w.slug}`} style={{ color: GOLD, textDecoration: 'underline' }}>
                           {w.title}
                         </Link>
-                      </span>
+                        <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 8, marginLeft: 10, verticalAlign: 'middle' }}>
+                          {w.audio && (
+                            <details style={{ display: 'inline-block' }}>
+                              <summary style={MEDIA_BTN}>Слухати</summary>
+                              <audio
+                                controls
+                                preload="none"
+                                src={`${w.audio}?v=${AUDIO_VERSION}`}
+                                aria-label={`Слухати: ${w.title}`}
+                                style={{ display: 'block', width: 'min(420px, 80vw)', height: 40, marginTop: 8 }}
+                              />
+                            </details>
+                          )}
+                          {w.video && (
+                            <details style={{ display: 'inline-block' }}>
+                              <summary style={MEDIA_BTN}>Дивитися відео</summary>
+                              <video
+                                controls
+                                preload="none"
+                                src={`${w.video}?v=${AUDIO_VERSION}`}
+                                aria-label={`Відео: ${w.title}`}
+                                style={{ display: 'block', width: 'min(560px, 86vw)', marginTop: 8, borderRadius: 10, background: '#000' }}
+                              />
+                            </details>
+                          )}
+                          <Link href={`/stories/${w.slug}`} style={MEDIA_BTN_LINK}>
+                            Читати текст
+                          </Link>
+                        </span>
+                      </div>
                     ))}
                   </li>
                 ))}
