@@ -5,6 +5,7 @@ import Link from 'next/link'
 import CoverImage from '../components/CoverImage'
 import BrandCover from '../components/BrandCover'
 import { coverStyle } from '@/lib/cover-frame'
+import { vikDlyaSlug, VIK_KOLIR } from './vik-obmezhennia'
 
 const GOLD = '#ef9f27'
 const AMBER = '#FFB347'
@@ -64,6 +65,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
   const toggle = (k: 'audio' | 'video') => setOpen((c) => (c === k ? null : k))
   const href = `/stories/${w.slug}`
   const real = hasRealCover(w.coverUrl)
+  const vik = vikDlyaSlug(w.slug, w.isAdult)
 
   return (
     <div className="hw-card">
@@ -106,9 +108,13 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
         )}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 'auto' }}>
-          {w.isAdult ? (
-            <span style={{ fontSize: 10, fontWeight: 800, color: '#fff', fontFamily: FONT, background: '#9b1b1e', padding: '3px 8px', borderRadius: 20 }}>
-              18+
+          {vik ? (
+            <span
+              title={`Вікове обмеження ${vik}`}
+              aria-label={`Вікове обмеження ${vik}`}
+              style={{ fontSize: 10, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '3px 8px', borderRadius: 20 }}
+            >
+              {vik}
             </span>
           ) : null}
           {w.minutes ? (

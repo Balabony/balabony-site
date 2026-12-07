@@ -27,6 +27,7 @@ import StoryRecipe from '@/app/components/StoryRecipe'
 import ContestBadge from '@/app/components/ContestBadge'
 import SeriesNav, { SeriesBadge, type SeriesPart } from '@/app/components/SeriesNav'
 import { dbQuery } from '@/lib/db'
+import { vikDlyaSlug, VIK_KOLIR } from '../../holosy/vik-obmezhennia'
 import { parseCycle } from '@/lib/cycle-order'
 import { CONTESTS } from '@/lib/contests'
 
@@ -40,6 +41,7 @@ const FONT      = "'Montserrat', Arial, sans-serif"
 interface StoryRow {
   id:                string
   title:             string
+  slug:              string | null
   author_name:       string
   author_id:         string | null
   status?:           string | null
@@ -442,6 +444,18 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
           <h1 style={{ fontSize: 'clamp(22px, 5.5vw, 28px)', fontWeight: 800, color: '#f5f0e8', lineHeight: 1.25, margin: '14px 0 10px', fontFamily: FONT, textWrap: 'balance' }}>
             {story.title}
           </h1>
+          {(() => {
+            const vik = vikDlyaSlug(story.slug ?? '', story.is_adult)
+            return vik ? (
+              <span
+                title={`Вікове обмеження ${vik}`}
+                aria-label={`Вікове обмеження ${vik}`}
+                style={{ display: 'inline-block', fontSize: 12, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '3px 10px', borderRadius: 20, margin: '0 0 10px' }}
+              >
+                {vik}
+              </span>
+            ) : null
+          })()}
 
           {/* Meta row */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
