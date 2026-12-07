@@ -4,8 +4,11 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { ThemeProvider } from '../context/ThemeContext'
 import { OZVUCHENNYA_50 } from './ozvuchennia-50-tvoriv'
-import { authorSlug } from '@/lib/author-slug'
-import WorkMedia from './WorkMedia'
+import HolosyWorkCard, { HolosyStyles, type HolosyCardData } from './HolosyWorkCard'
+import { getSupabaseAdmin } from '@/lib/supabase-server'
+import { toExcerpt } from '@/lib/plain-text'
+
+export const revalidate = 900
 
 const NAVY_DEEP = '#0a1628'
 const GOLD = '#ef9f27'
@@ -43,7 +46,31 @@ const VOICES: VoiceCard[] = [
   { name: 'Оксана', file: 'holos-6-oksana-fragment.mp3', photo: 6 },
 ]
 
-export default function HolosyPage() {
+async function getCards(): Promise<Map<string, Partial<HolosyCardData>>> {
+  const slugs = OZVUCHENNYA_50.flatMap((a) => a.works.map((w) => w.slug))
+  const out = new Map<string, Partial<HolosyCardData>>()
+  try {
+    const { data } = await getSupabaseAdmin()
+      .from('content')
+      .select('slug, cover_url, cover_position, preview_text, duration_minutes')
+      .eq('type', 'story')
+      .in('slug', slugs)
+    for (const r of (data ?? []) as { slug: string; cover_url: string | null; cover_position: string | null; preview_text: string | null; duration_minutes: number | null }[]) {
+      out.set(r.slug, {
+        coverUrl: r.cover_url,
+        coverPosition: r.cover_position ?? undefined,
+        teaser: toExcerpt(r.preview_text, 200),
+        minutes: r.duration_minutes ?? undefined,
+      })
+    }
+  } catch {
+    // без бази картки покажуться з брендовою обкладинкою
+  }
+  return out
+}
+
+export default async function HolosyPage() {
+  const extra = await getCards()
   return (
     <ThemeProvider>
       <Header />
@@ -215,26 +242,21 @@ export default function HolosyPage() {
             </p>
             <div style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
               <div style={{ fontWeight: 700, color: GOLD, fontSize: 15 }}>
-                {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів (ім'я автора веде до його творів)
+                {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів 
               </div>
-              <ol style={{ margin: '14px 0 0', paddingLeft: 22, color: '#c9d4e8', fontSize: 14.5, lineHeight: 1.7 }}>
-                {OZVUCHENNYA_50.map((a) => (
-                  <li key={a.author} style={{ marginBottom: 8 }}>
-                    <Link
-                      href={`/avtor/${authorSlug(a.author)}`}
-                      style={{ color: '#f5f0e8', fontWeight: 700, textDecoration: 'none', borderBottom: '1px dotted rgba(245,240,232,0.5)' }}
-                    >
-                      {a.author}
-                    </Link>
-                    {' — '}
-                    {a.works.map((w, i) => (
-                      <div key={w.slug} style={{ display: 'block', marginTop: i > 0 ? 8 : 4 }}>
-                        <WorkMedia title={w.title} slug={w.slug} audio={w.audio} video={w.video} version={AUDIO_VERSION} />
-                      </div>
-                    ))}
-                  </li>
+              <HolosyStyles />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(275px, 100%), 1fr))', gap: 20, alignItems: 'stretch', marginTop: 16 }}>
+                {OZVUCHENNYA_50.flatMap((a) =>
+                  a.works.map((w) => ({ a, w })),
+                ).map(({ a, w }, i) => (
+                  <HolosyWorkCard
+                    key={w.slug}
+                    version={AUDIO_VERSION}
+                    priority={i < 2}
+                    w={{ slug: w.slug, title: w.title, author: a.author, audio: w.audio, video: w.video, coverUrl: null, teaser: '', ...extra.get(w.slug) }}
+                  />
                 ))}
-              </ol>
+              </div>
             </div>
           </div>
         </div>
