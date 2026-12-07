@@ -10,7 +10,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Як ми з Ронею впіймали привида",
-        "slug": "yak-my-z-roneyu-upiymaly-pryvyda"
+        "slug": "yak-my-z-roneyu-upiymaly-pryvyda",
+        "audio": "/audio/istorii/yak-my-z-roneyu-upiymaly-pryvyda.mp3",
+        "audioMinutes": 13
       },
       {
         "title": "Сновида",
