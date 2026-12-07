@@ -172,7 +172,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Микита і забутий ставок",
-        "slug": "mykyta-i-zabutyi-stavok"
+        "slug": "mykyta-i-zabutyi-stavok",
+        "audio": "/audio/istorii/mykyta-i-zabutyi-stavok.mp3",
+        "audioMinutes": 17
       }
     ]
   },
