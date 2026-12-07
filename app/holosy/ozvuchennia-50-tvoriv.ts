@@ -38,7 +38,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Зимова казка",
-        "slug": "zimova-kazka"
+        "slug": "zimova-kazka",
+        "audio": "/audio/istorii/zimova-kazka.mp3",
+        "audioMinutes": 15
       },
       {
         "title": "Щасливий камінь",
