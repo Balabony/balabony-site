@@ -117,7 +117,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
               {vik}
             </span>
           ) : null}
-          {w.minutes ? (
+          {w.minutes && !w.audio ? (
             <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
               {w.minutes} хв
             </span>
