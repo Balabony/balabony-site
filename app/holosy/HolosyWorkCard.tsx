@@ -19,6 +19,7 @@ export type HolosyCardData = {
   teaser: string
   genre?: string
   minutes?: number
+  isAdult?: boolean
   audio?: string
   video?: string
 }
@@ -104,6 +105,11 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
         )}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 'auto' }}>
+          {w.isAdult ? (
+            <span style={{ fontSize: 10, fontWeight: 800, color: '#fff', fontFamily: FONT, background: '#9b1b1e', padding: '3px 8px', borderRadius: 20 }}>
+              18+
+            </span>
+          ) : null}
           {w.minutes ? (
             <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
               {w.minutes} хв

@@ -7,6 +7,7 @@ import { OZVUCHENNYA_50 } from './ozvuchennia-50-tvoriv'
 import HolosyWorkCard, { HolosyStyles, type HolosyCardData } from './HolosyWorkCard'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { toExcerpt } from '@/lib/plain-text'
+import { GENRE_PAGES, isGenre } from '@/lib/genres'
 
 export const revalidate = 900
 
@@ -46,21 +47,64 @@ const VOICES: VoiceCard[] = [
   { name: 'Оксана', file: 'holos-6-oksana-fragment.mp3', photo: 6 },
 ]
 
-async function getCards(): Promise<Map<string, Partial<HolosyCardData>>> {
+const AMBER_KIDS = '#7fd1ae'
+
+// Порядок розділів: спершу військова проза, дитячі й казки — в самому кінці.
+const GENRE_ORDER = [
+  'Військова проза',
+  'Життєві історії',
+  'Сімейна історія',
+  'Драма',
+  'Про кохання',
+  'Спогади',
+  'Гумор',
+  'Містика',
+  'Детектив',
+  'Фантастика',
+  'Інтерв\'ю',
+  'Дитяче оповідання',
+  'Казка',
+]
+const KIDS_GENRES = ['Дитяче оповідання', 'Казка']
+
+type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
+
+function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] {
+  const map = new Map<string, Group>()
+  for (const it of items) {
+    const key = it.genreKey
+    let g = map.get(key)
+    if (!g) {
+      const title = isGenre(key) ? GENRE_PAGES[key].title : key
+      g = { key, title, kids: KIDS_GENRES.includes(key), items: [] }
+      map.set(key, g)
+    }
+    g.items.push(it)
+  }
+  const rank = (k: string) => {
+    const i = GENRE_ORDER.indexOf(k)
+    return i === -1 ? GENRE_ORDER.length - 2 - 0.5 : i
+  }
+  return [...map.values()].sort((a, b) => rank(a.key) - rank(b.key))
+}
+
+async function getCards(): Promise<Map<string, Partial<HolosyCardData> & { genreKey?: string }>> {
   const slugs = OZVUCHENNYA_50.flatMap((a) => a.works.map((w) => w.slug))
-  const out = new Map<string, Partial<HolosyCardData>>()
+  const out = new Map<string, Partial<HolosyCardData> & { genreKey?: string }>()
   try {
     const { data } = await getSupabaseAdmin()
       .from('content')
-      .select('slug, cover_url, cover_position, preview_text, duration_minutes')
+      .select('slug, cover_url, cover_position, preview_text, duration_minutes, genre, is_adult')
       .eq('type', 'story')
       .in('slug', slugs)
-    for (const r of (data ?? []) as { slug: string; cover_url: string | null; cover_position: string | null; preview_text: string | null; duration_minutes: number | null }[]) {
+    for (const r of (data ?? []) as { slug: string; cover_url: string | null; cover_position: string | null; preview_text: string | null; duration_minutes: number | null; genre: string | null; is_adult: boolean | null }[]) {
       out.set(r.slug, {
         coverUrl: r.cover_url,
         coverPosition: r.cover_position ?? undefined,
         teaser: toExcerpt(r.preview_text, 200),
         minutes: r.duration_minutes ?? undefined,
+        isAdult: !!r.is_adult,
+        genreKey: (r.genre ?? '').trim() || 'Життєві історії',
       })
     }
   } catch {
@@ -71,14 +115,62 @@ async function getCards(): Promise<Map<string, Partial<HolosyCardData>>> {
 
 export default async function HolosyPage() {
   const extra = await getCards()
+  const all = OZVUCHENNYA_50.flatMap((a) =>
+    a.works.map((w) => {
+      const e = extra.get(w.slug)
+      return {
+        slug: w.slug,
+        title: w.title,
+        author: a.author,
+        audio: w.audio,
+        video: w.video,
+        coverUrl: e?.coverUrl ?? null,
+        coverPosition: e?.coverPosition,
+        teaser: e?.teaser ?? '',
+        minutes: e?.minutes,
+        isAdult: e?.isAdult,
+        genreKey: e?.genreKey ?? 'Життєві історії',
+      }
+    }),
+  )
+  const groups = buildGroups(all)
   return (
     <ThemeProvider>
       <Header />
       <main style={{ background: NAVY_DEEP, padding: '48px 20px 72px', fontFamily: FONT }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
-          <h1 style={{ fontSize: 32, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 14px' }}>
+          <section>
+            <h1 style={{ fontSize: 30, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 12px' }}>Історії, які ми озвучуємо</h1>
+            <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
+              Ми записуємо як багатоголосе аудіо сучасну українську прозу авторів, яких найбільше читають і дочитують у нас.
+              Усього 50 аудіоепізодів: сорок озвучуємо за підтримки uCare, ще десять записуємо за власний кошт. Загальна
+              тривалість понад 14 годин.
+            </p>
+            <div style={{ fontWeight: 700, color: GOLD, fontSize: 15, marginBottom: 6 }}>
+              {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів
+            </div>
+            <HolosyStyles />
+            {groups.map((g) => (
+              <div key={g.key} style={{ marginTop: 26 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 700, color: '#f5f0e8', margin: '0 0 4px' }}>
+                  {g.title} <span style={{ color: '#8fa3c4', fontWeight: 600, fontSize: 14 }}>· {g.items.length}</span>
+                </h2>
+                <div style={{ fontSize: 13, color: g.kids ? AMBER_KIDS : '#8fa3c4', fontWeight: 600, marginBottom: 12 }}>
+                  {g.kids ? 'Для дітей' : 'Для дорослих'}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(275px, 100%), 1fr))', gap: 20, alignItems: 'stretch' }}>
+                  {g.items.map((c, i) => (
+                    <HolosyWorkCard key={c.slug} w={c} version={AUDIO_VERSION} priority={g.key === groups[0].key && i < 2} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+
+          <div style={{ marginTop: 56 }} />
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 14px' }}>
             Голоси Балабонів
-          </h1>
+          </h2>
 
           <p style={{ fontSize: 16, lineHeight: 1.65, color: '#dbe4f0', margin: '0 0 26px' }}>
             Шість голосів, якими звучать історії наших авторів. Під кожним — фрагмент на 30–40 секунд, щоб ви могли
@@ -165,39 +257,6 @@ export default async function HolosyPage() {
             </Link>
           </div>
 
-          <div
-            style={{
-              background: '#0f1e3a',
-              border: '1px solid rgba(239,159,39,0.22)',
-              borderRadius: 14,
-              padding: '22px 20px',
-              marginBottom: 28,
-            }}
-          >
-            <h2 style={{ fontSize: 19, fontWeight: 700, color: '#f5f0e8', margin: '0 0 10px' }}>
-              Пробний запис
-            </h2>
-            <p style={{ fontSize: 15, lineHeight: 1.65, color: '#b9c6db', margin: '0 0 16px' }}>
-              Серія «Панас і 5G на вишні» — щоб почути темп і манеру читання.
-              Це чернетка, а не фінальний голос платформи.
-            </p>
-            <Link
-              href="/demo"
-              style={{
-                display: 'inline-block',
-                background: GOLD,
-                color: NAVY_DEEP,
-                borderRadius: 10,
-                padding: '13px 24px',
-                fontSize: 15,
-                fontWeight: 700,
-                textDecoration: 'none',
-              }}
-            >
-              Послухати демо →
-            </Link>
-          </div>
-
           <p style={{ fontSize: 15, lineHeight: 1.65, color: '#8fa3c4', margin: 0 }}>
             Хочете аудіоверсію своєї книги чи серіалу?{' '}
             <Link href="/become-author" style={{ color: GOLD, fontWeight: 600 }}>
@@ -233,32 +292,6 @@ export default async function HolosyPage() {
             </div>
           </div>
 
-          <div style={{ marginTop: 28 }}>
-            <h2 style={{ fontSize: 19, fontWeight: 700, color: '#f5f0e8', margin: '0 0 8px' }}>Історії, які ми озвучуємо</h2>
-            <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
-              Ми записуємо як багатоголосе аудіо сучасну українську прозу авторів, яких найбільше читають і дочитують у нас.
-              Усього 50 аудіоепізодів: сорок озвучуємо за підтримки uCare, ще десять записуємо за власний кошт. Загальна
-              тривалість понад 14 годин.
-            </p>
-            <div style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
-              <div style={{ fontWeight: 700, color: GOLD, fontSize: 15 }}>
-                {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів 
-              </div>
-              <HolosyStyles />
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(275px, 100%), 1fr))', gap: 20, alignItems: 'stretch', marginTop: 16 }}>
-                {OZVUCHENNYA_50.flatMap((a) =>
-                  a.works.map((w) => ({ a, w })),
-                ).map(({ a, w }, i) => (
-                  <HolosyWorkCard
-                    key={w.slug}
-                    version={AUDIO_VERSION}
-                    priority={i < 2}
-                    w={{ slug: w.slug, title: w.title, author: a.author, audio: w.audio, video: w.video, coverUrl: null, teaser: '', ...extra.get(w.slug) }}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </main>
       <Footer />
