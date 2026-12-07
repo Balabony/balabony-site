@@ -1,7 +1,7 @@
 // Список творів для озвучення (проєкт «Голоси, які вони можуть почути»).
 // Автори йдуть у порядку рейтингу дочитувань; у кожного 1–3 окремі твори, без серіалів.
 // audio і video: шлях до файлу в /public або повне посилання. Додаємо лише тоді, коли запис справді готовий.
-export type OzvuchennyaWork = { title: string; slug: string; audio?: string; video?: string }
+export type OzvuchennyaWork = { title: string; slug: string; audio?: string; audioMinutes?: number; video?: string }
 export type OzvuchennyaAuthor = { author: string; works: OzvuchennyaWork[] }
 
 export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
@@ -102,7 +102,8 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "День секонду",
         "slug": "den-sekondu",
-        "audio": "/audio/istorii/den-sekondu.mp3"
+        "audio": "/audio/istorii/den-sekondu.mp3",
+        "audioMinutes": 66
       }
     ]
   },
@@ -279,6 +280,7 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "title": "Зайчик, який збирав тишу",
         "slug": "zaichyk-iakyi-zbyrav-tyshu",
         "audio": "/audio/istorii/zaichyk-iakyi-zbyrav-tyshu.mp3",
+        "audioMinutes": 8,
         "video": "/video/istorii/zaichyk-iakyi-zbyrav-tyshu.mp4"
       }
     ]

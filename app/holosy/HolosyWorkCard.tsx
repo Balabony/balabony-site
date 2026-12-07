@@ -21,6 +21,7 @@ export type HolosyCardData = {
   minutes?: number
   isAdult?: boolean
   audio?: string
+  audioMinutes?: number
   video?: string
 }
 
@@ -117,7 +118,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
           ) : null}
           {w.audio && (
             <button type="button" style={open === 'audio' ? BTN_ON : BTN} aria-expanded={open === 'audio'} onClick={() => toggle('audio')}>
-              Слухати
+              Слухати{w.audioMinutes ? ` · ${w.audioMinutes} хв` : ''}
             </button>
           )}
           {w.video && (
