@@ -202,7 +202,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Відьма, відьма!",
-        "slug": "vidma-vidma"
+        "slug": "vidma-vidma",
+        "audio": "/audio/istorii/vidma-vidma.mp3",
+        "audioMinutes": 11
       },
       {
         "title": "Внуця. Історія про другу дружину мого діда",
