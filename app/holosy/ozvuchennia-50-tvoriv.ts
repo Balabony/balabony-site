@@ -164,7 +164,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Зірка різдвяного дива",
-        "slug": "zirka-rizdvianoho-dyva"
+        "slug": "zirka-rizdvianoho-dyva",
+        "audio": "/audio/istorii/zirka-rizdvianoho-dyva.mp3",
+        "audioMinutes": 25
       },
       {
         "title": "Микита і забутий ставок",
