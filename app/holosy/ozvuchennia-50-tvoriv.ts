@@ -240,7 +240,7 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "author": "Олександр Трегубов",
     "works": [
       {
-        "title": "Практикантка",
+        "title": "Ексклюзивне інтерв’ю",
         "slug": "ekskliuzyvne-interviu"
       }
     ]
