@@ -157,11 +157,11 @@ export default async function HolosyPage() {
       <main style={{ background: NAVY_DEEP, padding: '48px 20px 72px', fontFamily: FONT }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
           <section>
-            <h1 style={{ fontSize: 30, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 12px' }}>Історії, які ми озвучуємо</h1>
+            <h1 style={{ fontSize: 30, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 12px' }}>Українські аудіоісторії для ветеранів та людей із порушеннями зору</h1>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
-              Ми записуємо як багатоголосе аудіо сучасну українську прозу авторів, яких найбільше читають і дочитують у нас.
-              Усього 50 аудіоепізодів: сорок озвучуємо за підтримки uCare, ще десять записуємо за власний кошт. Загальна
-              тривалість понад 14 годин.
+              Ми записали як багатоголосе аудіо сучасну українську прозу авторів, яких найбільше читають і дочитують у нас.
+              У межах проєкту «Українські аудіоісторії для ветеранів та людей із порушеннями зору» озвучено 50 історій:
+              сорок за підтримки uCare, ще десять за власний кошт. Загальна тривалість понад 14 годин.
             </p>
             <div style={{ fontWeight: 700, color: GOLD, fontSize: 15, marginBottom: 6 }}>
               {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів
@@ -273,14 +273,6 @@ export default async function HolosyPage() {
               Як встановити застосунок на телефон
             </Link>
           </div>
-
-          <p style={{ fontSize: 15, lineHeight: 1.65, color: '#8fa3c4', margin: 0 }}>
-            Хочете аудіоверсію своєї книги чи серіалу?{' '}
-            <Link href="/become-author" style={{ color: GOLD, fontWeight: 600 }}>
-              Залиште заявку
-            </Link>{' '}
-            — порахуємо вартість під ваш текст.
-          </p>
 
           <div
             style={{
