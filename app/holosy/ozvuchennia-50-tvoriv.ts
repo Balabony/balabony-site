@@ -16,7 +16,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Сновида",
-        "slug": "snovida"
+        "slug": "snovida",
+        "audio": "/audio/istorii/snovida.mp3",
+        "audioMinutes": 14
       }
     ]
   },
