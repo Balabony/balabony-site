@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import { ThemeProvider } from '../context/ThemeContext'
 import { OZVUCHENNYA_50 } from './ozvuchennia-50-tvoriv'
 import { authorSlug } from '@/lib/author-slug'
+import WorkMedia from './WorkMedia'
 
 const NAVY_DEEP = '#0a1628'
 const GOLD = '#ef9f27'
@@ -30,25 +31,6 @@ type VoiceCard = {
 // Аудіо в /public кешується браузером на рік (immutable). Після заміни файлів підніміть версію,
 // інакше слухачі й далі бачитимуть старі записи.
 const AUDIO_VERSION = '20261206c'
-
-const MEDIA_BTN: React.CSSProperties = {
-  cursor: 'pointer',
-  listStyle: 'none',
-  display: 'inline-block',
-  border: '1px solid rgba(239,159,39,0.6)',
-  borderRadius: 999,
-  padding: '3px 12px',
-  fontSize: 13,
-  fontWeight: 700,
-  color: GOLD,
-}
-
-const MEDIA_BTN_LINK: React.CSSProperties = {
-  ...MEDIA_BTN,
-  textDecoration: 'none',
-  color: '#f5f0e8',
-  borderColor: 'rgba(245,240,232,0.4)',
-}
 
 const PHOTO_BASE ='https://lvivdim.com/wp-content/uploads/igs-media/ucare-studio-'
 
@@ -231,10 +213,10 @@ export default function HolosyPage() {
               Усього 50 аудіоепізодів: сорок озвучуємо за підтримки uCare, ще десять записуємо за власний кошт. Загальна
               тривалість понад 14 годин.
             </p>
-            <details style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 700, color: GOLD, fontSize: 15 }}>
-                Показати список: {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів (ім'я автора веде до його творів)
-              </summary>
+            <div style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
+              <div style={{ fontWeight: 700, color: GOLD, fontSize: 15 }}>
+                {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів (ім'я автора веде до його творів)
+              </div>
               <ol style={{ margin: '14px 0 0', paddingLeft: 22, color: '#c9d4e8', fontSize: 14.5, lineHeight: 1.7 }}>
                 {OZVUCHENNYA_50.map((a) => (
                   <li key={a.author} style={{ marginBottom: 8 }}>
@@ -247,44 +229,13 @@ export default function HolosyPage() {
                     {' — '}
                     {a.works.map((w, i) => (
                       <div key={w.slug} style={{ display: 'block', marginTop: i > 0 ? 8 : 4 }}>
-                        <Link href={`/stories/${w.slug}`} style={{ color: GOLD, textDecoration: 'underline' }}>
-                          {w.title}
-                        </Link>
-                        <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 8, marginLeft: 10, verticalAlign: 'middle' }}>
-                          {w.audio && (
-                            <details style={{ display: 'inline-block' }}>
-                              <summary style={MEDIA_BTN}>Слухати</summary>
-                              <audio
-                                controls
-                                preload="none"
-                                src={`${w.audio}?v=${AUDIO_VERSION}`}
-                                aria-label={`Слухати: ${w.title}`}
-                                style={{ display: 'block', width: 'min(420px, 80vw)', height: 40, marginTop: 8 }}
-                              />
-                            </details>
-                          )}
-                          {w.video && (
-                            <details style={{ display: 'inline-block' }}>
-                              <summary style={MEDIA_BTN}>Дивитися відео</summary>
-                              <video
-                                controls
-                                preload="none"
-                                src={`${w.video}?v=${AUDIO_VERSION}`}
-                                aria-label={`Відео: ${w.title}`}
-                                style={{ display: 'block', width: 'min(560px, 86vw)', marginTop: 8, borderRadius: 10, background: '#000' }}
-                              />
-                            </details>
-                          )}
-                          <Link href={`/stories/${w.slug}`} style={MEDIA_BTN_LINK}>
-                            Читати текст
-                          </Link>
-                        </span>
+                        <WorkMedia title={w.title} slug={w.slug} audio={w.audio} video={w.video} version={AUDIO_VERSION} />
                       </div>
                     ))}
                   </li>
                 ))}
               </ol>
-            </details>
+            </div>
           </div>
         </div>
       </main>
