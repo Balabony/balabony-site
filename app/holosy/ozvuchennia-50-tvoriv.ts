@@ -160,7 +160,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Маленька хазяйка і кухлик молока",
-        "slug": "malenka-khaziaika-i-kukhlyk-moloka"
+        "slug": "malenka-khaziaika-i-kukhlyk-moloka",
+        "audio": "/audio/istorii/malenka-khaziaika-i-kukhlyk-moloka.mp3",
+        "audioMinutes": 13
       },
       {
         "title": "Зірка різдвяного дива",
