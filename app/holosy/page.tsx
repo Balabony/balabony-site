@@ -33,7 +33,7 @@ type VoiceCard = {
 // початку історії по 30–40 с, вирізані з повних записів (по ~3 хв) між паузами.
 // Аудіо в /public кешується браузером на рік (immutable). Після заміни файлів підніміть версію,
 // інакше слухачі й далі бачитимуть старі записи.
-const AUDIO_VERSION = '20261207a'
+const AUDIO_VERSION = '20261207b'
 
 const PHOTO_BASE ='https://lvivdim.com/wp-content/uploads/igs-media/ucare-studio-'
 
@@ -140,6 +140,7 @@ export default async function HolosyPage() {
         title: w.title,
         author: a.author,
         audio: w.audio,
+        audioMinutes: w.audioMinutes,
         video: w.video,
         coverUrl: e?.coverUrl ?? null,
         coverPosition: e?.coverPosition,
