@@ -67,6 +67,18 @@ const GENRE_ORDER = [
 ]
 const KIDS_GENRES = ['Дитяче оповідання', 'Казка']
 
+// Історії, де війна — основна тема чи тло сюжету, але в базі жанр поставлено інший (07.12.2026, ручна перевірка текстів).
+const WAR_SLUGS = new Set([
+  'iakby-ne-viina-iakby-ne-vona',
+  'reanimatsiia-valsu',
+  'sho-take-shastya',
+  'sonechko368',
+  'spovid-vchitelki',
+  'mriyi-zdijsnyuyutsya',
+  'zirka-rizdvianoho-dyva',
+  'dityachi-spovidi',
+])
+
 type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
 
 function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] {
@@ -129,7 +141,7 @@ export default async function HolosyPage() {
         teaser: e?.teaser ?? '',
         minutes: e?.minutes,
         isAdult: e?.isAdult,
-        genreKey: e?.genreKey ?? 'Життєві історії',
+        genreKey: WAR_SLUGS.has(w.slug) ? 'Військова проза' : e?.genreKey ?? 'Життєві історії',
       }
     }),
   )
