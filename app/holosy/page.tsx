@@ -7,7 +7,6 @@ import { OZVUCHENNYA_50 } from './ozvuchennia-50-tvoriv'
 import HolosyWorkCard, { HolosyStyles, type HolosyCardData } from './HolosyWorkCard'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { toExcerpt } from '@/lib/plain-text'
-import { GENRE_PAGES, isGenre } from '@/lib/genres'
 
 export const revalidate = 900
 
@@ -49,23 +48,50 @@ const VOICES: VoiceCard[] = [
 
 const AMBER_KIDS = '#7fd1ae'
 
-// Порядок розділів: спершу військова проза, дитячі й казки — в самому кінці.
-const GENRE_ORDER = [
-  'Військова проза',
-  'Життєві історії',
-  'Сімейна історія',
-  'Драма',
-  'Про кохання',
-  'Спогади',
-  'Гумор',
-  'Містика',
-  'Детектив',
-  'Фантастика',
-  'Інтерв\'ю',
-  'Дитяче оповідання',
-  'Казка',
+// Рубрики на сторінці: у базі жанри записані по-різному («гумор», «мемуар», «Казки для дітей 8-12 років»…),
+// тому зводимо їх до кількох зрозумілих читачеві рубрик. Порядок: війна — першою, дитячі — в самому кінці.
+type Rubric = { key: string; title: string; kids: boolean; test: RegExp }
+
+const RUBRICS: Rubric[] = [
+  { key: 'war', title: 'Військова проза', kids: false, test: /війн|військ/ },
+  { key: 'life', title: 'Життєві історії', kids: false, test: /життєв/ },
+  { key: 'family', title: 'Сімейні історії', kids: false, test: /сім/ },
+  { key: 'drama', title: 'Драма', kids: false, test: /драм|сумн/ },
+  { key: 'love', title: 'Про кохання', kids: false, test: /кохан|любов|романт/ },
+  { key: 'memory', title: 'Спогади', kids: false, test: /мемуар|спогад|ностальг/ },
+  { key: 'humor', title: 'Смішні історії', kids: false, test: /гумор|смішн|сатир|комед/ },
+  { key: 'mystic', title: 'Містика', kids: false, test: /містик|жах|горор|трилер|надприрод/ },
+  { key: 'detective', title: 'Детективи', kids: false, test: /детектив/ },
+  { key: 'fantasy', title: 'Фантастика', kids: false, test: /фантаст/ },
+  { key: 'interview', title: 'Інтерв’ю', kids: false, test: /інтерв/ },
+  { key: 'kids', title: 'Казки для дітей', kids: true, test: /казк|дитяч|діт/ },
 ]
-const KIDS_GENRES = ['Дитяче оповідання', 'Казка']
+const DEFAULT_RUBRIC = RUBRICS[1]
+
+function rubricOf(genre: string): Rubric {
+  const g = genre.toLowerCase()
+  // «Казки для дітей…» треба перевірити раніше за «сім» і «любов» тощо, тому дитячу рубрику ловимо першою.
+  const kids = RUBRICS[RUBRICS.length - 1]
+  if (kids.test.test(g)) return kids
+  return RUBRICS.find((r) => r.test.test(g)) ?? DEFAULT_RUBRIC
+}
+
+type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
+
+function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] {
+  const map = new Map<string, Group>()
+  for (const it of items) {
+    const r = it.genreKey === 'Військова проза' ? RUBRICS[0] : rubricOf(it.genreKey)
+    let g = map.get(r.key)
+    if (!g) {
+      g = { key: r.key, title: r.title, kids: r.kids, items: [] }
+      map.set(r.key, g)
+    }
+    g.items.push(it)
+  }
+  const order = (k: string) => RUBRICS.findIndex((r) => r.key === k)
+  return [...map.values()].sort((x, y) => order(x.key) - order(y.key))
+}
 
 // Історії, де війна — основна тема чи тло сюжету, але в базі жанр поставлено інший (07.12.2026, ручна перевірка текстів).
 const WAR_SLUGS = new Set([
@@ -78,27 +104,6 @@ const WAR_SLUGS = new Set([
   'zirka-rizdvianoho-dyva',
   'dityachi-spovidi',
 ])
-
-type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
-
-function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] {
-  const map = new Map<string, Group>()
-  for (const it of items) {
-    const key = it.genreKey
-    let g = map.get(key)
-    if (!g) {
-      const title = isGenre(key) ? GENRE_PAGES[key].title : key
-      g = { key, title, kids: KIDS_GENRES.includes(key), items: [] }
-      map.set(key, g)
-    }
-    g.items.push(it)
-  }
-  const rank = (k: string) => {
-    const i = GENRE_ORDER.indexOf(k)
-    return i === -1 ? GENRE_ORDER.length - 2 - 0.5 : i
-  }
-  return [...map.values()].sort((a, b) => rank(a.key) - rank(b.key))
-}
 
 async function getCards(): Promise<Map<string, Partial<HolosyCardData> & { genreKey?: string }>> {
   const slugs = OZVUCHENNYA_50.flatMap((a) => a.works.map((w) => w.slug))
