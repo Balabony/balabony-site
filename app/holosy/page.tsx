@@ -213,10 +213,10 @@ export default function HolosyPage() {
               Усього 50 аудіоепізодів: сорок озвучуємо за підтримки uCare, ще десять записуємо за власний кошт. Загальна
               тривалість понад 14 годин.
             </p>
-            <details style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 700, color: GOLD, fontSize: 15 }}>
-                Показати список: {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів (ім'я автора веде до його творів)
-              </summary>
+            <div style={{ background: '#0f1e3a', border: '1px solid rgba(239,159,39,0.22)', borderRadius: 14, padding: '14px 18px' }}>
+              <div style={{ fontWeight: 700, color: GOLD, fontSize: 15 }}>
+                {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів (ім'я автора веде до його творів)
+              </div>
               <ol style={{ margin: '14px 0 0', paddingLeft: 22, color: '#c9d4e8', fontSize: 14.5, lineHeight: 1.7 }}>
                 {OZVUCHENNYA_50.map((a) => (
                   <li key={a.author} style={{ marginBottom: 8 }}>
@@ -235,7 +235,7 @@ export default function HolosyPage() {
                   </li>
                 ))}
               </ol>
-            </details>
+            </div>
           </div>
         </div>
       </main>
