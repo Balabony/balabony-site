@@ -206,6 +206,12 @@ export default function AuthorContracts(
           >
             {creating ? 'Формуємо…' : 'Сформувати договір'}
           </button>
+          <a
+            href="/author/contract/sample"
+            style={{ ...linkBtn, marginLeft: 8, display: 'inline-block' }}
+          >
+            Прочитати договір до заповнення даних
+          </a>
           {createErr && <p style={{ color: '#F09595', fontSize: '0.88rem', marginTop: 10 }}>{createErr}</p>}
         </div>
       )}
