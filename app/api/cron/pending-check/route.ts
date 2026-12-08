@@ -78,11 +78,11 @@ export async function GET(req: NextRequest) {
     // 11.11.2026: згода на публікацію — автору один лист, засновнику — що горить (3 дні / прострочене).
     try {
       const cr = await sendConsentReminders()
-      if (cr.sent.length || cr.urgent.length) {
+      if (cr.sent.length || cr.urgent.length || cr.toEditors.length) {
         await sendProblemAlert({
           kind: cr.urgent.length ? 'todo' : 'report', where: 'згода на публікацію',
-          error: `${cr.sent.length ? `Нагадування авторам: ${cr.sent.length}. ` : ''}${cr.urgent.length ? `Без згоди й виходять за 3 дні або прострочені: ${cr.urgent.length}.` : ''}`,
-          extra: [...cr.sent.map((x) => `лист: ${x}`), ...cr.urgent].join(' • '),
+          error: `${cr.sent.length ? `Нагадування авторам: ${cr.sent.length}. ` : ''}${cr.toEditors.length ? `Віддано редакторам (немає згоди, вихід близько): ${cr.toEditors.length}. ` : ''}${cr.urgent.length ? `Без згоди й без редактора, вихід за 3 дні або прострочено: ${cr.urgent.length}.` : ''}`,
+          extra: [...cr.sent.map((x) => `лист: ${x}`), ...cr.toEditors.map((x) => `редактору ${x}`), ...cr.urgent].join(' • '),
         })
       }
     } catch (err) { console.error('[consent-reminder run]', (err as Error)?.message) }
