@@ -67,8 +67,9 @@ export async function sendConsentReminders(): Promise<{ sent: string[]; urgent: 
   // або прострочені, йдуть редакторам, закріпленим за твором (конкурсні серії — через contest_assignments).
   // Богданові лишаються лише ті, у кого редактора немає.
   const u = await dbQuery(
-    `select c.id::text, c.title, c.author_name, c.publish_at, ep.entry_id::text as entry_id
+    `select c.id::text, c.title, c.author_name, c.publish_at, ep.entry_id::text as entry_id, u.email
        from content c
+       left join auth.users u on u.id = c.author_id
        left join contest_episodes ep on ep.content_id = c.id
       where ${NO_CONSENT} and c.publish_at < now() + interval '3 days' order by c.publish_at`,
   )
@@ -93,13 +94,13 @@ export async function sendConsentReminders(): Promise<{ sent: string[]; urgent: 
   const toEditors: string[] = []
   if (byEditor.size && process.env.RESEND_API_KEY) {
     for (const [email, w] of byEditor) {
-      const items = w.items.map((x) => `<li>«${esc(x.title)}» — ${esc(x.author_name ?? '—')}, ${new Date(x.publish_at) < new Date() ? '<b>прострочено</b>' : 'вихід ' + new Date(x.publish_at).toLocaleDateString('uk-UA', { timeZone: 'Europe/Kyiv' })}</li>`).join('')
+      const items = w.items.map((x) => `<li>«${esc(x.title)}» — ${esc(x.author_name ?? '—')}${x.email ? ` (${esc(x.email)})` : ''}, ${new Date(x.publish_at) < new Date() ? '<b>прострочено</b>' : 'вихід ' + new Date(x.publish_at).toLocaleDateString('uk-UA', { timeZone: 'Europe/Kyiv' })}</li>`).join('')
       const html = `<!DOCTYPE html><html lang="uk"><body style="margin:0;padding:24px;background:#081420;font-family:Arial,sans-serif;">
 <div style="max-width:560px;margin:0 auto;background:#0f1f38;border-radius:14px;padding:28px;color:#f5f0e8;line-height:1.7;font-size:16px;">
 <p>Доброго дня${w.name ? `, ${esc(w.name)}` : ''}!</p>
 <p>У ${w.items.length} творів, закріплених за Вами, немає згоди автора на публікацію, а вихід уже близько або дата минула. Без згоди сайт їх не опублікує:</p>
 <ul>${items}</ul>
-<p>Будь ласка, зв'яжіться з авторами, щоб вони дали згоду в кабінеті (кнопка «Дати згоду на публікацію»), або домовтеся про перенесення виходу. Про результат напишіть на ${REPLY_TO}.</p>
+<p>Будь ласка, напишіть авторам (пошта вказана біля кожного твору) і попросіть дати згоду в кабінеті: balabony.com/author/dashboard, кнопка «Дати згоду на публікацію». Доступу до адмінки вам для цього не потрібно. Якщо автор не відповідає, напишіть на ${REPLY_TO}: вихід перенесе Богдан.</p>
 </div></body></html>`
       try {
         await resend.emails.send({
