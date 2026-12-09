@@ -273,6 +273,12 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Пирогів",
         "slug": "pyrohiv"
+      },
+      {
+        "title": "Хмаринка",
+        "slug": "khmarynka",
+        "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Khmarynka_Khodakivska.mp3",
+        "audioMinutes": 7
       }
     ]
   },
