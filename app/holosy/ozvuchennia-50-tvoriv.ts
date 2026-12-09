@@ -387,5 +387,16 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "slug": "dityachi-spovidi"
       }
     ]
+  },
+  {
+    "author": "Євген Волощенко",
+    "works": [
+      {
+        "title": "Осіння насолода",
+        "slug": "osinnia-nasoloda",
+        "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Osinnia_nasoloda_Voloshchenko.mp3",
+        "audioMinutes": 1
+      }
+    ]
   }
 ]
