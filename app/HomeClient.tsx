@@ -249,11 +249,11 @@ export default function HomeClient({
           </p>
         </section>
 
-        {/* 17.10.2026: демо-озвучення — дві історії авторок (згода обох) + серія «Балабонів». Голоси синтезовані. */}
+        {/* 17.10.2026: демо-озвучення — дві історії авторок (згода обох) + серія «Балабонів». */}
         <section aria-labelledby="demo-audio-h" style={{ background: '#FFF8EE', padding: '22px 0', margin: '20px 0' }}>
           <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 20px' }}>
-            <h2 id="demo-audio-h" style={{ color: '#0E1A2B', fontSize: 26, margin: '0 0 6px' }}>Послухайте: перші демо-озвучення</h2>
-            <p style={{ color: '#4a5568', fontSize: 17, margin: '0 0 18px' }}>Історії авторок Балабонів. Голоси синтезовані.</p>
+            <h2 id="demo-audio-h" style={{ color: '#0E1A2B', fontSize: 26, margin: '0 0 6px' }}>Послухайте: перші озвучення</h2>
+            <p style={{ color: '#4a5568', fontSize: 17, margin: '0 0 18px' }}>Історії авторок Балабонів.</p>
             <div style={{ display: 'grid', gap: 12 }}>
               <DemoAudioPlayer compact src="/audio/prividi-minulogo.mp3" title="Привиди минулого" caption="Зоряна Грабар" durationLabel="8:29" href="/stories/prividi-minulogo" />
               <DemoAudioPlayer compact src="/audio/svit-dlya-nogo.mp3" title="Світ для нього" caption="Оксана Ільків" durationLabel="11:56" href="/stories/svit-dlya-nogo" />
