@@ -105,22 +105,24 @@ const WAR_SLUGS = new Set([
   'dityachi-spovidi',
 ])
 
-async function getCards(): Promise<Map<string, Partial<HolosyCardData> & { genreKey?: string }>> {
+async function getCards(): Promise<Map<string, Partial<HolosyCardData> & { genreKey?: string; dbAudio?: string }>> {
   const slugs = OZVUCHENNYA_50.flatMap((a) => a.works.map((w) => w.slug))
-  const out = new Map<string, Partial<HolosyCardData> & { genreKey?: string }>()
+  const out = new Map<string, Partial<HolosyCardData> & { genreKey?: string; dbAudio?: string }>()
   try {
     const { data } = await getSupabaseAdmin()
       .from('content')
-      .select('slug, cover_url, cover_position, preview_text, duration_minutes, genre, is_adult')
+      .select('slug, cover_url, cover_position, preview_text, duration_minutes, genre, is_adult, audio_url, audio_status')
       .eq('type', 'story')
       .in('slug', slugs)
-    for (const r of (data ?? []) as { slug: string; cover_url: string | null; cover_position: string | null; preview_text: string | null; duration_minutes: number | null; genre: string | null; is_adult: boolean | null }[]) {
+    for (const r of (data ?? []) as { slug: string; cover_url: string | null; cover_position: string | null; preview_text: string | null; duration_minutes: number | null; genre: string | null; is_adult: boolean | null; audio_url: string | null; audio_status: string | null }[]) {
       out.set(r.slug, {
         coverUrl: r.cover_url,
         coverPosition: r.cover_position ?? undefined,
         teaser: toExcerpt(r.preview_text, 200),
         minutes: r.duration_minutes ?? undefined,
         isAdult: !!r.is_adult,
+        // Озвучення з бази (audio_status = ready): картка бере його, якщо у списку файл не вказано.
+        dbAudio: r.audio_status === 'ready' && r.audio_url ? r.audio_url : undefined,
         genreKey: (r.genre ?? '').trim() || 'Життєві історії',
       })
     }
@@ -139,8 +141,8 @@ export default async function HolosyPage() {
         slug: w.slug,
         title: w.title,
         author: a.author,
-        audio: w.audio,
-        audioMinutes: w.audioMinutes,
+        audio: w.audio ?? e?.dbAudio,
+        audioMinutes: w.audioMinutes ?? (e?.dbAudio ? e?.minutes : undefined),
         video: w.video,
         coverUrl: e?.coverUrl ?? null,
         coverPosition: e?.coverPosition,

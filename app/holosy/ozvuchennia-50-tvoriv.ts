@@ -19,6 +19,10 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "slug": "snovida",
         "audio": "/audio/istorii/snovida.mp3",
         "audioMinutes": 14
+      },
+      {
+        "title": "Привиди минулого",
+        "slug": "prividi-minulogo"
       }
     ]
   },
@@ -32,6 +36,10 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Помилка",
         "slug": "pomilka"
+      },
+      {
+        "title": "Світ для нього",
+        "slug": "svit-dlya-nogo"
       }
     ]
   },
@@ -47,6 +55,14 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       {
         "title": "Щасливий камінь",
         "slug": "shaslivij-kamin"
+      },
+      {
+        "title": "Квартира №13",
+        "slug": "kvartira-13"
+      },
+      {
+        "title": "Таємний лист",
+        "slug": "tayemnij-list"
       }
     ]
   },
@@ -251,6 +267,10 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "slug": "mriyi-zdijsnyuyutsya",
         "audio": "/audio/istorii/mriyi-zdijsnyuyutsya.mp3",
         "audioMinutes": 8
+      },
+      {
+        "title": "Усе вчасно",
+        "slug": "use-vchasno"
       }
     ]
   },
@@ -396,6 +416,42 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "slug": "osinnia-nasoloda",
         "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Osinnia_nasoloda_Voloshchenko.mp3",
         "audioMinutes": 1
+      }
+    ]
+  },
+  {
+    "author": "Олександра Магомедова",
+    "works": [
+      {
+        "title": "Лісова пригода песика Фітька",
+        "slug": "lisova-pryhoda-pesyka-fitka"
+      }
+    ]
+  },
+  {
+    "author": "Олена Ковтун",
+    "works": [
+      {
+        "title": "Осіння замальовка",
+        "slug": "osinnia-zamalovka"
+      }
+    ]
+  },
+  {
+    "author": "Ганна Мельник",
+    "works": [
+      {
+        "title": "Пригоди Міли та пана кота",
+        "slug": "prigodi-mili-ta-pana-kota"
+      }
+    ]
+  },
+  {
+    "author": "Галина Філонюк",
+    "works": [
+      {
+        "title": "Я чекатиму, сину!",
+        "slug": "ya-chekatimu-sinu"
       }
     ]
   }
