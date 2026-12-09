@@ -279,6 +279,12 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "slug": "khmarynka",
         "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Khmarynka_Khodakivska.mp3",
         "audioMinutes": 7
+      },
+      {
+        "title": "Ліхтарик",
+        "slug": "likhtaryk",
+        "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Likhtaryk_Khodakivska.mp3",
+        "audioMinutes": 8
       }
     ]
   },
