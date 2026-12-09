@@ -264,9 +264,7 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Мрії здійснюються",
-        "slug": "mriyi-zdijsnyuyutsya",
-        "audio": "/audio/istorii/mriyi-zdijsnyuyutsya.mp3",
-        "audioMinutes": 8
+        "slug": "mriyi-zdijsnyuyutsya"
       },
       {
         "title": "Усе вчасно",
