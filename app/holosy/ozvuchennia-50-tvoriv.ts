@@ -98,7 +98,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Зустріч наша пізня…",
-        "slug": "zustrich-nasha-piznya"
+        "slug": "zustrich-nasha-piznya",
+        "audio": "/audio/istorii/zustrich-nasha-piznya.mp3",
+        "audioMinutes": 21
       },
       {
         "title": "Таємне життя зразкового сім’янина",
