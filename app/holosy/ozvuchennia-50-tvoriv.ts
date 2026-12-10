@@ -37,7 +37,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Помилка",
-        "slug": "pomilka"
+        "slug": "pomilka",
+        "audio": "/audio/istorii/pomilka.mp3",
+        "audioMinutes": 28
       },
       {
         "title": "Світ для нього",
