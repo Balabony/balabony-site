@@ -138,7 +138,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Писати про Одесу",
-        "slug": "pysaty-pro-odesu"
+        "slug": "pysaty-pro-odesu",
+        "audio": "/audio/istorii/pysaty-pro-odesu.mp3",
+        "audioMinutes": 9
       }
     ]
   },
