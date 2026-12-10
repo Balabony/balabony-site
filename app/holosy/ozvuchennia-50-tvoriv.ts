@@ -160,7 +160,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Що таке щастя?",
-        "slug": "sho-take-shastya"
+        "slug": "sho-take-shastya",
+        "audio": "/audio/istorii/sho-take-shastya.mp3",
+        "audioMinutes": 29
       },
       {
         "title": "Сонечко",
