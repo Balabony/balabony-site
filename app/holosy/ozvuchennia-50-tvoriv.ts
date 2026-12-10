@@ -58,7 +58,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Щасливий камінь",
-        "slug": "shaslivij-kamin"
+        "slug": "shaslivij-kamin",
+        "audio": "/audio/istorii/shaslivij-kamin.mp3",
+        "audioMinutes": 26
       },
       {
         "title": "Квартира №13",
