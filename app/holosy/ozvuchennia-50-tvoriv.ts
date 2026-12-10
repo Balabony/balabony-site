@@ -70,7 +70,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Таємний лист",
-        "slug": "tayemnij-list"
+        "slug": "tayemnij-list",
+        "audio": "/audio/istorii/tayemnij-list.mp3",
+        "audioMinutes": 8
       }
     ]
   },
