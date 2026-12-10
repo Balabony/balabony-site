@@ -81,7 +81,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Півонії з далеких днів",
-        "slug": "pivoniyi-z-dalekih-dniv"
+        "slug": "pivoniyi-z-dalekih-dniv",
+        "audio": "/audio/istorii/pivoniyi-z-dalekih-dniv.mp3",
+        "audioMinutes": 27
       },
       {
         "title": "Сім зізнань у любові",
