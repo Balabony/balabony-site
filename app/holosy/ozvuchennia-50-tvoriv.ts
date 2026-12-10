@@ -64,7 +64,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Квартира №13",
-        "slug": "kvartira-13"
+        "slug": "kvartira-13",
+        "audio": "/audio/istorii/kvartira-13.mp3",
+        "audioMinutes": 9
       },
       {
         "title": "Таємний лист",
