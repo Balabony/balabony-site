@@ -31,7 +31,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Сестра",
-        "slug": "sestra"
+        "slug": "sestra",
+        "audio": "/audio/istorii/sestra.mp3",
+        "audioMinutes": 28
       },
       {
         "title": "Помилка",
