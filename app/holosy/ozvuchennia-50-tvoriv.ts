@@ -115,7 +115,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Вікно навпроти",
-        "slug": "vikno-navproti"
+        "slug": "vikno-navproti",
+        "audio": "/audio/istorii/vikno-navproti.mp3",
+        "audioMinutes": 32
       },
       {
         "title": "Іван Лідович, або Щирі молитви",
