@@ -166,7 +166,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Сонечко",
-        "slug": "sonechko368"
+        "slug": "sonechko368",
+        "audio": "/audio/istorii/sonechko368.mp3",
+        "audioMinutes": 20
       }
     ]
   },
