@@ -87,7 +87,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Сім зізнань у любові",
-        "slug": "sim-ziznan-u-lyubovi"
+        "slug": "sim-ziznan-u-lyubovi",
+        "audio": "/audio/istorii/sim-ziznan-u-lyubovi.mp3",
+        "audioMinutes": 19
       }
     ]
   },
