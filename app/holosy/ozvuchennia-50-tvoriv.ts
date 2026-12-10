@@ -104,7 +104,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Таємне життя зразкового сім’янина",
-        "slug": "tayemne-zhittya-zrazkovogo-sim-yanina"
+        "slug": "tayemne-zhittya-zrazkovogo-sim-yanina",
+        "audio": "/audio/istorii/tayemne-zhittya-zrazkovogo-sim-yanina.mp3",
+        "audioMinutes": 22
       }
     ]
   },
