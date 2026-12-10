@@ -132,7 +132,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Синдром чиновника",
-        "slug": "syndrom-chynovnyka"
+        "slug": "syndrom-chynovnyka",
+        "audio": "/audio/istorii/syndrom-chynovnyka.mp3",
+        "audioMinutes": 9
       },
       {
         "title": "Писати про Одесу",
