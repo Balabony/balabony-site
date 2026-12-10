@@ -177,7 +177,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Якби не війна, якби не вона...",
-        "slug": "iakby-ne-viina-iakby-ne-vona"
+        "slug": "iakby-ne-viina-iakby-ne-vona",
+        "audio": "/audio/istorii/iakby-ne-viina-iakby-ne-vona.mp3",
+        "audioMinutes": 20
       },
       {
         "title": "Реанімація вальсу",
