@@ -121,7 +121,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Іван Лідович, або Щирі молитви",
-        "slug": "ivan-lidovich-abo-shiri-molitvi"
+        "slug": "ivan-lidovich-abo-shiri-molitvi",
+        "audio": "/audio/istorii/ivan-lidovich-abo-shiri-molitvi.mp3",
+        "audioMinutes": 29
       }
     ]
   },
