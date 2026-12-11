@@ -36,7 +36,7 @@ function plural(n: number, one: string, few: string, many: string): string {
 /** Перші 2–3 речення тексту, без розмітки; обрізаємо по слову, закінчуємо «…». */
 const reEsc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 120): string {
+function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 140): string {
   if (!raw) return ''
   let t = raw
     .replace(/<[^>]*>/g, ' ')
@@ -54,7 +54,7 @@ function hookFrom(raw: string | null | undefined, title: string, author: string 
   const parts = t.split(/(?<=[.!?…»”"])\s+(?=[А-ЯІЇЄҐA-Z«„“"—–])/)
   let out = ''
   for (const p of parts.slice(0, 3)) {
-    if ((out + ' ' + p).trim().length > max && out) break
+    if ((out + ' ' + p).trim().length > max && out.length >= 80) break
     out = (out + ' ' + p).trim()
   }
   if (out.length > max) {
