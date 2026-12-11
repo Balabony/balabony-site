@@ -84,13 +84,15 @@ async function post(token: string, chat: string, r: Row): Promise<boolean> {
   // Кнопок немає: на шпалерах чату вони напівпрозорі й не читаються.
   const FB = 'https://www.facebook.com/profile.php?id=61593491802778'
   const VIBER = 'https://invite.viber.com/?g2=AQBMgFGe%2Fjk0PlcLhJHUZH2E2oZwkFAw%2FlwxOFzMzeyndRSZrPl0L6YpePg1hlZR'
-  // Підпис: три окремі блоки через порожній рядок: читати, конкурси й авторство, соцмережі.
+  // Підпис: три окремі блоки через порожній рядок, кожен зі своїм кольоровим маркером.
+  // Колір тексту посилань у Telegram задає застосунок (завжди синій), тому кольори дають маркери:
+  // помаранчевий (читати, колір сайту), синій (конкурси), зелений (соцмережі).
   const text = [
-    `<a href="${urlOf(r)}"><b>Читати історію повністю →</b></a>`,
+    `🟠  <a href="${urlOf(r)}"><b>Читати історію повністю →</b></a>`,
     '',
-    `<a href="${utm('/konkursy', 'novyi-tvir')}">Літературні конкурси</a>  ·  <a href="${utm('/become-author', 'novyi-tvir')}">Стати автором</a>`,
+    `🔵  <a href="${utm('/konkursy', 'novyi-tvir')}">Літературні конкурси</a>  ·  <a href="${utm('/become-author', 'novyi-tvir')}">Стати автором</a>`,
     '',
-    `Ми в мережах:  <a href="${FB}">Facebook</a>  ·  <a href="${VIBER}">Viber</a>`,
+    `🟢  <a href="${FB}">Facebook</a>  ·  <a href="${VIBER}">Viber</a>`,
   ].join('\n')
   const markup = undefined
   const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=6`
