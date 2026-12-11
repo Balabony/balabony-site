@@ -13,6 +13,7 @@ export const VIK_ZA_SLUG: Record<string, VikRating> = {
   'den-sekondu': '16+',
   'snovida': '16+',
   'vidma-vidma': '16+',
+  'dim-nomer-odyn': '18+',
 }
 
 export function vikDlyaSlug(slug: string, isAdult?: boolean | null): VikRating | undefined {
