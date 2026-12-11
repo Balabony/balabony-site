@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { dbQuery } from '@/lib/db'
 import { CONTESTS, isOpen } from '@/lib/contests'
 import { ACCESS_LABEL, upcoming } from '@/lib/afisha'
+import { workPath } from '@/lib/rss'
 
 /**
  * Автопублікація нових творів у Telegram-канал @balabony.
@@ -59,12 +60,15 @@ type Row = {
   description: string | null
   cover_url: string | null
   author_name: string | null
-  type: 'story' | 'episode'
+  type: string
   series_name: string | null
 }
 
-const urlOf = (r: Row) => utm(`/${r.type === 'episode' ? 'episodes' : 'stories'}/${r.slug}`, 'novyi-tvir')
+const pathOf = (type: string, slug: string) => workPath(type === 'episode' ? 'balabony' : type, slug)
+const urlOf = (r: Row) => utm(pathOf(r.type, r.slug), 'novyi-tvir')
 
+// 11.12.2026: колонки content.series_name у живій базі немає (вона лишилась лише в міграції),
+// через це роут падав на кожному запуску й канал мовчав. Назву серіалу беремо з типу твору.
 async function call(token: string, method: string, body: unknown) {
   return fetch(`https://api.telegram.org/bot${token}/${method}`, {
     method: 'POST',
@@ -75,7 +79,7 @@ async function call(token: string, method: string, body: unknown) {
 
 async function post(token: string, chat: string, r: Row): Promise<boolean> {
   const lines = [`<b>${esc(r.title)}</b>`]
-  if (r.type === 'episode' && r.series_name) lines.push(`Серіал «${esc(r.series_name)}»`)
+  if (r.series_name) lines.push(`Серіал «${esc(r.series_name)}»`)
   else if (r.author_name) lines.push(`Автор: ${esc(r.author_name)}`)
   if (r.description) lines.push('', esc(cut(r.description, 350)))
   lines.push('', `Читати й слухати: ${urlOf(r)}`)
@@ -118,7 +122,8 @@ export async function GET(req: NextRequest) {
     const left = Math.min(PER_RUN, PER_DAY - (await storiesToday()))
     if (left > 0) {
       const due = await dbQuery(
-        `select slug, title, description, cover_url, author_name, type::text as type, series_name
+        `select slug, title, description, cover_url, author_name, type::text as type,
+               case when type::text in ('episode', 'balabony') then 'Балабони' when type::text = 'tysha' then 'Тиша' end as series_name
            from content c
           where status = 'published'
             and published_at is not null
@@ -226,7 +231,8 @@ export async function GET(req: NextRequest) {
       const gap = await dbQuery(`select 1 from tg_channel_posted where posted_at > now() - interval '90 minutes' and ${STORY_FILTER} limit 1`)
       if (!gap.rowCount) {
         const pick = await dbQuery(
-          `select slug, title, description, cover_url, author_name, type::text as type, series_name
+          `select slug, title, description, cover_url, author_name, type::text as type,
+               case when type::text in ('episode', 'balabony') then 'Балабони' when type::text = 'tysha' then 'Тиша' end as series_name
              from content c
             where status = 'published'
               and coalesce(is_adult, false) = false
@@ -259,7 +265,7 @@ export async function GET(req: NextRequest) {
         )
         const rows = top.rows as { slug: string; title: string; type: string }[]
         if (rows.length >= 3) {
-          const list = rows.map((r, i) => `${i + 1}. <a href="${utm(`/${r.type === 'episode' ? 'episodes' : 'stories'}/${r.slug}`, 'tyzhden')}">${esc(r.title)}</a>`).join('\n\n')
+          const list = rows.map((r, i) => `${i + 1}. <a href="${utm(pathOf(r.type, r.slug), 'tyzhden')}">${esc(r.title)}</a>`).join('\n\n')
           const res = await call(token, 'sendMessage', {
             chat_id: chat,
             text: `<b>Нове за тиждень на Балабонах</b>\n\n${list}\n\nЧитати й слухати: ${utm('/', 'tyzhden')}`,
