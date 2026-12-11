@@ -183,7 +183,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Реанімація вальсу",
-        "slug": "reanimatsiia-valsu"
+        "slug": "reanimatsiia-valsu",
+        "audio": "/audio/istorii/reanimatsiia-valsu.mp3",
+        "audioMinutes": 23
       }
     ]
   },
