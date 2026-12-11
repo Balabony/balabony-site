@@ -7,6 +7,7 @@ import { OZVUCHENNYA_50 } from './ozvuchennia-50-tvoriv'
 import HolosyWorkCard, { HolosyStyles, type HolosyCardData } from './HolosyWorkCard'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { toExcerpt } from '@/lib/plain-text'
+import { vikDlyaSlug } from './vik-obmezhennia'
 
 export const revalidate = 900
 
@@ -54,15 +55,13 @@ type Rubric = { key: string; title: string; kids: boolean; test: RegExp }
 
 const RUBRICS: Rubric[] = [
   { key: 'war', title: 'Військова проза', kids: false, test: /війн|військ/ },
-  { key: 'life', title: 'Життєві історії', kids: false, test: /життєв/ },
+  { key: 'life', title: 'Життєві історії', kids: false, test: /життєв|мемуар|спогад|ностальг|етюд/ },
   { key: 'family', title: 'Сімейні історії', kids: false, test: /сім/ },
-  { key: 'drama', title: 'Драма', kids: false, test: /драм|сумн/ },
   { key: 'love', title: 'Про кохання', kids: false, test: /кохан|любов|романт/ },
-  { key: 'memory', title: 'Спогади', kids: false, test: /мемуар|спогад|ностальг/ },
+  { key: 'drama', title: 'Драма', kids: false, test: /драм|сумн/ },
   { key: 'humor', title: 'Смішні історії', kids: false, test: /гумор|смішн|сатир|комед/ },
-  { key: 'mystic', title: 'Містика', kids: false, test: /містик|жах|горор|трилер|надприрод/ },
+  { key: 'mystic', title: 'Містика та фантастика', kids: false, test: /містик|жах|горор|трилер|надприрод|фантаст/ },
   { key: 'detective', title: 'Детективи', kids: false, test: /детектив/ },
-  { key: 'fantasy', title: 'Фантастика', kids: false, test: /фантаст/ },
   { key: 'interview', title: 'Інтерв’ю', kids: false, test: /інтерв/ },
   { key: 'kids', title: 'Казки для дітей', kids: true, test: /казк|дитяч|діт/ },
 ]
@@ -90,6 +89,8 @@ function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] 
     g.items.push(it)
   }
   const order = (k: string) => RUBRICS.findIndex((r) => r.key === k)
+  const ageOf = (slug: string) => parseInt(vikDlyaSlug(slug) ?? '', 10) || 0
+  for (const g of map.values()) if (g.kids) g.items.sort((x, y) => ageOf(x.slug) - ageOf(y.slug))
   return [...map.values()].sort((x, y) => order(x.key) - order(y.key))
 }
 
@@ -100,8 +101,6 @@ const WAR_SLUGS = new Set([
   'sho-take-shastya',
   'sonechko368',
   'spovid-vchitelki',
-  'mriyi-zdijsnyuyutsya',
-  'zirka-rizdvianoho-dyva',
   'dityachi-spovidi',
 ])
 
