@@ -98,6 +98,27 @@ export async function GET(req: NextRequest) {
   const chat = process.env.TELEGRAM_CHANNEL_ID || '@balabony'
   if (!token) return NextResponse.json({ ok: true, sent: 0, reason: 'not-configured' })
 
+  // Ручний анонс одного твору (лише для адміна): /api/cron/telegram-channel?only=<slug>
+  const only = req.nextUrl.searchParams.get('only')
+  if (only && req.cookies.get('admin_session')?.value === process.env.ADMIN_PASSWORD) {
+    try {
+      const one = await dbQuery(
+        `select slug, title, description, cover_url, author_name, type::text as type,
+                case when type::text in ('episode', 'balabony') then 'Балабони' when type::text = 'tysha' then 'Тиша' end as series_name
+           from content where slug = $1 and status = 'published' and coalesce(is_adult, false) = false`,
+        [only],
+      )
+      const r = one.rows[0] as Row | undefined
+      if (!r) return NextResponse.json({ ok: false, error: 'not-found' }, { status: 404 })
+      const done = await post(token, chat, r)
+      if (done) await dbQuery(`insert into tg_channel_posted (slug) values ($1) on conflict do nothing`, [r.slug])
+      return NextResponse.json({ ok: done, slug: r.slug, cover: !!r.cover_url })
+    } catch (e) {
+      console.error('[cron/telegram-channel] only', e)
+      return NextResponse.json({ ok: false, error: 'error' }, { status: 500 })
+    }
+  }
+
   try {
     await dbQuery(`create table if not exists tg_channel_posted (slug text primary key, posted_at timestamptz not null default now())`)
     await dbQuery(`alter table tg_channel_posted enable row level security`)
