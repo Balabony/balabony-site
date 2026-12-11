@@ -200,7 +200,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Коли гасне світло",
-        "slug": "koly-hasne-svitlo"
+        "slug": "koly-hasne-svitlo",
+        "audio": "/audio/istorii/koly-hasne-svitlo.mp3",
+        "audioMinutes": 16
       }
     ]
   },
