@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { NextRequest } from 'next/server'
 import { dbQuery } from '@/lib/db'
-import { getSiteStats } from '@/lib/home-data'
 
 /**
  * Картка-картинка для анонсу історії в Telegram-каналі: /api/tg-card?slug=…
@@ -24,19 +23,10 @@ const BEIGE = '#f6ecd9'
 const FONT_URL = 'https://cdn.jsdelivr.net/fontsource/fonts/lora@latest/cyrillic-400-normal.woff'
 const FONT_BOLD_URL = 'https://cdn.jsdelivr.net/fontsource/fonts/lora@latest/cyrillic-600-normal.woff'
 
-function plural(n: number, one: string, few: string, many: string): string {
-  const m100 = n % 100
-  const m10 = n % 10
-  if (m100 >= 11 && m100 <= 14) return many
-  if (m10 === 1) return one
-  if (m10 >= 2 && m10 <= 4) return few
-  return many
-}
-
 /** Перші 2–3 речення тексту, без розмітки; обрізаємо по слову, закінчуємо «…». */
 const reEsc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 140): string {
+function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 100): string {
   if (!raw) return ''
   let t = raw
     .replace(/<[^>]*>/g, ' ')
@@ -54,7 +44,7 @@ function hookFrom(raw: string | null | undefined, title: string, author: string 
   const parts = t.split(/(?<=[.!?…»”"])\s+(?=[А-ЯІЇЄҐA-Z«„“"—–])/)
   let out = ''
   for (const p of parts.slice(0, 3)) {
-    if ((out + ' ' + p).trim().length > max && out.length >= 80) break
+    if ((out + ' ' + p).trim().length > max && out.length >= 60) break
     out = (out + ' ' + p).trim()
   }
   if (out.length > max) {
@@ -105,17 +95,11 @@ export async function GET(req: NextRequest) {
   const minutes = Math.max(1, Math.round(words / 180))
   const hook = hookFrom(body, w.title, w.author_name)
 
-  const [cover, stats, f400, f600] = await Promise.all([
+  const [cover, f400, f600] = await Promise.all([
     coverDataUri(w.cover_url),
-    getSiteStats().catch(() => null),
     fetch(FONT_URL).then((r) => r.arrayBuffer()),
     fetch(FONT_BOLD_URL).then((r) => r.arrayBuffer()),
   ])
-
-  const facts =
-    stats && stats.works > 0
-      ? `${stats.works} ${plural(stats.works, 'історія', 'історії', 'історій')} · ${stats.authors} ${plural(stats.authors, 'автор', 'автори', 'авторів')}`
-      : 'Читайте безкоштовно'
 
   return new ImageResponse(
     (
@@ -139,9 +123,12 @@ export async function GET(req: NextRequest) {
             {hook ? (
               <div style={{ display: 'flex', fontSize: 46, lineHeight: 1.35 }}>{hook}</div>
             ) : null}
-            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 14, borderTop: `2px solid ${GOLD}`, fontSize: 30, letterSpacing: 1, justifyContent: 'space-between' }}>
-              <span>{facts}</span>
-              <span>balabony.com</span>
+            <div style={{ display: 'flex', flexDirection: 'column', marginTop: 'auto', paddingTop: 12, borderTop: `3px solid ${GOLD}` }}>
+              <div style={{ display: 'flex', fontSize: 32, fontWeight: 600 }}>Літературні конкурси · Опублікуйте свою історію</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 32, marginTop: 6 }}>
+                <span>Facebook · Viber</span>
+                <span style={{ fontWeight: 600 }}>balabony.com</span>
+              </div>
             </div>
           </div>
         </div>
