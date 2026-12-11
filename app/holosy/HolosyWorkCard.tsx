@@ -73,6 +73,63 @@ function hasRealCover(src: string | null | undefined) {
   return !!src && !src.includes('og-image')
 }
 
+function fmt(t: number) {
+  if (!Number.isFinite(t) || t < 0) return '0:00'
+  const m = Math.floor(t / 60), sec = Math.floor(t % 60)
+  return `${m}:${String(sec).padStart(2, '0')}`
+}
+
+// Великий плеєр: кнопки не менші за 56 px, щоб легко влучати пальцем; керується й з клавіатури та скрінрідером.
+function BigPlayer({ src, title }: { src: string; title: string }) {
+  const ref = useRef<HTMLAudioElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [cur, setCur] = useState(0)
+  const [dur, setDur] = useState(0)
+  const round: React.CSSProperties = { width: 56, height: 56, borderRadius: '50%', border: `2px solid ${GOLD}`, background: 'transparent', color: '#f5f0e8', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 13, flexShrink: 0 }
+  const skip = (d: number) => { const a = ref.current; if (a) a.currentTime = Math.max(0, Math.min((a.duration || 0), a.currentTime + d)) }
+  const toggle = () => { const a = ref.current; if (!a) return; if (a.paused) a.play().catch(() => {}); else a.pause() }
+  return (
+    <div role="group" aria-label={`Плеєр: ${title}`} style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '6px 0 2px' }}>
+      <audio
+        ref={ref}
+        autoPlay
+        src={src}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={(e) => setCur(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
+        onDurationChange={(e) => setDur(e.currentTarget.duration)}
+      />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
+        <button type="button" style={round} aria-label="Назад на 15 секунд" onClick={() => skip(-15)}>−15</button>
+        <button type="button" aria-label={playing ? 'Пауза' : 'Грати'} onClick={toggle} style={{ ...round, width: 72, height: 72, background: GOLD, color: '#081420' }}>
+          {playing ? (
+            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor" /><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor" /></svg>
+          ) : (
+            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor" /></svg>
+          )}
+        </button>
+        <button type="button" style={round} aria-label="Вперед на 15 секунд" onClick={() => skip(15)}>+15</button>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#dbe4f0', fontFamily: FONT, fontSize: 13, fontWeight: 600 }}>
+        <span aria-hidden="true" style={{ minWidth: 38 }}>{fmt(cur)}</span>
+        <input
+          type="range"
+          aria-label="Перемотування"
+          aria-valuetext={`${fmt(cur)} з ${fmt(dur)}`}
+          min={0}
+          max={dur || 0}
+          step={1}
+          value={Math.min(cur, dur || 0)}
+          onChange={(e) => { const a = ref.current; if (a) a.currentTime = Number(e.target.value) }}
+          style={{ flex: 1, height: 44, accentColor: GOLD, cursor: 'pointer' }}
+        />
+        <span aria-hidden="true" style={{ minWidth: 38, textAlign: 'right' }}>{fmt(dur)}</span>
+      </div>
+    </div>
+  )
+}
+
 export function HolosyStyles() {
   return <style dangerouslySetInnerHTML={{ __html: CSS }} />
 }
@@ -95,11 +152,6 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
     return () => { a.removeEventListener('loadedmetadata', done); a.src = '' }
   }, [w.audio, w.audioMinutes, version])
   const listenMin = w.audioMinutes ?? metaMin
-  const audioRef = useRef<HTMLAudioElement>(null)
-  // Для користувачів скрінрідера: після «Слухати» фокус переходить на плеєр і звук одразу грає.
-  useEffect(() => {
-    if (open === 'audio') audioRef.current?.focus()
-  }, [open])
   const titleId = `hw-t-${w.slug}`
 
   return (
@@ -141,17 +193,17 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
 
       <div style={{ padding: 13, flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
         <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.6, textTransform: 'uppercase' }}>{w.author}</div>
-        {w.genre ? <div style={{ fontSize: 11, fontWeight: 500, fontStyle: 'italic', color: '#9fb0cc', fontFamily: "'Lora', Georgia, serif", letterSpacing: 0.2 }}>{w.genre}</div> : null}
+        {w.genre && open !== 'audio' ? <div style={{ fontSize: 11, fontWeight: 500, fontStyle: 'italic', color: '#9fb0cc', fontFamily: "'Lora', Georgia, serif", letterSpacing: 0.2 }}>{w.genre}</div> : null}
         <h3 id={titleId} className={real ? undefined : 'hw-sr'} style={{ margin: '2px 0 0', fontSize: 18, fontWeight: 600, lineHeight: 1.3 }}>
           <Link href={href} style={{ color: '#FFFFFF', fontFamily: "'Lora', Georgia, serif", textDecoration: 'none' }}>
             {w.title}
           </Link>
         </h3>
         {vik ? <span className="hw-sr">Вікове обмеження {vik}</span> : null}
-        {w.teaser && <p className="hw-teaser">{w.teaser}</p>}
+        {w.teaser && open !== 'audio' ? <p className="hw-teaser">{w.teaser}</p> : null}
 
         {open === 'audio' && w.audio && (
-          <audio ref={audioRef} controls autoPlay src={`${w.audio}?v=${version}`} aria-label={`Слухати: ${w.title}`} style={{ display: 'block', width: '100%', height: 40 }} />
+          <BigPlayer src={`${w.audio}?v=${version}`} title={w.title} />
         )}
         {open === 'video' && w.video && (
           <video controls autoPlay src={`${w.video}?v=${version}`} aria-label={`Відео: ${w.title}`} style={{ display: 'block', width: '100%', borderRadius: 8, background: '#000' }} />
