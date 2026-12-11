@@ -80,23 +80,24 @@ async function call(token: string, method: string, body: unknown) {
 async function post(token: string, chat: string, r: Row): Promise<boolean> {
   // Вигляд поста: картка-картинка в стилі сайту (/api/tg-card) і короткий підпис.
   // Клікабельне живе в кнопках: Telegram не клікає текст усередині картинки.
+  const FB = 'https://www.facebook.com/profile.php?id=61593491802778'
+  const VIBER = 'https://invite.viber.com/?g2=AQBMgFGe%2Fjk0PlcLhJHUZH2E2oZwkFAw%2FlwxOFzMzeyndRSZrPl0L6YpePg1hlZR'
   const lines = [`<b>${esc(r.title)}</b>`]
   if (r.author_name) lines.push(esc(r.author_name))
-  lines.push('', '#історії #читаємо')
+  lines.push(
+    '',
+    `<a href="${utm('/konkursy', 'novyi-tvir')}">Літературні конкурси</a> · <a href="${utm('/become-author', 'novyi-tvir')}">Опублікувати свою історію</a>`,
+    `<a href="${FB}">Facebook</a> · <a href="${VIBER}">Viber</a>`,
+    '',
+    '#історії #читаємо',
+  )
   const text = lines.join('\n')
+  // Кнопки Telegram напівпрозорі й залежать від шпалер чату, тому їх лише дві; решта посилань в підписі.
   const markup = {
-    inline_keyboard: [
-      [
-        { text: 'Читати', url: urlOf(r) },
-        { text: 'balabony.com', url: utm('/', 'novyi-tvir') },
-      ],
-      [{ text: 'Літературні конкурси', url: utm('/konkursy', 'novyi-tvir') }],
-      [
-        { text: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61593491802778' },
-        { text: 'Viber', url: 'https://invite.viber.com/?g2=AQBMgFGe%2Fjk0PlcLhJHUZH2E2oZwkFAw%2FlwxOFzMzeyndRSZrPl0L6YpePg1hlZR' },
-      ],
-      [{ text: 'Опублікувати свою історію', url: utm('/become-author', 'novyi-tvir') }],
-    ],
+    inline_keyboard: [[
+      { text: 'Читати', url: urlOf(r) },
+      { text: 'balabony.com', url: utm('/', 'novyi-tvir') },
+    ]],
   }
   const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}`
   const p = await call(token, 'sendPhoto', { chat_id: chat, photo: card, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
