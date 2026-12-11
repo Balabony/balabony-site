@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import CoverImage from '../components/CoverImage'
 import BrandCover from '../components/BrandCover'
@@ -40,6 +40,7 @@ function Headphones({ size = 16, color = GOLD }: { size?: number; color?: string
 }
 
 const CSS = `
+.hw-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hw-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#112243 0%,#0d1b34 100%);border:1px solid rgba(239,159,39,.5);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);height:100%;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .hw-card:hover{transform:translateY(-3px);border-color:rgba(239,159,39,.95);box-shadow:0 14px 32px rgba(0,0,0,.45),0 0 0 1px rgba(239,159,39,.25)}
 .hw-img{transition:transform .35s ease;width:100%;height:100%;object-fit:cover;display:block}
@@ -94,16 +95,21 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
     return () => { a.removeEventListener('loadedmetadata', done); a.src = '' }
   }, [w.audio, w.audioMinutes, version])
   const listenMin = w.audioMinutes ?? metaMin
+  const audioRef = useRef<HTMLAudioElement>(null)
+  // Для користувачів скрінрідера: після «Слухати» фокус переходить на плеєр і звук одразу грає.
+  useEffect(() => {
+    if (open === 'audio') audioRef.current?.focus()
+  }, [open])
+  const titleId = `hw-t-${w.slug}`
 
   return (
-    <div className="hw-card">
+    <article className="hw-card" aria-labelledby={titleId}>
       <div style={{ padding: 8, flexShrink: 0 }}>
-        <Link href={href} aria-label={w.title} style={{ display: 'block' }}>
+        <Link href={href} aria-hidden="true" tabIndex={-1} style={{ display: 'block' }}>
           <div style={{ position: 'relative', width: '100%', height: 200, overflow: 'hidden', background: '#000', borderRadius: 8 }}>
             {vik ? (
               <span
                 title={`Вікове обмеження ${vik}`}
-                aria-label={`Вікове обмеження ${vik}`}
                 style={{ position: 'absolute', top: 8, right: 8, zIndex: 2, fontSize: 11, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '4px 10px', borderRadius: 20, letterSpacing: 0.3, boxShadow: '0 2px 8px rgba(0,0,0,.45)' }}
               >
                 {vik}
@@ -118,7 +124,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
               <CoverImage
                 mode="fill"
                 src={w.coverUrl as string}
-                alt={w.title}
+                alt=""
                 sizes="(max-width: 700px) 100vw, 320px"
                 className="hw-img"
                 style={coverStyle(w.coverPosition, '50% 10%')}
@@ -136,15 +142,16 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
       <div style={{ padding: 13, flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
         <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.6, textTransform: 'uppercase' }}>{w.author}</div>
         {w.genre ? <div style={{ fontSize: 11, fontWeight: 500, fontStyle: 'italic', color: '#9fb0cc', fontFamily: "'Lora', Georgia, serif", letterSpacing: 0.2 }}>{w.genre}</div> : null}
-        {real && (
-          <Link href={href} style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', fontFamily: "'Lora', Georgia, serif", lineHeight: 1.3, textDecoration: 'none', marginTop: 2 }}>
+        <h3 id={titleId} className={real ? undefined : 'hw-sr'} style={{ margin: '2px 0 0', fontSize: 18, fontWeight: 600, lineHeight: 1.3 }}>
+          <Link href={href} style={{ color: '#FFFFFF', fontFamily: "'Lora', Georgia, serif", textDecoration: 'none' }}>
             {w.title}
           </Link>
-        )}
+        </h3>
+        {vik ? <span className="hw-sr">Вікове обмеження {vik}</span> : null}
         {w.teaser && <p className="hw-teaser">{w.teaser}</p>}
 
         {open === 'audio' && w.audio && (
-          <audio controls autoPlay src={`${w.audio}?v=${version}`} aria-label={`Слухати: ${w.title}`} style={{ display: 'block', width: '100%', height: 40 }} />
+          <audio ref={audioRef} controls autoPlay src={`${w.audio}?v=${version}`} aria-label={`Слухати: ${w.title}`} style={{ display: 'block', width: '100%', height: 40 }} />
         )}
         {open === 'video' && w.video && (
           <video controls autoPlay src={`${w.video}?v=${version}`} aria-label={`Відео: ${w.title}`} style={{ display: 'block', width: '100%', borderRadius: 8, background: '#000' }} />
@@ -157,21 +164,21 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
             </span>
           ) : null}
           {w.audio && (
-            <button type="button" style={open === 'audio' ? BTN_ON : BTN} aria-expanded={open === 'audio'} onClick={() => toggle('audio')}>
+            <button type="button" style={open === 'audio' ? BTN_ON : BTN} aria-expanded={open === 'audio'} aria-label={`Слухати: ${w.title}${listenMin ? `, ${listenMin} хвилин` : ''}`} onClick={() => toggle('audio')}>
               <Headphones size={15} color={open === 'audio' ? '#0f1e3a' : GOLD} />
               Слухати{listenMin ? ` · ${listenMin} хв` : ''}
             </button>
           )}
           {w.video && (
-            <button type="button" style={open === 'video' ? BTN_ON : BTN} aria-expanded={open === 'video'} onClick={() => toggle('video')}>
+            <button type="button" style={open === 'video' ? BTN_ON : BTN} aria-expanded={open === 'video'} aria-label={`Дивитися відео: ${w.title}`} onClick={() => toggle('video')}>
               Дивитися відео
             </button>
           )}
-          <Link href={href} style={{ ...BTN_READ, marginLeft: 'auto' }}>
+          <Link href={href} aria-label={`Читати: ${w.title}`} style={{ ...BTN_READ, marginLeft: 'auto' }}>
             Читати
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   )
 }
