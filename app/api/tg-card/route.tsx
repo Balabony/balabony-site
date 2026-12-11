@@ -36,7 +36,7 @@ function plural(n: number, one: string, few: string, many: string): string {
 /** Перші 2–3 речення тексту, без розмітки; обрізаємо по слову, закінчуємо «…». */
 const reEsc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 230): string {
+function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 120): string {
   if (!raw) return ''
   let t = raw
     .replace(/<[^>]*>/g, ' ')
@@ -120,26 +120,26 @@ export async function GET(req: NextRequest) {
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: DARK, padding: 28, fontFamily: 'Lora' }}>
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: `2px solid ${GOLD}`, borderRadius: 14, padding: '34px 34px 0', background: DARK }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 20 }}>
-            <div style={{ display: 'flex', color: GOLD, fontSize: 56, letterSpacing: 14, fontWeight: 600 }}>БАЛАБОНИ</div>
-            <div style={{ display: 'flex', color: BEIGE, fontSize: 27, letterSpacing: 2, marginTop: 8 }}>ІСТОРІЇ УКРАЇНЦІВ, ЯКІ ВАРТО ПРОЧИТАТИ</div>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: `2px solid ${GOLD}`, borderRadius: 14, padding: '28px 34px 0', background: DARK }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 16 }}>
+            <div style={{ display: 'flex', color: GOLD, fontSize: 60, letterSpacing: 14, fontWeight: 600 }}>БАЛАБОНИ</div>
+            <div style={{ display: 'flex', color: BEIGE, fontSize: 28, letterSpacing: 2, marginTop: 6 }}>ІСТОРІЇ УКРАЇНЦІВ, ЯКІ ВАРТО ПРОЧИТАТИ</div>
           </div>
-          <div style={{ display: 'flex', width: '100%', height: 350, background: GOLD, borderRadius: 8, overflow: 'hidden' }}>
+          <div style={{ display: 'flex', width: '100%', height: 270, background: GOLD, borderRadius: 8, overflow: 'hidden' }}>
             {cover ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={cover} width={940} height={350} style={{ objectFit: 'cover', width: '100%', height: '100%' }} alt="" />
+              <img src={cover} width={940} height={270} style={{ objectFit: 'cover', width: '100%', height: '100%' }} alt="" />
             ) : null}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', background: BEIGE, margin: '26px -34px 0', padding: '30px 48px 26px', color: DARK, borderRadius: '0 0 12px 12px', flex: 1 }}>
-            <div style={{ display: 'flex', fontSize: 26, letterSpacing: 3 }}>{`ІСТОРІЯ · ${minutes} ХВ ЧИТАННЯ`}</div>
-            <div style={{ display: 'flex', fontSize: 74, fontWeight: 600, lineHeight: 1.1, marginTop: 10 }}>{w.title}</div>
-            {w.author_name ? <div style={{ display: 'flex', fontSize: 36, marginTop: 8 }}>{w.author_name}</div> : null}
-            <div style={{ display: 'flex', width: 90, height: 2, background: GOLD, margin: '18px 0' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', background: BEIGE, margin: '22px -34px 0', padding: '24px 48px 20px', color: DARK, borderRadius: '0 0 12px 12px', flex: 1 }}>
+            <div style={{ display: 'flex', fontSize: 28, letterSpacing: 3 }}>{`ІСТОРІЯ · ${minutes} ХВ ЧИТАННЯ`}</div>
+            <div style={{ display: 'flex', fontSize: w.title.length > 28 ? 66 : 80, fontWeight: 600, lineHeight: 1.08, marginTop: 8 }}>{w.title}</div>
+            {w.author_name ? <div style={{ display: 'flex', fontSize: 40, marginTop: 6 }}>{w.author_name}</div> : null}
+            <div style={{ display: 'flex', width: 90, height: 3, background: GOLD, margin: '14px 0' }} />
             {hook ? (
-              <div style={{ display: 'flex', fontSize: 40, lineHeight: 1.45 }}>{hook}</div>
+              <div style={{ display: 'flex', fontSize: 46, lineHeight: 1.35 }}>{hook}</div>
             ) : null}
-            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 18, borderTop: `2px solid ${GOLD}`, fontSize: 28, letterSpacing: 1, justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 14, borderTop: `2px solid ${GOLD}`, fontSize: 30, letterSpacing: 1, justifyContent: 'space-between' }}>
               <span>{facts}</span>
               <span>balabony.com</span>
             </div>
@@ -149,7 +149,7 @@ export async function GET(req: NextRequest) {
     ),
     {
       width: 1080,
-      height: 1350,
+      height: 1080,
       fonts: [
         { name: 'Lora', data: f400, weight: 400, style: 'normal' },
         { name: 'Lora', data: f600, weight: 600, style: 'normal' },
