@@ -135,11 +135,11 @@ export async function GET(req: NextRequest) {
             <div style={{ display: 'flex', fontSize: 28, letterSpacing: 3 }}>{`ІСТОРІЯ · ${minutes} ХВ ЧИТАННЯ`}</div>
             <div style={{ display: 'flex', fontSize: w.title.length > 28 ? 66 : 80, fontWeight: 600, lineHeight: 1.08, marginTop: 8 }}>{w.title}</div>
             {w.author_name ? <div style={{ display: 'flex', fontSize: 40, marginTop: 6 }}>{w.author_name}</div> : null}
-            <div style={{ display: 'flex', width: 90, height: 3, background: GOLD, margin: '14px 0' }} />
+            <div style={{ display: 'flex', height: 22 }} />
             {hook ? (
               <div style={{ display: 'flex', fontSize: 46, lineHeight: 1.35 }}>{hook}</div>
             ) : null}
-            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 14, borderTop: `2px solid ${GOLD}`, fontSize: 30, letterSpacing: 1, justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 14, fontSize: 30, letterSpacing: 1, justifyContent: 'space-between' }}>
               <span>{facts}</span>
             </div>
           </div>
