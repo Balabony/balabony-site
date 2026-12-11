@@ -78,15 +78,32 @@ async function call(token: string, method: string, body: unknown) {
 }
 
 async function post(token: string, chat: string, r: Row): Promise<boolean> {
+  // Вигляд поста: картка-картинка в стилі сайту (/api/tg-card) і короткий підпис.
+  // Клікабельне живе в кнопках: Telegram не клікає текст усередині картинки.
   const lines = [`<b>${esc(r.title)}</b>`]
-  if (r.series_name) lines.push(`Серіал «${esc(r.series_name)}»`)
-  else if (r.author_name) lines.push(`Автор: ${esc(r.author_name)}`)
-  if (r.description) lines.push('', esc(cut(r.description, 350)))
+  if (r.author_name) lines.push(esc(r.author_name))
+  lines.push('', '#історії #читаємо')
   const text = lines.join('\n')
-  const markup = { inline_keyboard: [[{ text: 'Читати на Балабонах', url: urlOf(r) }]] }
+  const markup = {
+    inline_keyboard: [
+      [
+        { text: 'Читати', url: urlOf(r) },
+        { text: 'balabony.com', url: utm('/', 'novyi-tvir') },
+      ],
+      [{ text: 'Літературні конкурси', url: utm('/konkursy', 'novyi-tvir') }],
+      [
+        { text: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61593491802778' },
+        { text: 'Viber', url: 'https://invite.viber.com/?g2=AQBMgFGe%2Fjk0PlcLhJHUZH2E2oZwkFAw%2FlwxOFzMzeyndRSZrPl0L6YpePg1hlZR' },
+      ],
+      [{ text: 'Опублікувати свою історію', url: utm('/become-author', 'novyi-tvir') }],
+    ],
+  }
+  const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}`
+  const p = await call(token, 'sendPhoto', { chat_id: chat, photo: card, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
+  if (p.ok) return true
   if (r.cover_url && /^https:\/\//.test(r.cover_url)) {
-    const p = await call(token, 'sendPhoto', { chat_id: chat, photo: r.cover_url, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
-    if (p.ok) return true
+    const p2 = await call(token, 'sendPhoto', { chat_id: chat, photo: r.cover_url, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
+    if (p2.ok) return true
   }
   const m = await call(token, 'sendMessage', { chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', reply_markup: markup, link_preview_options: { is_disabled: true } })
   return m.ok
