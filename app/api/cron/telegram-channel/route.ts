@@ -93,6 +93,8 @@ async function post(token: string, chat: string, r: Row): Promise<boolean> {
     `🔵 <a href="${utm('/konkursy', 'novyi-tvir')}">Конкурси</a> · <a href="${utm('/become-author', 'novyi-tvir')}">Стати автором</a>`,
     '',
     `🟢 <a href="${FB}">Facebook</a> · <a href="${VIBER}">Viber</a>`,
+    '',
+    `🟣 <a href="https://t.me/balabony">Підписатися на канал</a>`,
   ].join('\n')
   const markup = undefined
   const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=8`
