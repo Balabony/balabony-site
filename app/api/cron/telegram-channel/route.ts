@@ -80,21 +80,11 @@ async function call(token: string, method: string, body: unknown) {
 async function post(token: string, chat: string, r: Row): Promise<boolean> {
   // Вигляд поста: картка-картинка в стилі сайту (/api/tg-card) і короткий підпис.
   // Клікабельне живе в кнопках: Telegram не клікає текст усередині картинки.
-  const FB = 'https://www.facebook.com/profile.php?id=61593491802778'
-  const VIBER = 'https://invite.viber.com/?g2=AQBMgFGe%2Fjk0PlcLhJHUZH2E2oZwkFAw%2FlwxOFzMzeyndRSZrPl0L6YpePg1hlZR'
-  // Назва й автор уже на картці, тому в підписі їх не повторюємо.
-  const lines = [
-    `<a href="${urlOf(r)}"><b>Читати історію повністю</b></a>`,
-    '',
-    `<a href="${utm('/konkursy', 'novyi-tvir')}">Літературні конкурси</a> · <a href="${utm('/become-author', 'novyi-tvir')}">Стати автором</a>`,
-    `<a href="${FB}">Facebook</a> · <a href="${VIBER}">Viber</a>`,
-    '',
-    '#історії #читаємо',
-  ]
-  const text = lines.join('\n')
-  // Кнопки Telegram напівпрозорі й залежать від шпалер чату, тому кнопка одна, широка.
-  const markup = { inline_keyboard: [[{ text: 'Читати', url: urlOf(r) }]] }
-  const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=4`
+  // Усе, що треба показати (конкурси, соцмережі, сайт), намальоване на картці; у підписі лише одне
+  // клікабельне посилання на сам твір. Кнопок немає: на шпалерах чату вони напівпрозорі й не читаються.
+  const text = `<a href="${urlOf(r)}"><b>Читати історію повністю</b></a>`
+  const markup = undefined
+  const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=5`
   const p = await call(token, 'sendPhoto', { chat_id: chat, photo: card, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
   if (p.ok) return true
   if (r.cover_url && /^https:\/\//.test(r.cover_url)) {
