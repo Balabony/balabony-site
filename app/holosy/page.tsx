@@ -75,6 +75,21 @@ function rubricOf(genre: string): Rubric {
   return RUBRICS.find((r) => r.test.test(g)) ?? DEFAULT_RUBRIC
 }
 
+// Опис в базі часто починається з назви історії (іноді великими літерами) — для слуху це зайвий дубль.
+function stripTitle(teaser: string, title: string): string {
+  const letters = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+  const want = letters(title)
+  if (!want) return teaser
+  let got = ''
+  for (let i = 0; i < teaser.length && i < title.length + 30; i++) {
+    if (/[\p{L}\p{N}]/u.test(teaser[i])) got += teaser[i].toLowerCase()
+    if (got.length === want.length) {
+      return got === want ? teaser.slice(i + 1).replace(/^[\s.…!?:;,—–-]+/, '') : teaser
+    }
+  }
+  return teaser
+}
+
 type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
 
 function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] {
@@ -146,7 +161,7 @@ export default async function HolosyPage() {
         video: w.video,
         coverUrl: e?.coverUrl ?? null,
         coverPosition: e?.coverPosition,
-        teaser: e?.teaser ?? '',
+        teaser: stripTitle(e?.teaser ?? '', w.title),
         minutes: e?.minutes,
         isAdult: e?.isAdult,
         genreKey: WAR_SLUGS.has(w.slug) ? 'Військова проза' : e?.genreKey ?? 'Життєві історії',
@@ -171,8 +186,15 @@ export default async function HolosyPage() {
               {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів
             </div>
             <HolosyStyles />
+            <nav aria-label="Рубрики озвучених історій" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '14px 0 4px' }}>
+              {groups.map((g) => (
+                <a key={g.key} href={`#rubryka-${g.key}`} style={{ fontSize: 13, fontWeight: 600, color: '#dbe4f0', border: '1px solid rgba(239,159,39,.5)', borderRadius: 20, padding: '5px 12px', textDecoration: 'none' }}>
+                  {g.title} · {g.items.length}
+                </a>
+              ))}
+            </nav>
             {groups.map((g) => (
-              <div key={g.key} style={{ marginTop: 26 }}>
+              <div key={g.key} id={`rubryka-${g.key}`} style={{ marginTop: 26, scrollMarginTop: 80 }}>
                 <h2 style={{ fontSize: 20, fontWeight: 700, color: '#f5f0e8', margin: '0 0 4px' }}>
                   {g.title} <span style={{ color: '#8fa3c4', fontWeight: 600, fontSize: 14 }}>· {g.items.length}</span>
                 </h2>
