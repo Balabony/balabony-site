@@ -86,7 +86,7 @@ export default function BonusyPage() {
         <p>Нараховуються самі, нічого натискати не треба:</p>
         <div style={card}>
           <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
-            <li>прочитана серія — <b>{POINTS.read}</b></li>
+            <li>прочитана серія або оповідання — <b>{POINTS.read}</b></li>
             <li>читання кілька днів поспіль — <b>{POINTS.streak}</b></li>
             <li>відгук — <b>{POINTS.review}</b></li>
             <li>пройдене опитування — <b>{POINTS.survey}</b></li>
