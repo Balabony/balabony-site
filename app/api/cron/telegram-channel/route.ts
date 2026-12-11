@@ -110,6 +110,8 @@ export async function GET(req: NextRequest) {
       )
       const r = one.rows[0] as Row | undefined
       if (!r) return NextResponse.json({ ok: false, error: 'not-found' }, { status: 404 })
+      const hook = req.nextUrl.searchParams.get('hook')
+      if (hook) r.description = hook
       const done = await post(token, chat, r)
       if (done) await dbQuery(`insert into tg_channel_posted (slug) values ($1) on conflict do nothing`, [r.slug])
       return NextResponse.json({ ok: done, slug: r.slug, cover: !!r.cover_url })
