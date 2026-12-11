@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { resolveReaderId } from '@/lib/reader-id'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { createSupabaseServerClient } from '@/lib/supabase-ssr'
+import { awardPoints, POINTS } from '@/lib/points'
 
 /**
  * Облік прочитань творів авторів (article_reads) — база для винагороди
@@ -205,6 +206,14 @@ export async function POST(req: Request) {
         { onConflict: 'user_id,content_id,read_date', ignoreDuplicates: true },
       )
     }
+
+    // Бали читачеві за дочитаний твір (11.12.2026). Раніше 'read' нараховувався
+    // лише за серії через /api/reads, а на сторінці оповідання цього запиту
+    // не було — хоч у кабінеті автора і на /bonusy обіцяно бали за дочитаний
+    // текст. Ключ (user, kind, ref) з ref = id твору дає рівно один раз на
+    // твір, скільки б разів його не перечитували. Власні твори сюди не
+    // доходять: клієнт не шле 'read' для selfRead.
+    await awardPoints(userId, 'read', contentId, POINTS.read)
 
     // Подія для аналітики пишеться ТУТ, а не окремим запитом з браузера.
     //
