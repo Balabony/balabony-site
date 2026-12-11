@@ -41,6 +41,7 @@ function hookFrom(raw: string | null | undefined, title: string, author: string 
   let t = raw
     .replace(/<[^>]*>/g, ' ')
     .replace(/[#*_>`]+/g, ' ')
+    .replace(/[\u00AD\u200B-\u200D\uFEFF]/g, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
