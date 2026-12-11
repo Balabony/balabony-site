@@ -82,7 +82,6 @@ async function post(token: string, chat: string, r: Row): Promise<boolean> {
   if (r.series_name) lines.push(`Серіал «${esc(r.series_name)}»`)
   else if (r.author_name) lines.push(`Автор: ${esc(r.author_name)}`)
   if (r.description) lines.push('', esc(cut(r.description, 350)))
-  lines.push('', `Читати й слухати: ${urlOf(r)}`)
   const text = lines.join('\n')
   const markup = { inline_keyboard: [[{ text: 'Читати на Балабонах', url: urlOf(r) }]] }
   if (r.cover_url && /^https:\/\//.test(r.cover_url)) {
@@ -159,8 +158,6 @@ export async function GET(req: NextRequest) {
           `${esc(e.kind)} · ${esc(e.venue)}, ${esc(e.city)}`,
           `${dd}.${mm}${e.time ? ' о ' + e.time : ''}`,
           e.access.length ? `Доступність: ${e.access.map((a) => ACCESS_LABEL[a]).join(', ')}` : '',
-          '',
-          `Усі події «Афіші без бар'єрів»: ${utm('/afisha', 'afisha')}`,
         ].filter((x, i) => x !== '' || i > 0).join('\n')
         const r = await call(token, 'sendMessage', {
           chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', link_preview_options: { is_disabled: true },
@@ -184,8 +181,6 @@ export async function GET(req: NextRequest) {
           `<b>Завтра останній день прийому заявок: ${esc(c.name.replace(/[«»]/g, ''))}</b>`,
           '',
           esc(c.tagline),
-          '',
-          `Умови й подача: ${url}`,
         ].join('\n')
         const r = await call(token, 'sendMessage', {
           chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', link_preview_options: { is_disabled: true },
@@ -214,7 +209,6 @@ export async function GET(req: NextRequest) {
           esc(c.tagline),
           '',
           soon ? `Прийом заявок відкривається ${c.opensAt.split('-').reverse().slice(0, 2).join('.')}.` : `Заявки до ${cd}.${cm}.`,
-          `Умови, призи й подача: ${url}`,
         ].join('\n')
         const r = await call(token, 'sendMessage', {
           chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', link_preview_options: { is_disabled: true },
@@ -268,9 +262,10 @@ export async function GET(req: NextRequest) {
           const list = rows.map((r, i) => `${i + 1}. <a href="${utm(pathOf(r.type, r.slug), 'tyzhden')}">${esc(r.title)}</a>`).join('\n\n')
           const res = await call(token, 'sendMessage', {
             chat_id: chat,
-            text: `<b>Нове за тиждень на Балабонах</b>\n\n${list}\n\nЧитати й слухати: ${utm('/', 'tyzhden')}`,
+            text: `<b>Нове за тиждень на Балабонах</b>\n\n${list}`,
             parse_mode: 'HTML',
             link_preview_options: { is_disabled: true },
+            reply_markup: { inline_keyboard: [[{ text: 'Читати й слухати на Балабонах', url: utm('/', 'tyzhden') }]] },
           })
           week = res.ok
         }
