@@ -40,11 +40,11 @@ function Headphones({ size = 16, color = GOLD }: { size?: number; color?: string
 }
 
 const CSS = `
-.hw-card{display:flex;flex-direction:column;background:#0f1e3a;border:1.5px solid ${AMBER};border-radius:16px;overflow:hidden;box-shadow:0 0 14px rgba(255,179,71,.18);height:100%;transition:transform .25s ease,box-shadow .25s ease}
-.hw-card:hover{transform:translateY(-4px);box-shadow:0 0 28px rgba(255,179,71,.45)}
+.hw-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#112243 0%,#0d1b34 100%);border:1px solid rgba(239,159,39,.5);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);height:100%;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.hw-card:hover{transform:translateY(-3px);border-color:rgba(239,159,39,.95);box-shadow:0 14px 32px rgba(0,0,0,.45),0 0 0 1px rgba(239,159,39,.25)}
 .hw-img{transition:transform .35s ease;width:100%;height:100%;object-fit:cover;display:block}
 .hw-card:hover .hw-img{transform:scale(1.05)}
-.hw-teaser{font-size:12px;color:var(--on-dark-muted,#b9c6db);font-family:${FONT};line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.hw-teaser{font-size:12.5px;color:var(--on-dark-muted,#b9c6db);font-family:${FONT};line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 @media (prefers-reduced-motion: reduce){.hw-card,.hw-img{transition:none}.hw-card:hover{transform:none}.hw-card:hover .hw-img{transform:none}}
 `
 
@@ -100,6 +100,15 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
       <div style={{ padding: 8, flexShrink: 0 }}>
         <Link href={href} aria-label={w.title} style={{ display: 'block' }}>
           <div style={{ position: 'relative', width: '100%', height: 200, overflow: 'hidden', background: '#000', borderRadius: 8 }}>
+            {vik ? (
+              <span
+                title={`Вікове обмеження ${vik}`}
+                aria-label={`Вікове обмеження ${vik}`}
+                style={{ position: 'absolute', top: 8, right: 8, zIndex: 2, fontSize: 11, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '4px 10px', borderRadius: 20, letterSpacing: 0.3, boxShadow: '0 2px 8px rgba(0,0,0,.45)' }}
+              >
+                {vik}
+              </span>
+            ) : null}
             {w.audio ? (
               <span aria-hidden="true" style={{ position: 'absolute', top: 8, left: 8, zIndex: 2, width: 30, height: 30, borderRadius: '50%', background: 'rgba(10,22,40,.82)', border: `1.5px solid ${GOLD}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Headphones size={17} />
@@ -125,10 +134,10 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
       </div>
 
       <div style={{ padding: 13, flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.3 }}>{w.author}</div>
-        {w.genre ? <div style={{ fontSize: 10.5, fontWeight: 600, color: '#b9c6db', fontFamily: FONT, letterSpacing: 0.4, textTransform: 'none' }}>{w.genre}</div> : null}
+        <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.6, textTransform: 'uppercase' }}>{w.author}</div>
+        {w.genre ? <div style={{ fontSize: 11, fontWeight: 500, fontStyle: 'italic', color: '#9fb0cc', fontFamily: "'Lora', Georgia, serif", letterSpacing: 0.2 }}>{w.genre}</div> : null}
         {real && (
-          <Link href={href} style={{ fontSize: 14, fontWeight: 700, color: '#FFFFFF', fontFamily: FONT, lineHeight: 1.4, textDecoration: 'none' }}>
+          <Link href={href} style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', fontFamily: "'Lora', Georgia, serif", lineHeight: 1.3, textDecoration: 'none', marginTop: 2 }}>
             {w.title}
           </Link>
         )}
@@ -142,15 +151,6 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
         )}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 'auto' }}>
-          {vik ? (
-            <span
-              title={`Вікове обмеження ${vik}`}
-              aria-label={`Вікове обмеження ${vik}`}
-              style={{ fontSize: 10, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '3px 8px', borderRadius: 20 }}
-            >
-              {vik}
-            </span>
-          ) : null}
           {w.minutes && !w.audio ? (
             <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
               {w.minutes} хв
