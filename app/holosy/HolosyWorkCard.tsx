@@ -93,6 +93,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
 
       <div style={{ padding: 13, flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
         <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.3 }}>{w.author}</div>
+        {w.genre ? <div style={{ fontSize: 10.5, fontWeight: 600, color: '#b9c6db', fontFamily: FONT, letterSpacing: 0.4, textTransform: 'none' }}>{w.genre}</div> : null}
         {real && (
           <Link href={href} style={{ fontSize: 14, fontWeight: 700, color: '#FFFFFF', fontFamily: FONT, lineHeight: 1.4, textDecoration: 'none' }}>
             {w.title}
