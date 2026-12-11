@@ -124,6 +124,7 @@ async function getCards(): Promise<Map<string, Partial<HolosyCardData> & { genre
         // Озвучення з бази (audio_status = ready): картка бере його, якщо у списку файл не вказано.
         dbAudio: r.audio_status === 'ready' && r.audio_url ? r.audio_url : undefined,
         genreKey: (r.genre ?? '').trim() || 'Життєві історії',
+        genre: (r.genre ?? '').trim() || undefined,
       })
     }
   } catch {
@@ -150,6 +151,7 @@ export default async function HolosyPage() {
         minutes: e?.minutes,
         isAdult: e?.isAdult,
         genreKey: WAR_SLUGS.has(w.slug) ? 'Військова проза' : e?.genreKey ?? 'Життєві історії',
+        genre: e?.genre,
       }
     }),
   )
