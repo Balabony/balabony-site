@@ -168,7 +168,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
             </button>
           )}
           <Link href={href} style={{ ...BTN_READ, marginLeft: 'auto' }}>
-            Читати текст
+            Читати
           </Link>
         </div>
       </div>
