@@ -34,14 +34,21 @@ function plural(n: number, one: string, few: string, many: string): string {
 }
 
 /** Перші 2–3 речення тексту, без розмітки; обрізаємо по слову, закінчуємо «…». */
-function hookFrom(raw: string | null | undefined, max = 330): string {
+const reEsc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 330): string {
   if (!raw) return ''
-  const t = raw
+  let t = raw
     .replace(/<[^>]*>/g, ' ')
     .replace(/[#*_>`]+/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+  // Текст часто починається з назви й підпису автора: у зачині вони зайві.
+  for (const head of [title, author ?? '']) {
+    const h = head.trim()
+    if (h) t = t.replace(new RegExp('^' + reEsc(h) + '[\\s.:,—–-]*', 'i'), '')
+  }
   if (!t) return ''
   const parts = t.split(/(?<=[.!?…»”"])\s+(?=[А-ЯІЇЄҐA-Z«„“"—–])/)
   let out = ''
@@ -95,7 +102,7 @@ export async function GET(req: NextRequest) {
         : w.text
   const words = (body ?? '').trim().split(/\s+/).filter(Boolean).length
   const minutes = Math.max(1, Math.round(words / 180))
-  const hook = hookFrom(body)
+  const hook = hookFrom(body, w.title, w.author_name)
 
   const [cover, stats, f400, f600] = await Promise.all([
     coverDataUri(w.cover_url),
@@ -108,9 +115,6 @@ export async function GET(req: NextRequest) {
     stats && stats.works > 0
       ? `${stats.works} ${plural(stats.works, 'історія', 'історії', 'історій')} · ${stats.authors} ${plural(stats.authors, 'автор', 'автори', 'авторів')}`
       : 'Читайте безкоштовно'
-
-  const first = hook.slice(0, 1)
-  const rest = hook.slice(1)
 
   return new ImageResponse(
     (
@@ -132,10 +136,7 @@ export async function GET(req: NextRequest) {
             {w.author_name ? <div style={{ display: 'flex', fontSize: 28, marginTop: 10 }}>{w.author_name}</div> : null}
             <div style={{ display: 'flex', width: 90, height: 2, background: GOLD, margin: '24px 0' }} />
             {hook ? (
-              <div style={{ display: 'flex', flexWrap: 'wrap', fontSize: 30, lineHeight: 1.55 }}>
-                <span style={{ fontSize: 56, color: GOLD, marginRight: 4, lineHeight: 1 }}>{first}</span>
-                <span>{rest}</span>
-              </div>
+              <div style={{ display: 'flex', fontSize: 31, lineHeight: 1.55 }}>{hook}</div>
             ) : null}
             <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 24, borderTop: `2px solid ${GOLD}`, fontSize: 22, letterSpacing: 1, justifyContent: 'space-between' }}>
               <span>{facts}</span>
