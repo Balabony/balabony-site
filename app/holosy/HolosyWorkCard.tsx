@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import CoverImage from '../components/CoverImage'
 import BrandCover from '../components/BrandCover'
@@ -26,6 +26,19 @@ export type HolosyCardData = {
   video?: string
 }
 
+
+// Фірмові навушники Балабонів: дуга оголів'я й два заокруглені кружки-амбушюри, золотом на темно-синьому.
+function Headphones({ size = 16, color = GOLD }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style={{ flexShrink: 0 }}>
+      <path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3" stroke={color} strokeWidth="2" strokeLinecap="round" />
+      <rect x="3" y="13.5" width="4.6" height="7" rx="2.3" fill={color} />
+      <rect x="16.4" y="13.5" width="4.6" height="7" rx="2.3" fill={color} />
+      <path d="M12 11.2v2.6" stroke={color} strokeWidth="1.6" strokeLinecap="round" opacity=".55" />
+    </svg>
+  )
+}
+
 const CSS = `
 .hw-card{display:flex;flex-direction:column;background:#0f1e3a;border:1.5px solid ${AMBER};border-radius:16px;overflow:hidden;box-shadow:0 0 14px rgba(255,179,71,.18);height:100%;transition:transform .25s ease,box-shadow .25s ease}
 .hw-card:hover{transform:translateY(-4px);box-shadow:0 0 28px rgba(255,179,71,.45)}
@@ -48,6 +61,9 @@ const BTN: React.CSSProperties = {
   lineHeight: 1.3,
   textDecoration: 'none',
   whiteSpace: 'nowrap',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 6,
 }
 const BTN_ON: React.CSSProperties = { ...BTN, background: GOLD, color: '#081420' }
 const BTN_READ: React.CSSProperties = { ...BTN, background: GOLD, color: '#081420', display: 'inline-block' }
@@ -66,12 +82,29 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
   const href = `/stories/${w.slug}`
   const real = hasRealCover(w.coverUrl)
   const vik = vikDlyaSlug(w.slug, w.isAdult)
+  // Тривалість озвучення: якщо її не вказано у списку, беремо з метаданих самого файлу.
+  const [metaMin, setMetaMin] = useState<number | null>(null)
+  useEffect(() => {
+    if (!w.audio || w.audioMinutes) return
+    const a = new Audio()
+    a.preload = 'metadata'
+    const done = () => { if (Number.isFinite(a.duration) && a.duration > 0) setMetaMin(Math.max(1, Math.round(a.duration / 60))) }
+    a.addEventListener('loadedmetadata', done)
+    a.src = `${w.audio}?v=${version}`
+    return () => { a.removeEventListener('loadedmetadata', done); a.src = '' }
+  }, [w.audio, w.audioMinutes, version])
+  const listenMin = w.audioMinutes ?? metaMin
 
   return (
     <div className="hw-card">
       <div style={{ padding: 8, flexShrink: 0 }}>
         <Link href={href} aria-label={w.title} style={{ display: 'block' }}>
           <div style={{ position: 'relative', width: '100%', height: 200, overflow: 'hidden', background: '#000', borderRadius: 8 }}>
+            {w.audio ? (
+              <span aria-hidden="true" style={{ position: 'absolute', top: 8, left: 8, zIndex: 2, width: 30, height: 30, borderRadius: '50%', background: 'rgba(10,22,40,.82)', border: `1.5px solid ${GOLD}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Headphones size={17} />
+              </span>
+            ) : null}
             {real ? (
               <CoverImage
                 mode="fill"
@@ -125,7 +158,8 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
           ) : null}
           {w.audio && (
             <button type="button" style={open === 'audio' ? BTN_ON : BTN} aria-expanded={open === 'audio'} onClick={() => toggle('audio')}>
-              Слухати{w.audioMinutes ? ` · ${w.audioMinutes} хв` : ''}
+              <Headphones size={15} color={open === 'audio' ? '#0f1e3a' : GOLD} />
+              Слухати{listenMin ? ` · ${listenMin} хв` : ''}
             </button>
           )}
           {w.video && (

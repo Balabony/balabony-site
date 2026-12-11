@@ -143,7 +143,7 @@ export default async function HolosyPage() {
         title: w.title,
         author: a.author,
         audio: w.audio ?? e?.dbAudio,
-        audioMinutes: w.audioMinutes ?? (e?.dbAudio ? e?.minutes : undefined),
+        audioMinutes: w.audioMinutes,
         video: w.video,
         coverUrl: e?.coverUrl ?? null,
         coverPosition: e?.coverPosition,
