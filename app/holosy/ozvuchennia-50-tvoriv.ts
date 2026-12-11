@@ -194,7 +194,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Дім номер один",
-        "slug": "dim-nomer-odyn"
+        "slug": "dim-nomer-odyn",
+        "audio": "/audio/istorii/dim-nomer-odyn.mp3",
+        "audioMinutes": 18
       },
       {
         "title": "Коли гасне світло",
