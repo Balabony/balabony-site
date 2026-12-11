@@ -7,16 +7,16 @@ import { workPath } from '@/lib/rss'
 /**
  * Автопублікація нових творів у Telegram-канал @balabony.
  *
- * Що робить: кожні 30 хвилин (07:00–18:00 за Києвом) бере щойно опубліковані твори
- * (status = 'published', вийшли не більше 6 годин тому), яких ще не було в каналі,
- * і публікує пост: назва, автор, короткий опис, обкладинка, посилання.
+ * Що робить: тричі на день (приблизно о 10:10, 14:10 і 18:10 за Києвом) публікує одну нову історію:
+ * спершу щойно опубліковані твори (status = 'published', вийшли не більше 24 годин тому),
+ * яких ще не було в каналі, а якщо таких немає, твір з архіву. Пост: картка, посилання.
  * У п'ятницю після 16:30 за Києвом додає пост «Нове за тиждень».
  *
- * Крім нових творів у каналі щодня щонайменше 4 анонси історій (якщо нових мало, бот додає анонси
- * з архіву: опубліковані твори з описом і обкладинкою, кожен лише раз), нагадування про відкриті конкурси
+ * Анонсів історій рівно 3 на добу (архівні: опубліковані твори з описом і обкладинкою, кожен лише раз).
+ * Також нагадування про відкриті конкурси
  * (раз на 3 дні для кожного) і анонси подій «Афіші без бар'єрів» за 3 дні до дати.
  *
- * Обмеження, щоб не засмітити канал: до 3 постів за запуск і до 12 за добу.
+ * Обмеження, щоб не засмітити канал: одна історія за запуск, 3 історії за добу.
  * Твори з позначкою is_adult у канал не йдуть. Тексту твору в пості немає: лише опис і посилання.
  *
  * Потрібні змінні Vercel (окремий бот від @BotFather, адмін каналу):
@@ -31,10 +31,13 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 const SITE = 'https://balabony.com'
-const PER_RUN = 3
-const PER_DAY = 12
-const MIN_STORIES = 4
-const MAX_AGE_HOURS = 6
+// 11.12.2026: історії виходять рівно тричі на день, по одній, з проміжком близько чотирьох годин
+// (за Києвом приблизно о 10:10, 14:10 і 18:10). Нові твори йдуть першими, далі історії з архіву.
+const PER_DAY = 3
+const MIN_STORIES = 3
+const GAP_MINUTES = 230
+const FIRST_HOUR = 10
+const MAX_AGE_HOURS = 24
 
 function authorized(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET
@@ -157,7 +160,8 @@ export async function GET(req: NextRequest) {
     const failed: string[] = []
 
     // 1) Нові твори (щойно опубліковані).
-    const left = Math.min(PER_RUN, PER_DAY - (await storiesToday()))
+    const recentStory = async () => !!(await dbQuery(`select 1 from tg_channel_posted where posted_at > now() - make_interval(mins => $1) and ${STORY_FILTER} limit 1`, [GAP_MINUTES])).rowCount
+    const left = hour >= FIRST_HOUR && hour < 19 && PER_DAY - (await storiesToday()) > 0 && !(await recentStory()) ? 1 : 0
     if (left > 0) {
       const due = await dbQuery(
         `select slug, title, description, cover_url, author_name, type::text as type,
@@ -259,10 +263,9 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // 4) Мінімум 4 анонси історій на добу: якщо нових мало, додаємо твір з архіву (раз у 90 хв, 09:00–18:00).
-    if (failed.length === 0 && hour >= 9 && (await storiesToday()) < MIN_STORIES) {
-      const gap = await dbQuery(`select 1 from tg_channel_posted where posted_at > now() - interval '90 minutes' and ${STORY_FILTER} limit 1`)
-      if (!gap.rowCount) {
+    // 4) Якщо нових творів немає, у вільний слот ставимо твір з архіву (тричі на день, проміжок GAP_MINUTES).
+    if (failed.length === 0 && hour >= FIRST_HOUR && hour < 19 && (await storiesToday()) < MIN_STORIES) {
+      if (!(await recentStory())) {
         const pick = await dbQuery(
           `select slug, title, description, cover_url, author_name, type::text as type,
                case when type::text in ('episode', 'balabony') then 'Балабони' when type::text = 'tysha' then 'Тиша' end as series_name
