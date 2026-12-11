@@ -122,7 +122,7 @@ export async function GET(req: NextRequest) {
       <div style={{ width: '100%', height: '100%', display: 'flex', background: DARK, padding: 28, fontFamily: 'Lora' }}>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: `2px solid ${GOLD}`, borderRadius: 14, padding: '28px 34px 0', background: DARK }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 16 }}>
-            <div style={{ display: 'flex', color: GOLD, fontSize: 60, letterSpacing: 14, fontWeight: 600 }}>БАЛАБОНИ</div>
+            <div style={{ display: 'flex', color: GOLD, fontSize: 60, letterSpacing: 6, fontWeight: 600 }}>balabony.com</div>
             <div style={{ display: 'flex', color: BEIGE, fontSize: 28, letterSpacing: 2, marginTop: 6 }}>ІСТОРІЇ УКРАЇНЦІВ, ЯКІ ВАРТО ПРОЧИТАТИ</div>
           </div>
           <div style={{ display: 'flex', width: '100%', height: 270, background: GOLD, borderRadius: 8, overflow: 'hidden' }}>
@@ -141,7 +141,6 @@ export async function GET(req: NextRequest) {
             ) : null}
             <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 14, borderTop: `2px solid ${GOLD}`, fontSize: 30, letterSpacing: 1, justifyContent: 'space-between' }}>
               <span>{facts}</span>
-              <span>balabony.com</span>
             </div>
           </div>
         </div>

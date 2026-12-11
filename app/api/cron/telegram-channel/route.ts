@@ -88,14 +88,14 @@ async function post(token: string, chat: string, r: Row): Promise<boolean> {
   // Колір тексту посилань у Telegram задає застосунок (завжди синій), тому кольори дають маркери:
   // помаранчевий (читати, колір сайту), синій (конкурси), зелений (соцмережі).
   const text = [
-    `🟠  <a href="${urlOf(r)}"><b>Читати історію повністю →</b></a>`,
+    `🟠 <a href="${urlOf(r)}"><b>Читати історію повністю →</b></a>`,
     '',
-    `🔵  <a href="${utm('/konkursy', 'novyi-tvir')}">Літературні конкурси</a>  ·  <a href="${utm('/become-author', 'novyi-tvir')}">Стати автором</a>`,
+    `🔵 <a href="${utm('/konkursy', 'novyi-tvir')}">Конкурси</a> · <a href="${utm('/become-author', 'novyi-tvir')}">Стати автором</a>`,
     '',
-    `🟢  <a href="${FB}">Facebook</a>  ·  <a href="${VIBER}">Viber</a>`,
+    `🟢 <a href="${FB}">Facebook</a> · <a href="${VIBER}">Viber</a>`,
   ].join('\n')
   const markup = undefined
-  const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=6`
+  const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=7`
   const p = await call(token, 'sendPhoto', { chat_id: chat, photo: card, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
   if (p.ok) return true
   if (r.cover_url && /^https:\/\//.test(r.cover_url)) {
