@@ -7,6 +7,7 @@ import { OZVUCHENNYA_50 } from './ozvuchennia-50-tvoriv'
 import HolosyWorkCard, { HolosyStyles, type HolosyCardData } from './HolosyWorkCard'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { toExcerpt } from '@/lib/plain-text'
+import HolosyA11yBar from './HolosyA11yBar'
 import { vikDlyaSlug } from './vik-obmezhennia'
 
 export const revalidate = 900
@@ -186,6 +187,7 @@ export default async function HolosyPage() {
               {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів
             </div>
             <HolosyStyles />
+            <HolosyA11yBar />
             <nav aria-label="Рубрики озвучених історій" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '14px 0 4px' }}>
               {groups.map((g) => (
                 <a key={g.key} href={`#rubryka-${g.key}`} style={{ fontSize: 13, fontWeight: 600, color: '#dbe4f0', border: '1px solid rgba(239,159,39,.5)', borderRadius: 20, padding: '5px 12px', textDecoration: 'none' }}>
