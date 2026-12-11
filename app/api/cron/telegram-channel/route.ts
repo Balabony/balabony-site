@@ -84,11 +84,12 @@ async function post(token: string, chat: string, r: Row): Promise<boolean> {
   // Кнопок немає: на шпалерах чату вони напівпрозорі й не читаються.
   const FB = 'https://www.facebook.com/profile.php?id=61593491802778'
   const VIBER = 'https://invite.viber.com/?g2=AQBMgFGe%2Fjk0PlcLhJHUZH2E2oZwkFAw%2FlwxOFzMzeyndRSZrPl0L6YpePg1hlZR'
+  // Підпис: головне посилання жирним зі стрілкою, далі спокійна цитата з другорядними посиланнями
+  // (у цитати Telegram малює тонку вертикальну лінію, тож низ виглядає охайним блоком).
   const text = [
-    `<a href="${urlOf(r)}"><b>Читати історію повністю</b></a>`,
+    `<a href="${urlOf(r)}"><b>Читати історію повністю →</b></a>`,
     '',
-    `<a href="${utm('/konkursy', 'novyi-tvir')}">Літературні конкурси</a> · <a href="${utm('/become-author', 'novyi-tvir')}">Стати автором</a>`,
-    `<a href="${FB}">Facebook</a> · <a href="${VIBER}">Viber</a>`,
+    `<blockquote><a href="${utm('/konkursy', 'novyi-tvir')}">Літературні конкурси</a>  ·  <a href="${utm('/become-author', 'novyi-tvir')}">Стати автором</a>\n<a href="${FB}">Facebook</a>  ·  <a href="${VIBER}">Viber</a></blockquote>`,
   ].join('\n')
   const markup = undefined
   const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=6`
