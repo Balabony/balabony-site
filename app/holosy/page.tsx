@@ -91,6 +91,14 @@ function stripTitle(teaser: string, title: string): string {
   return teaser
 }
 
+// Відмінок після числівника: 1 твір, 2–4 твори, 5+ творів (11–14 — завжди «творів»).
+function ukPlural(n: number, one: string, few: string, many: string): string {
+  const m10 = n % 10, m100 = n % 100
+  if (m10 === 1 && m100 !== 11) return one
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few
+  return many
+}
+
 type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
 
 function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] {
@@ -184,7 +192,7 @@ export default async function HolosyPage() {
               У межах проєкту «Українські аудіоісторії» озвучено 62 твори за підтримки uCare.
             </p>
             <div style={{ fontWeight: 700, color: GOLD, fontSize: 15, marginBottom: 6 }}>
-              {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів
+              {(() => { const w = OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0); const a = OZVUCHENNYA_50.length; return `${w} ${ukPlural(w, 'твір', 'твори', 'творів')}, ${a} ${ukPlural(a, 'автор', 'автори', 'авторів')}` })()}
             </div>
             <HolosyStyles />
             <HolosyA11yBar />
