@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
 import ContestReads from '@/app/components/ContestReads'
 import PyatVechorivReaders from '@/app/components/PyatVechorivReaders'
+import PyatVechorivResults from '@/app/components/PyatVechorivResults'
 import { CONTESTS, findContest, isOpen, type Contest, prizeFund, prizeLine, topPrize } from '@/lib/contests'
 
 /**
@@ -189,6 +190,7 @@ export default async function ContestPage(
             ))}
           </div>
 
+          {c.id === 'pyat-vechoriv' && <PyatVechorivResults />}
           {c.id === 'pyat-vechoriv' && <PyatVechorivReaders />}
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
