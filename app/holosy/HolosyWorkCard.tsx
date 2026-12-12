@@ -40,7 +40,7 @@ function Headphones({ size = 16, color = GOLD }: { size?: number; color?: string
 }
 
 const CSS = `
-.hw-card video::cue{font-size:175%;line-height:1.25;color:#fff;background:rgba(0,0,0,.82);font-family:'Montserrat',Arial,sans-serif}
+.hw-card video::cue{line-height:1.25;color:#fff;background:rgba(0,0,0,.82);font-family:'Montserrat',Arial,sans-serif}
 .hw-card video:fullscreen::cue{font-size:105%}
 .hw-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hw-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#112243 0%,#0d1b34 100%);border:1px solid rgba(239,159,39,.5);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);height:100%;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
@@ -81,6 +81,53 @@ function fmt(t: number) {
   if (!Number.isFinite(t) || t < 0) return '0:00'
   const m = Math.floor(t / 60), sec = Math.floor(t % 60)
   return `${m}:${String(sec).padStart(2, '0')}`
+}
+
+// Відео із субтитрами під картинкою (а не поверх): вбудовані субтитри браузера вимикаємо (mode hidden),
+// а активний рядок показуємо у власному блоці з великим шрифтом. У повноекранному режимі вмикаємо вбудовані.
+function CaptionedVideo({ src, vtt, title }: { src: string; vtt: string; title: string }) {
+  const vref = useRef<HTMLVideoElement>(null)
+  const [cap, setCap] = useState('')
+  useEffect(() => {
+    const v = vref.current
+    if (!v) return
+    let tr: TextTrack | null = null
+    const onCue = () => {
+      if (!tr) return
+      const cues = tr.activeCues
+      setCap(cues && cues.length ? Array.from(cues).map((c) => (c as VTTCue).text).join('\n') : '')
+    }
+    const setup = () => {
+      tr = v.textTracks[0] || null
+      if (!tr) return
+      tr.mode = document.fullscreenElement === v ? 'showing' : 'hidden'
+      tr.addEventListener('cuechange', onCue)
+    }
+    const onFs = () => {
+      if (!tr) return
+      const fs = document.fullscreenElement === v
+      tr.mode = fs ? 'showing' : 'hidden'
+      if (fs) setCap('')
+    }
+    if (v.textTracks.length) setup()
+    else v.textTracks.addEventListener('addtrack', setup, { once: true })
+    document.addEventListener('fullscreenchange', onFs)
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs)
+      tr?.removeEventListener('cuechange', onCue)
+    }
+  }, [])
+  return (
+    <>
+      <video ref={vref} controls autoPlay src={src} aria-label={`Відео: ${title}`} style={{ display: 'block', width: '100%', borderRadius: 8, background: '#000' }}>
+        {/* Субтитри українською (WCAG 1.2.2) */}
+        <track kind="captions" srcLang="uk" label="Українська" src={vtt} default />
+      </video>
+      <div aria-hidden="true" style={{ marginTop: 6, minHeight: '4.2em', padding: '8px 12px', borderRadius: 8, background: 'rgba(0,0,0,.82)', color: '#fff', fontSize: 18, lineHeight: 1.4, fontFamily: FONT, textAlign: 'center', whiteSpace: 'pre-line', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        {cap}
+      </div>
+    </>
+  )
 }
 
 // Великий плеєр: кнопки не менші за 56 px, щоб легко влучати пальцем; керується й з клавіатури та скрінрідером.
@@ -211,10 +258,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
         )}
         {open === 'video' && w.video && (
           <>
-            <video controls autoPlay src={`${w.video}?v=${version}`} aria-label={`Відео: ${w.title}`} style={{ display: 'block', width: '100%', borderRadius: 8, background: '#000' }}>
-              {/* Субтитри українською (WCAG 1.2.2): файл лежить поруч із відео з суфіксом .uk.vtt */}
-              <track kind="captions" srcLang="uk" label="Українська" src={`${w.video.replace(/\.mp4$/, '.uk.vtt')}?v=${version}`} default />
-            </video>
+            <CaptionedVideo src={`${w.video}?v=${version}`} vtt={`${w.video.replace(/\.mp4$/, '.uk.vtt')}?v=${version}`} title={w.title} />
             {/* Текстова версія як альтернатива відео (WCAG 1.2.3) */}
             <Link href={href} style={{ display: 'inline-block', marginTop: 6, minHeight: 28, color: GOLD, fontSize: 13, fontWeight: 600, fontFamily: FONT }}>
               Текстова версія казки
