@@ -20,7 +20,7 @@ export default function TelegramStrip({ where }: { where: 'verkh' | 'nyz' }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ color: '#14253B', background: '#EF9F27', borderRadius: 999, padding: '0 .6rem', fontSize: '.75rem', fontWeight: 700, textDecoration: 'none' }}
+        style={{ color: '#14253B', background: '#EF9F27', borderRadius: 999, padding: '4px .6rem', minHeight: 24, display: 'inline-flex', alignItems: 'center', fontSize: '.75rem', fontWeight: 700, textDecoration: 'none' }}
       >
         Підписатися
       </a>
