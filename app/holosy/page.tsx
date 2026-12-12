@@ -102,7 +102,8 @@ function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] 
       g = { key: r.key, title: r.title, kids: r.kids, items: [] }
       map.set(r.key, g)
     }
-    g.items.push(it)
+    // Усі твори з рубрик «Для дорослих» отримують 18+, якщо для них не задано інший вік у vik-obmezhennia.ts
+    g.items.push(r.kids ? it : { ...it, isAdult: true })
   }
   const order = (k: string) => RUBRICS.findIndex((r) => r.key === k)
   const ageOf = (slug: string) => parseInt(vikDlyaSlug(slug) ?? '', 10) || 0
