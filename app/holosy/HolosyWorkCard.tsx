@@ -40,6 +40,8 @@ function Headphones({ size = 16, color = GOLD }: { size?: number; color?: string
 }
 
 const CSS = `
+.hw-card video::cue{font-size:175%;line-height:1.25;color:#fff;background:rgba(0,0,0,.82);font-family:'Montserrat',Arial,sans-serif}
+.hw-card video:fullscreen::cue{font-size:105%}
 .hw-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hw-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#112243 0%,#0d1b34 100%);border:1px solid rgba(239,159,39,.5);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);height:100%;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .hw-card:hover{transform:translateY(-3px);border-color:rgba(239,159,39,.95);box-shadow:0 14px 32px rgba(0,0,0,.45),0 0 0 1px rgba(239,159,39,.25)}
