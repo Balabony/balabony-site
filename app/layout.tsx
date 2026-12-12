@@ -11,7 +11,6 @@ import A11yApplier from './components/A11yApplier'
 import SkipLink from './components/SkipLink'
 import CookieConsent from './components/CookieConsent'
 import ReferralCapture from './components/ReferralCapture'
-import VercelAnalyticsGated from './components/VercelAnalyticsGated'
 export const metadata: Metadata = {
   metadataBase: new URL('https://balabony.com'),
   title: 'Українські історії, казки, серіали й правопис онлайн — Балабони',
@@ -103,7 +102,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BottomBar />
         <UpdateBanner />
         <AnalyticsTracker />
-        <VercelAnalyticsGated />
         <ReferralCapture />
         <GoogleAnalytics />
         <CookieConsent />
