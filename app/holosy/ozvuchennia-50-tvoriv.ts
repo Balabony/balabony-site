@@ -211,7 +211,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Рідна кров",
-        "slug": "ridna-krov"
+        "slug": "ridna-krov",
+        "audio": "/audio/istorii/ridna-krov.mp3",
+        "audioMinutes": 31
       }
     ]
   },
