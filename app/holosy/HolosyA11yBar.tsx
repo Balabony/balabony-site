@@ -76,7 +76,7 @@ export default function HolosyA11yBar() {
             </button>
           ))}
         </div>
-        <Link href="/accessibility" style={{ color: GOLD, fontWeight: 600, fontSize: 14, marginLeft: 'auto' }}>Усі налаштування доступності</Link>
+        <Link href="/accessibility" style={{ color: GOLD, fontWeight: 600, fontSize: 14, marginLeft: 'auto', display: 'inline-block', padding: '5px 0', minHeight: 28 }}>Усі налаштування доступності</Link>
       </div>
     </section>
   )
