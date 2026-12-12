@@ -76,9 +76,12 @@ export default function AuthMenu() {
   if (loading) return null
 
   const base = {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 700,
-    padding: '5px 10px',
+    padding: '8px 12px',
+    minHeight: 28,
+    display: 'inline-flex' as const,
+    alignItems: 'center' as const,
     border: '1px solid var(--accent-gold)',
     borderRadius: 8,
     textDecoration: 'none',

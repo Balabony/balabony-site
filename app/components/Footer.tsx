@@ -329,7 +329,7 @@ export default function Footer() {
                 {item.badge && (
                   <a href={item.href ?? '/vstanovyty'} style={{
                     fontSize: 10, fontWeight: 700, letterSpacing: '0.3px',
-                    padding: '2px 7px', borderRadius: 999,
+                    padding: '4px 9px', borderRadius: 999, minHeight: 24, display: 'inline-flex', alignItems: 'center',
                     background: 'var(--accent-gold)',
                     color: '#0a1628',
                     border: '1px solid var(--accent-gold)',
