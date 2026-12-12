@@ -54,8 +54,10 @@ const BTN: React.CSSProperties = {
   background: 'transparent',
   border: `1px solid ${GOLD}`,
   borderRadius: 20,
-  padding: '5px 12px',
-  fontSize: 11,
+  padding: '8px 16px',
+  minHeight: 40,
+  minWidth: 44,
+  fontSize: 13,
   fontWeight: 700,
   color: GOLD,
   fontFamily: FONT,
@@ -162,7 +164,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
             {vik ? (
               <span
                 title={`Вікове обмеження ${vik}`}
-                style={{ position: 'absolute', top: 8, right: 8, zIndex: 2, fontSize: 11, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '4px 10px', borderRadius: 20, letterSpacing: 0.3, boxShadow: '0 2px 8px rgba(0,0,0,.45)' }}
+                style={{ position: 'absolute', top: 8, right: 8, zIndex: 2, fontSize: 12, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '4px 10px', borderRadius: 20, letterSpacing: 0.3, boxShadow: '0 2px 8px rgba(0,0,0,.45)' }}
               >
                 {vik}
               </span>
