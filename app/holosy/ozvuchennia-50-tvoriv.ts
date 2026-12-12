@@ -245,7 +245,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "До останнього скельця",
-        "slug": "do-ostannogo-skelcya"
+        "slug": "do-ostannogo-skelcya",
+        "audio": "/audio/istorii/do-ostannogo-skelcya.mp3",
+        "audioMinutes": 31
       },
       {
         "title": "Тонкий паросток",
