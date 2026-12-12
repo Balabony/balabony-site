@@ -208,7 +208,16 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
           <BigPlayer src={`${w.audio}?v=${version}`} title={w.title} />
         )}
         {open === 'video' && w.video && (
-          <video controls autoPlay src={`${w.video}?v=${version}`} aria-label={`Відео: ${w.title}`} style={{ display: 'block', width: '100%', borderRadius: 8, background: '#000' }} />
+          <>
+            <video controls autoPlay src={`${w.video}?v=${version}`} aria-label={`Відео: ${w.title}`} style={{ display: 'block', width: '100%', borderRadius: 8, background: '#000' }}>
+              {/* Субтитри українською (WCAG 1.2.2): файл лежить поруч із відео з суфіксом .uk.vtt */}
+              <track kind="captions" srcLang="uk" label="Українська" src={w.video.replace(/\.mp4$/, '.uk.vtt')} default />
+            </video>
+            {/* Текстова версія як альтернатива відео (WCAG 1.2.3) */}
+            <Link href={href} style={{ display: 'inline-block', marginTop: 6, minHeight: 28, color: GOLD, fontSize: 13, fontWeight: 600, fontFamily: FONT }}>
+              Текстова версія казки
+            </Link>
+          </>
         )}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 'auto' }}>
