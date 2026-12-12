@@ -95,7 +95,7 @@ function CaptionedVideo({ src, vtt, title }: { src: string; vtt: string; title: 
     const onCue = () => {
       if (!tr) return
       const cues = tr.activeCues
-      setCap(cues && cues.length ? Array.from(cues).map((c) => (c as VTTCue).text).join('\n') : '')
+      setCap(cues && cues.length ? Array.from(cues).map((c) => (c as VTTCue).text.replace(/\s*\n\s*/g, ' ')).join(' ') : '')
     }
     const setup = () => {
       tr = v.textTracks[0] || null
@@ -123,7 +123,7 @@ function CaptionedVideo({ src, vtt, title }: { src: string; vtt: string; title: 
         {/* Субтитри українською (WCAG 1.2.2) */}
         <track kind="captions" srcLang="uk" label="Українська" src={vtt} default />
       </video>
-      <div aria-hidden="true" style={{ marginTop: 6, minHeight: '4.2em', padding: '8px 12px', borderRadius: 8, background: 'rgba(0,0,0,.82)', color: '#fff', fontSize: 18, lineHeight: 1.4, fontFamily: FONT, textAlign: 'center', whiteSpace: 'pre-line', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div aria-hidden="true" style={{ marginTop: 6, minHeight: '4.2em', padding: '8px 12px', borderRadius: 8, background: 'rgba(0,0,0,.82)', color: '#fff', fontSize: 18, lineHeight: 1.4, fontFamily: FONT, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {cap}
       </div>
     </>
