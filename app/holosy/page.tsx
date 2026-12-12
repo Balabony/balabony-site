@@ -177,11 +177,10 @@ export default async function HolosyPage() {
       <main style={{ background: NAVY_DEEP, padding: '48px 20px 72px', fontFamily: FONT }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
           <section>
-            <h1 style={{ fontSize: 30, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 12px' }}>Українські аудіоісторії для ветеранів та людей із порушеннями зору</h1>
+            <h1 style={{ fontSize: 30, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 12px' }}>Українські аудіоісторії для ветеранів, людей із порушеннями зору та їхніх дітей</h1>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
               Ми записали як багатоголосе аудіо сучасну українську прозу авторів, яких найбільше читають і дочитують у нас.
-              У межах проєкту «Українські аудіоісторії для ветеранів та людей із порушеннями зору» озвучено 50 історій:
-              сорок за підтримки uCare, ще десять за власний кошт. Загальна тривалість понад 14 годин.
+              У межах проєкту «Українські аудіоісторії» озвучено 62 твори за підтримки uCare.
             </p>
             <div style={{ fontWeight: 700, color: GOLD, fontSize: 15, marginBottom: 6 }}>
               {OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0)} творів, {OZVUCHENNYA_50.length} авторів
