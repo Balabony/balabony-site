@@ -8,6 +8,7 @@ import AnalyticsTracker from './components/AnalyticsTracker'
 import ServiceWorkerRegistration from './components/ServiceWorkerRegistration'
 import BottomBar from './components/BottomBar'
 import A11yApplier from './components/A11yApplier'
+import SkipLink from './components/SkipLink'
 import CookieConsent from './components/CookieConsent'
 import ReferralCapture from './components/ReferralCapture'
 import VercelAnalyticsGated from './components/VercelAnalyticsGated'
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <SkipLink />
         <A11yApplier />
         <TelegramStrip where="verkh" />
         {children}

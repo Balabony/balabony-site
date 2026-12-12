@@ -26,9 +26,9 @@ export function vikDlyaSlug(slug: string, isAdult?: boolean | null): VikRating |
 }
 
 export const VIK_KOLIR: Record<VikRating, string> = {
-  '0+': '#2f8f6b',
-  '6+': '#2f8f6b',
-  '12+': '#b8801a',
+  '0+': '#1f7655',
+  '6+': '#1f7655',
+  '12+': '#8f6310',
   '16+': '#b5571f',
   '18+': '#9b1b1e',
 }
