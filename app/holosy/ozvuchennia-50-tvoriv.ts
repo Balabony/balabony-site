@@ -460,7 +460,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Лісова пригода песика Фітька",
-        "slug": "lisova-pryhoda-pesyka-fitka"
+        "slug": "lisova-pryhoda-pesyka-fitka",
+        "audio": "/audio/istorii/lisova-pryhoda-pesyka-fitka.mp3",
+        "audioMinutes": 9
       }
     ]
   },
