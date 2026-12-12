@@ -480,7 +480,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Пригоди Міли та пана кота",
-        "slug": "prigodi-mili-ta-pana-kota"
+        "slug": "prigodi-mili-ta-pana-kota",
+        "audio": "/audio/istorii/prigodi-mili-ta-pana-kota.mp3",
+        "audioMinutes": 8
       }
     ]
   },
