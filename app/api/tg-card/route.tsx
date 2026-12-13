@@ -105,13 +105,27 @@ export async function GET(req: NextRequest) {
   const minutes = Math.max(1, Math.round(words / 180))
   // Назва може бути довгою (кілька назв через «;»): підбираємо розмір, щоб вона займала не більше двох рядків,
   // а зачин скорочуємо під місце, що лишилось, — інакше текст накладається на автора й низ картки.
-  const TEXT_W = 860
-  const titleLen = w.title.length
-  // Великі літери помітно ширші за малі, тому множник ширини залежить від частки великих у назві.
-  const letters = w.title.replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ]/g, '')
-  const upperShare = letters ? letters.replace(/[^A-ZА-ЯІЇЄҐ]/g, '').length / letters.length : 0
-  const charW = 0.54 + 0.2 * upperShare
-  const titleLinesAt = (size: number) => Math.ceil((titleLen * size * charW) / TEXT_W)
+  const TEXT_W = 880
+  // Імітуємо перенесення слів: ширина слова залежить від літер (великі значно ширші за малі),
+  // слова переносяться жадібно, як у справжньому рендері. Беремо найбільший кегль, що дає не більше двох рядків.
+  const charEm = (ch: string) =>
+    /[A-ZА-ЯІЇЄҐ]/.test(ch) ? 0.78 : /[a-zа-яіїєґ]/.test(ch) ? 0.54 : /\d/.test(ch) ? 0.6 : /\s/.test(ch) ? 0.28 : 0.32
+  const wordEm = (wd: string) => [...wd].reduce((sum, ch) => sum + charEm(ch), 0)
+  const titleLinesAt = (size: number) => {
+    let lines = 1
+    let used = 0
+    for (const wd of w.title.split(/\s+/).filter(Boolean)) {
+      const wpx = wordEm(wd) * size
+      const gap = used === 0 ? 0 : 0.28 * size
+      if (used > 0 && used + gap + wpx > TEXT_W) {
+        lines++
+        used = wpx
+      } else {
+        used += gap + wpx
+      }
+    }
+    return lines
+  }
   const titleSize = [80, 66, 56, 48, 42].find((sz) => titleLinesAt(sz) <= 2) ?? 38
   const titleLines = Math.min(4, titleLinesAt(titleSize))
   const BODY_BUDGET = 280
