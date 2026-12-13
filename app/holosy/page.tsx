@@ -99,6 +99,8 @@ function ukPlural(n: number, one: string, few: string, many: string): string {
   return many
 }
 
+const PINNED_FIRST = ['iakby-ne-viina-iakby-ne-vona', 'reanimatsiia-valsu']
+
 type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
 
 function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] {
@@ -116,6 +118,9 @@ function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] 
   const order = (k: string) => RUBRICS.findIndex((r) => r.key === k)
   const ageOf = (slug: string) => parseInt(vikDlyaSlug(slug) ?? '', 10) || 0
   for (const g of map.values()) if (g.kids) g.items.sort((x, y) => ageOf(x.slug) - ageOf(y.slug))
+  // 13.12.2026: твори Тетяни Біденко йдуть на сторінці першими (у своїй рубриці; рубрика «Військова проза» — перша на сторінці)
+  const pinned = (slug: string) => (PINNED_FIRST.indexOf(slug) + 1) || 99
+  for (const g of map.values()) g.items.sort((x, y) => pinned(x.slug) - pinned(y.slug))
   return [...map.values()].sort((x, y) => order(x.key) - order(y.key))
 }
 
