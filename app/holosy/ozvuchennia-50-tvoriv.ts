@@ -319,7 +319,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Ексклюзивне інтерв’ю",
-        "slug": "ekskliuzyvne-interviu"
+        "slug": "ekskliuzyvne-interviu",
+        "audio": "/audio/istorii/ekskliuzyvne-interviu.mp3",
+        "audioMinutes": 14
       }
     ]
   },
