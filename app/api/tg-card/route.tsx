@@ -126,10 +126,13 @@ export async function GET(req: NextRequest) {
     }
     return lines
   }
-  const titleSize = [80, 66, 56, 48, 42].find((sz) => titleLinesAt(sz) <= 2) ?? 38
-  const titleLines = Math.min(4, titleLinesAt(titleSize))
   const BODY_BUDGET = 280
-  const hookLines = Math.floor((BODY_BUDGET - titleLines * titleSize * 1.08) / 62)
+  const hookLinesFor = (sz: number) => Math.floor((BODY_BUDGET - Math.min(4, titleLinesAt(sz)) * sz * 1.08) / 62)
+  const SIZES = [80, 66, 56, 48, 42]
+  // Спершу шукаємо кегль, при якому і назва ≤ 2 рядків, і лишається місце на зачин (≥ 2 рядки); інакше — лише ≤ 2 рядків.
+  const titleSize =
+    SIZES.find((sz) => titleLinesAt(sz) <= 2 && hookLinesFor(sz) >= 2) ?? SIZES.find((sz) => titleLinesAt(sz) <= 2) ?? 38
+  const hookLines = hookLinesFor(titleSize)
   const hook = hookLines >= 2 ? hookFrom(body, w.title, w.author_name, Math.min(140, hookLines * 30)) : ''
 
   const [cover, stats, f400, f600] = await Promise.all([
