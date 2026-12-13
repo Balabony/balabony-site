@@ -334,7 +334,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Пирогів",
-        "slug": "pyrohiv"
+        "slug": "pyrohiv",
+        "audio": "/audio/istorii/pyrohiv.mp3",
+        "audioMinutes": 17
       },
       {
         "title": "Хмаринка",
