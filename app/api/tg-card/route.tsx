@@ -107,7 +107,11 @@ export async function GET(req: NextRequest) {
   // а зачин скорочуємо під місце, що лишилось, — інакше текст накладається на автора й низ картки.
   const TEXT_W = 860
   const titleLen = w.title.length
-  const titleLinesAt = (size: number) => Math.ceil((titleLen * size * 0.56) / TEXT_W)
+  // Великі літери помітно ширші за малі, тому множник ширини залежить від частки великих у назві.
+  const letters = w.title.replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ]/g, '')
+  const upperShare = letters ? letters.replace(/[^A-ZА-ЯІЇЄҐ]/g, '').length / letters.length : 0
+  const charW = 0.54 + 0.2 * upperShare
+  const titleLinesAt = (size: number) => Math.ceil((titleLen * size * charW) / TEXT_W)
   const titleSize = [80, 66, 56, 48, 42].find((sz) => titleLinesAt(sz) <= 2) ?? 38
   const titleLines = Math.min(4, titleLinesAt(titleSize))
   const BODY_BUDGET = 280
