@@ -110,9 +110,9 @@ export async function GET(req: NextRequest) {
   const titleLinesAt = (size: number) => Math.ceil((titleLen * size * 0.56) / TEXT_W)
   const titleSize = [80, 66, 56, 48, 42].find((sz) => titleLinesAt(sz) <= 2) ?? 38
   const titleLines = Math.min(4, titleLinesAt(titleSize))
-  const BODY_BUDGET = 330
+  const BODY_BUDGET = 280
   const hookLines = Math.floor((BODY_BUDGET - titleLines * titleSize * 1.08) / 62)
-  const hook = hookLines >= 2 ? hookFrom(body, w.title, w.author_name, Math.min(140, hookLines * 32)) : ''
+  const hook = hookLines >= 2 ? hookFrom(body, w.title, w.author_name, Math.min(140, hookLines * 30)) : ''
 
   const [cover, stats, f400, f600] = await Promise.all([
     coverDataUri(w.cover_url),
@@ -143,12 +143,12 @@ export async function GET(req: NextRequest) {
           <div style={{ display: 'flex', flexDirection: 'column', background: BEIGE, margin: '22px -34px 0', padding: '24px 48px 20px', color: DARK, borderRadius: '0 0 12px 12px', flex: 1, overflow: 'hidden' }}>
             <div style={{ display: 'flex', fontSize: 28, letterSpacing: 3 }}>{`ІСТОРІЯ · ${minutes} ХВ ЧИТАННЯ`}</div>
             <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 600, lineHeight: 1.08, marginTop: 8, flexShrink: 0 }}>{w.title}</div>
-            {w.author_name ? <div style={{ display: 'flex', fontSize: 40, marginTop: 6, flexShrink: 0 }}>{w.author_name}</div> : null}
-            <div style={{ display: 'flex', height: 22 }} />
+            {w.author_name ? <div style={{ display: 'flex', fontSize: 40, marginTop: 16, flexShrink: 0 }}>{w.author_name}</div> : null}
+            <div style={{ display: 'flex', height: 26, flexShrink: 0 }} />
             {hook ? (
               <div style={{ display: 'flex', fontSize: 46, lineHeight: 1.35 }}>{hook}</div>
             ) : null}
-            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 14, fontSize: 30, letterSpacing: 1, justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 22, fontSize: 30, letterSpacing: 1, justifyContent: 'space-between' }}>
               <span>{facts}</span>
             </div>
           </div>
