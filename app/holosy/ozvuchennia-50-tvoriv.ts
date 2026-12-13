@@ -353,7 +353,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Диво",
-        "slug": "divo"
+        "slug": "divo",
+        "audio": "/audio/istorii/divo.mp3",
+        "audioMinutes": 38
       },
       {
         "title": "Дякуй Богові, що ти не вона",
