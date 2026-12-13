@@ -330,7 +330,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Інші",
-        "slug": "inshi"
+        "slug": "inshi",
+        "audio": "/audio/istorii/inshi.mp3",
+        "audioMinutes": 21
       },
       {
         "title": "Пирогів",
