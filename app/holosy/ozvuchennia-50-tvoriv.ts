@@ -403,7 +403,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Хвороба серця",
-        "slug": "khvoroba-sertsia"
+        "slug": "khvoroba-sertsia",
+        "audio": "/audio/istorii/khvoroba-sertsia.mp3",
+        "audioMinutes": 28
       }
     ]
   },
