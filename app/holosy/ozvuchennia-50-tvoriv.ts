@@ -288,7 +288,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Родинні тенета",
-        "slug": "rodinni-teneta"
+        "slug": "rodinni-teneta",
+        "audio": "/audio/istorii/rodinni-teneta.mp3",
+        "audioMinutes": 47
       }
     ]
   },
