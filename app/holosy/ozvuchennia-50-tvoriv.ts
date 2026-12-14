@@ -388,7 +388,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Щасливий білет",
-        "slug": "shaslivij-bilet"
+        "slug": "shaslivij-bilet",
+        "audio": "/audio/istorii/shaslivij-bilet.mp3",
+        "audioMinutes": 25
       },
       {
         "title": "Наснись мені живою",
