@@ -28,7 +28,20 @@ function fixZgh(input: string): string {
   return input.replace(/зг/g, 'zgh').replace(/ЗГ/g, 'zgh')
 }
 
+/**
+ * Винятки: автор сам обрав латинське написання псевдоніма.
+ * Ключ — slug за офіційною транслітерацією, значення — бажаний slug.
+ */
+const SLUG_OVERRIDES: Record<string, string> = {
+  'valeriia-hrin': 'valeriia-grin',
+}
+
 export function authorSlug(name: string): string {
+  const base = baseAuthorSlug(name)
+  return SLUG_OVERRIDES[base] ?? base
+}
+
+function baseAuthorSlug(name: string): string {
   if (!name) return ''
 
   const words = fixZgh(name.trim().toLowerCase())
