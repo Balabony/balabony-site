@@ -8,7 +8,9 @@ import type { ReactElement } from 'react'
 
 export const CARD_W = 1080
 export const CARD_H = 1350
-const COVER = 460
+const COVER = 580
+const HOOK_FS = 34
+const HOOK_LH = 47
 
 export const DARK = '#17130e'
 export const GOLD = '#EF9F27'
@@ -52,7 +54,7 @@ export function hookFrom(raw: string | null | undefined, title: string, author: 
   const parts = t.split(/(?<=[.!?…»”"])\s+(?=[А-ЯІЇЄҐA-Z«„“"—–])/)
   let out = ''
   for (const p of parts.slice(0, 3)) {
-    if ((out + ' ' + p).trim().length > max && out.length >= 80) break
+    if ((out + ' ' + p).trim().length > max && out.length >= max * 0.75) break
     out = (out + ' ' + p).trim()
   }
   if (out.length > max) {
@@ -86,13 +88,13 @@ const titleLinesAt = (title: string, size: number) => {
 
 /** Підбирає кегль назви (не більше двох рядків) і зачин під місце, що лишилось на бежевій панелі. */
 export function fit(title: string, body: string | null, author: string | null) {
-  const BODY_BUDGET = 400
-  const hookLinesFor = (sz: number) => Math.floor((BODY_BUDGET - Math.min(4, titleLinesAt(title, sz)) * sz * 1.08) / 54)
+  const BODY_BUDGET = 350
+  const hookLinesFor = (sz: number) => Math.floor((BODY_BUDGET - Math.min(4, titleLinesAt(title, sz)) * sz * 1.08) / HOOK_LH)
   const SIZES = [80, 66, 56, 48, 42]
   const titleSize =
     SIZES.find((sz) => titleLinesAt(title, sz) <= 2 && hookLinesFor(sz) >= 2) ?? SIZES.find((sz) => titleLinesAt(title, sz) <= 2) ?? 38
   const hookLines = hookLinesFor(titleSize)
-  const hook = hookLines >= 2 ? hookFrom(body, title, author, Math.min(230, hookLines * 36)) : ''
+  const hook = hookLines >= 2 ? hookFrom(body, title, author, Math.min(210, hookLines * 40)) : ''
   return { titleSize, hook }
 }
 
@@ -108,11 +110,11 @@ export type CardProps = {
 
 export function CardView(p: CardProps): ReactElement {
   return (
-    <div style={{ width: '100%', height: '100%', display: 'flex', background: DARK, padding: 28, fontFamily: 'Lora', boxSizing: 'border-box' }}>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: `2px solid ${GOLD}`, borderRadius: 14, padding: '28px 34px 0', background: DARK, boxSizing: 'border-box' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 20 }}>
-          <div style={{ display: 'flex', color: GOLD, fontSize: 60, letterSpacing: 6, fontWeight: 600 }}>balabony.com</div>
-          <div style={{ display: 'flex', color: BEIGE, fontSize: 26, letterSpacing: 2, marginTop: 6 }}>ІСТОРІЇ УКРАЇНЦІВ, ЯКІ ВАРТО ПРОЧИТАТИ</div>
+    <div style={{ width: '100%', height: '100%', display: 'flex', background: DARK, padding: 24, fontFamily: 'Lora', boxSizing: 'border-box' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: `2px solid ${GOLD}`, borderRadius: 14, padding: '20px 34px 0', background: DARK, boxSizing: 'border-box' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 14 }}>
+          <div style={{ display: 'flex', color: GOLD, fontSize: 52, letterSpacing: 6, fontWeight: 600 }}>balabony.com</div>
+          <div style={{ display: 'flex', color: BEIGE, fontSize: 24, letterSpacing: 2, marginTop: 4 }}>ІСТОРІЇ УКРАЇНЦІВ, ЯКІ ВАРТО ПРОЧИТАТИ</div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
           <div style={{ display: 'flex', width: COVER, height: COVER, background: GOLD, border: `3px solid ${GOLD}`, borderRadius: 6, overflow: 'hidden' }}>
@@ -124,12 +126,12 @@ export function CardView(p: CardProps): ReactElement {
             )}
           </div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', background: BEIGE, margin: '22px -34px 0', padding: '24px 48px 20px', color: DARK, borderRadius: '0 0 12px 12px', flex: 1, overflow: 'hidden' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', background: BEIGE, margin: '18px -34px 0', padding: '20px 48px 18px', color: DARK, borderRadius: '0 0 12px 12px', flex: 1, overflow: 'hidden' }}>
           <div style={{ display: 'flex', fontSize: 26, letterSpacing: 3 }}>{`ІСТОРІЯ · ${p.minutes} ХВ ЧИТАННЯ`}</div>
           <div style={{ display: 'flex', fontSize: p.titleSize, fontWeight: 600, lineHeight: 1.08, marginTop: 8, flexShrink: 0 }}>{p.title}</div>
           {p.author ? <div style={{ display: 'flex', fontSize: 38, marginTop: 14, flexShrink: 0 }}>{p.author}</div> : null}
           <div style={{ display: 'flex', height: 22, flexShrink: 0 }} />
-          {p.hook ? <div style={{ display: 'flex', fontSize: 38, lineHeight: 1.4 }}>{p.hook}</div> : null}
+          {p.hook ? <div style={{ display: 'flex', fontSize: HOOK_FS, lineHeight: `${HOOK_LH}px` }}>{p.hook}</div> : null}
           <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 16, fontSize: 28, letterSpacing: 1, justifyContent: 'space-between' }}>
             <span>{p.facts}</span>
           </div>
