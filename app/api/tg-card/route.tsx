@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 import { NextRequest } from 'next/server'
 import { dbQuery } from '@/lib/db'
 import { getSiteStats } from '@/lib/home-data'
-import { CardView, CARD_W, CARD_H, fit } from '@/lib/tg-card-layout'
+import { CardView, CARD_W, CARD_H, fit, cardTitle } from '@/lib/tg-card-layout'
 
 /**
  * Картка-картинка для анонсу історії в Telegram-каналі: /api/tg-card?slug=…
@@ -80,7 +80,8 @@ export async function GET(req: NextRequest) {
         : w.text
   const words = (body ?? '').trim().split(/\s+/).filter(Boolean).length
   const minutes = Math.max(1, Math.round(words / 180))
-  const { titleSize, hook } = fit(w.title, body, w.author_name)
+  const shownTitle = cardTitle(w.title)
+  const { titleSize, hook } = fit(shownTitle, body, w.author_name)
 
   const [cover, stats, f400, f600] = await Promise.all([
     coverDataUri(w.cover_url).then((c) => c ?? coverDataUri(w.author_photo)),
@@ -95,7 +96,7 @@ export async function GET(req: NextRequest) {
       : 'Читайте безкоштовно'
 
   return new ImageResponse(
-    CardView({ title: w.title, author: w.author_name, cover, minutes, facts, titleSize, hook }),
+    CardView({ title: shownTitle, author: w.author_name, cover, minutes, facts, titleSize, hook }),
     {
       width: CARD_W,
       height: CARD_H,

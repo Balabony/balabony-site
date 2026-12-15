@@ -64,6 +64,12 @@ export function hookFrom(raw: string | null | undefined, title: string, author: 
   return out.replace(/[.…]+$/, '') + '…'
 }
 
+/** Збірка в одному записі («1. Перша 2. Друга 3. Третя»): на картці показуємо лише назву першого твору. */
+export function cardTitle(title: string): string {
+  const m = title.match(/^\s*1\s*[.)]\s*(.+?)\s+2\s*[.)]\s*\S/)
+  return m && m[1].trim().length > 2 ? m[1].trim() : title
+}
+
 const TEXT_W = 880
 // Імітуємо перенесення слів: ширина слова залежить від літер (великі значно ширші за малі),
 // слова переносяться жадібно, як у справжньому рендері.
