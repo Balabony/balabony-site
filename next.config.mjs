@@ -52,6 +52,16 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'balabony.com',
+        pathname: '/covers-author/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.balabony.com',
+        pathname: '/covers-author/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'storriss.com',
       },
       {
