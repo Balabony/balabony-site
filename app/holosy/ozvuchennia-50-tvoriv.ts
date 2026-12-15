@@ -369,7 +369,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Дякуй Богові, що ти не вона",
-        "slug": "dyakuj-bogovi-sho-ti-ne-vona"
+        "slug": "dyakuj-bogovi-sho-ti-ne-vona",
+        "audio": "/audio/istorii/dyakuj-bogovi-sho-ti-ne-vona.mp3",
+        "audioMinutes": 24
       }
     ]
   },
