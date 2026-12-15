@@ -251,7 +251,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Тонкий паросток",
-        "slug": "tonkij-parostok"
+        "slug": "tonkij-parostok",
+        "audio": "/audio/istorii/tonkij-parostok.mp3",
+        "audioMinutes": 30
       }
     ]
   },
