@@ -516,5 +516,16 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "slug": "ya-chekatimu-sinu"
       }
     ]
+  },
+  {
+    "author": "Оксана Кришталева",
+    "works": [
+      {
+        "title": "Ніна в теплій хустині",
+        "slug": "nina-v-teplij-hustini",
+        "audio": "/audio/istorii/nina-v-teplij-hustini.mp3",
+        "audioMinutes": 11
+      }
+    ]
   }
 ]
