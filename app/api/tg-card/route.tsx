@@ -51,8 +51,7 @@ export async function GET(req: NextRequest) {
   if (!slug) return new Response('no slug', { status: 400 })
 
   const q = await dbQuery(
-    `select title, author_name, cover_url, published_version, text, corrected_text, humanized_text,
-            (select ap.avatar_url from author_profiles ap where ap.id = content.author_id or ap.user_id = content.author_id limit 1) as author_photo
+    `select title, author_name, cover_url, published_version, text, corrected_text, humanized_text, null::text as author_photo
        from content
       where slug = $1 and status = 'published' and coalesce(is_adult, false) = false`,
     [slug],
@@ -61,6 +60,16 @@ export async function GET(req: NextRequest) {
     | { title: string; author_name: string | null; cover_url: string | null; published_version: string | null; text: string | null; corrected_text: string | null; humanized_text: string | null; author_photo: string | null }
     | undefined
   if (!w) return new Response('not found', { status: 404 })
+  // Фото автора, якщо в твору нема обкладинки. Окремий запит у try: якщо він упаде, картка все одно буде.
+  if (!w.cover_url) {
+    try {
+      const ph = await dbQuery(
+        `select p.avatar_url from author_profiles p join content c on p.user_id = c.author_id where c.slug = $1 limit 1`,
+        [slug],
+      )
+      w.author_photo = (ph.rows[0] as { avatar_url: string | null } | undefined)?.avatar_url ?? null
+    } catch {}
+  }
 
   const v = w.published_version ?? 'original'
   const body =
