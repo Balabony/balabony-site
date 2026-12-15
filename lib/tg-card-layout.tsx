@@ -116,17 +116,17 @@ export function CardView(p: CardProps): ReactElement {
           <div style={{ display: 'flex', color: GOLD, fontSize: 52, letterSpacing: 6, fontWeight: 600 }}>balabony.com</div>
           <div style={{ display: 'flex', color: BEIGE, fontSize: 24, letterSpacing: 2, marginTop: 4 }}>ІСТОРІЇ УКРАЇНЦІВ, ЯКІ ВАРТО ПРОЧИТАТИ</div>
         </div>
-        <div style={{ display: 'flex', width: '100%', padding: '0 14px', boxSizing: 'border-box' }}>
-          <div style={{ display: 'flex', width: '100%', height: COVER_H, background: GOLD, border: `3px solid ${GOLD}`, borderRadius: 6, overflow: 'hidden', boxSizing: 'border-box' }}>
+        <div style={{ display: 'flex', width: 1028, margin: '0 -34px', flexShrink: 0 }}>
+          <div style={{ display: 'flex', width: 1028, height: COVER_H, background: GOLD, overflow: 'hidden' }}>
             {p.cover ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.cover} width={926} height={COVER_H - 6} style={{ objectFit: 'cover', width: '100%', height: '100%' }} alt="" />
+              <img src={p.cover} width={1028} height={COVER_H} style={{ objectFit: 'cover', width: 1028, height: COVER_H }} alt="" />
             ) : (
               <div style={{ display: 'flex', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', color: DARK, fontSize: 360, fontWeight: 600 }}>B</div>
             )}
           </div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', background: BEIGE, margin: '18px -34px 0', padding: '20px 48px 18px', color: DARK, borderRadius: '0 0 12px 12px', flex: 1, overflow: 'hidden' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', background: BEIGE, margin: '0 -34px 0', padding: '24px 48px 18px', color: DARK, borderRadius: '0 0 12px 12px', flex: 1, overflow: 'hidden' }}>
           <div style={{ display: 'flex', fontSize: 26, letterSpacing: 3 }}>{`ІСТОРІЯ · ${p.minutes} ХВ ЧИТАННЯ`}</div>
           <div style={{ display: 'flex', fontSize: p.titleSize, fontWeight: 600, lineHeight: 1.08, marginTop: 8, flexShrink: 0 }}>{p.title}</div>
           {p.author ? <div style={{ display: 'flex', fontSize: 38, marginTop: 14, flexShrink: 0 }}>{p.author}</div> : null}
