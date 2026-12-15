@@ -8,7 +8,7 @@ import type { ReactElement } from 'react'
 
 export const CARD_W = 1080
 export const CARD_H = 1350
-const COVER = 520
+const COVER = 460
 
 export const DARK = '#17130e'
 export const GOLD = '#EF9F27'
@@ -20,7 +20,7 @@ const reEsc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const STARTERS = new Set(['У', 'В', 'З', 'І', 'Й', 'О', 'Я', 'Ми', 'Він', 'Вона', 'Вони', 'Це', 'Коли', 'Тоді', 'Того', 'Цього', 'Одного', 'Вранці', 'Увечері', 'Наступного', 'Минулого', 'На', 'До', 'Від', 'Після', 'Було', 'Ніколи'])
 
 /** Перші 2–3 речення тексту, без розмітки і службових заголовків; обрізаємо по слову, закінчуємо «…». */
-export function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 140): string {
+export function hookFrom(raw: string | null | undefined, title: string, author: string | null, max = 200): string {
   if (!raw) return ''
   let t = raw
     .replace(/<[^>]*>/g, ' ')
@@ -33,6 +33,13 @@ export function hookFrom(raw: string | null | undefined, title: string, author: 
   for (const head of [title, author ?? '']) {
     const h = head.trim()
     if (h) t = t.replace(new RegExp('^' + reEsc(h) + '[\\s.:,—–-]*', 'i'), '')
+  }
+  // Збірка з кількох творів: у назві «1. Той, хто вміє літати 2. Сліди на снігу», а текст починається з назви першого з них.
+  for (const frag of title.split(/\d+\s*[.)]\s*/).map((x) => x.trim()).filter((x) => x.length > 3)) {
+    if (t.toLowerCase().startsWith(frag.toLowerCase())) {
+      t = t.slice(frag.length).replace(/^[\s.:,—–-]+/, '')
+      break
+    }
   }
   // «Серія 3. Казан У понеділок…»: прибираємо номер серії/частини і однослівний заголовок розділу,
   // який склеєний з першим реченням (за заголовком іде слово з великої літери, з якого починають речення).
@@ -79,13 +86,13 @@ const titleLinesAt = (title: string, size: number) => {
 
 /** Підбирає кегль назви (не більше двох рядків) і зачин під місце, що лишилось на бежевій панелі. */
 export function fit(title: string, body: string | null, author: string | null) {
-  const BODY_BUDGET = 300
-  const hookLinesFor = (sz: number) => Math.floor((BODY_BUDGET - Math.min(4, titleLinesAt(title, sz)) * sz * 1.08) / 60)
+  const BODY_BUDGET = 400
+  const hookLinesFor = (sz: number) => Math.floor((BODY_BUDGET - Math.min(4, titleLinesAt(title, sz)) * sz * 1.08) / 54)
   const SIZES = [80, 66, 56, 48, 42]
   const titleSize =
     SIZES.find((sz) => titleLinesAt(title, sz) <= 2 && hookLinesFor(sz) >= 2) ?? SIZES.find((sz) => titleLinesAt(title, sz) <= 2) ?? 38
   const hookLines = hookLinesFor(titleSize)
-  const hook = hookLines >= 2 ? hookFrom(body, title, author, Math.min(150, hookLines * 31)) : ''
+  const hook = hookLines >= 2 ? hookFrom(body, title, author, Math.min(230, hookLines * 36)) : ''
   return { titleSize, hook }
 }
 
@@ -122,7 +129,7 @@ export function CardView(p: CardProps): ReactElement {
           <div style={{ display: 'flex', fontSize: p.titleSize, fontWeight: 600, lineHeight: 1.08, marginTop: 8, flexShrink: 0 }}>{p.title}</div>
           {p.author ? <div style={{ display: 'flex', fontSize: 38, marginTop: 14, flexShrink: 0 }}>{p.author}</div> : null}
           <div style={{ display: 'flex', height: 22, flexShrink: 0 }} />
-          {p.hook ? <div style={{ display: 'flex', fontSize: 42, lineHeight: 1.4 }}>{p.hook}</div> : null}
+          {p.hook ? <div style={{ display: 'flex', fontSize: 38, lineHeight: 1.4 }}>{p.hook}</div> : null}
           <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 16, fontSize: 28, letterSpacing: 1, justifyContent: 'space-between' }}>
             <span>{p.facts}</span>
           </div>

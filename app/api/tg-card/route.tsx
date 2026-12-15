@@ -51,13 +51,14 @@ export async function GET(req: NextRequest) {
   if (!slug) return new Response('no slug', { status: 400 })
 
   const q = await dbQuery(
-    `select title, author_name, cover_url, published_version, text, corrected_text, humanized_text
+    `select title, author_name, cover_url, published_version, text, corrected_text, humanized_text,
+            (select ap.avatar_url from author_profiles ap where ap.id = content.author_id or ap.user_id = content.author_id limit 1) as author_photo
        from content
       where slug = $1 and status = 'published' and coalesce(is_adult, false) = false`,
     [slug],
   )
   const w = q.rows[0] as
-    | { title: string; author_name: string | null; cover_url: string | null; published_version: string | null; text: string | null; corrected_text: string | null; humanized_text: string | null }
+    | { title: string; author_name: string | null; cover_url: string | null; published_version: string | null; text: string | null; corrected_text: string | null; humanized_text: string | null; author_photo: string | null }
     | undefined
   if (!w) return new Response('not found', { status: 404 })
 
@@ -73,7 +74,7 @@ export async function GET(req: NextRequest) {
   const { titleSize, hook } = fit(w.title, body, w.author_name)
 
   const [cover, stats, f400, f600] = await Promise.all([
-    coverDataUri(w.cover_url),
+    coverDataUri(w.cover_url).then((c) => c ?? coverDataUri(w.author_photo)),
     getSiteStats().catch(() => null),
     fetch(FONT_URL).then((r) => r.arrayBuffer()),
     fetch(FONT_BOLD_URL).then((r) => r.arrayBuffer()),
