@@ -8,7 +8,7 @@ import type { ReactElement } from 'react'
 
 export const CARD_W = 1080
 export const CARD_H = 1350
-const COVER = 580
+const COVER_H = 620
 const HOOK_FS = 34
 const HOOK_LH = 47
 
@@ -116,13 +116,13 @@ export function CardView(p: CardProps): ReactElement {
           <div style={{ display: 'flex', color: GOLD, fontSize: 52, letterSpacing: 6, fontWeight: 600 }}>balabony.com</div>
           <div style={{ display: 'flex', color: BEIGE, fontSize: 24, letterSpacing: 2, marginTop: 4 }}>ІСТОРІЇ УКРАЇНЦІВ, ЯКІ ВАРТО ПРОЧИТАТИ</div>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-          <div style={{ display: 'flex', width: COVER, height: COVER, background: GOLD, border: `3px solid ${GOLD}`, borderRadius: 6, overflow: 'hidden' }}>
+        <div style={{ display: 'flex', width: '100%', padding: '0 14px', boxSizing: 'border-box' }}>
+          <div style={{ display: 'flex', width: '100%', height: COVER_H, background: GOLD, border: `3px solid ${GOLD}`, borderRadius: 6, overflow: 'hidden', boxSizing: 'border-box' }}>
             {p.cover ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.cover} width={COVER - 6} height={COVER - 6} style={{ objectFit: 'cover', width: '100%', height: '100%' }} alt="" />
+              <img src={p.cover} width={926} height={COVER_H - 6} style={{ objectFit: 'cover', width: '100%', height: '100%' }} alt="" />
             ) : (
-              <div style={{ display: 'flex', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', color: DARK, fontSize: 320, fontWeight: 600 }}>B</div>
+              <div style={{ display: 'flex', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', color: DARK, fontSize: 360, fontWeight: 600 }}>B</div>
             )}
           </div>
         </div>
