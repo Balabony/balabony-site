@@ -73,7 +73,7 @@ const BTN: React.CSSProperties = {
   gap: 6,
 }
 const BTN_ON: React.CSSProperties = { ...BTN, background: GOLD, color: '#081420' }
-const BTN_READ: React.CSSProperties = { ...BTN, background: GOLD, color: '#081420', display: 'inline-block' }
+const BTN_READ: React.CSSProperties = { ...BTN, background: GOLD, color: '#081420', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }
 
 function hasRealCover(src: string | null | undefined) {
   return !!src && !src.includes('og-image')
