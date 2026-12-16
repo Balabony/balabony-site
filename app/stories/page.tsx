@@ -111,7 +111,7 @@ async function getStories(): Promise<Story[]> {
     coverPosition: s.cover_position ?? undefined,
     tags: [],
     hasAudio: false,
-    teaser: toExcerpt(s.preview_text, 200),
+    teaser: toExcerpt(s.preview_text, 200, s.title),
     url: `/stories/${s.slug}`,
     genre: s.genre ?? undefined,
     duration_minutes: s.duration_minutes ?? undefined,

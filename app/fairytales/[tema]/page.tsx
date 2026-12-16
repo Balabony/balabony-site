@@ -54,7 +54,7 @@ async function getStories(slugs: string[]): Promise<Story[]> {
     coverUrl: s.cover_url ?? '/og-image.jpg',
     tags: [],
     hasAudio: false,
-    teaser: toExcerpt(pickPublishedText(s), 200),
+    teaser: toExcerpt(pickPublishedText(s), 200, s.title),
     url: `/stories/${s.slug}`,
     genre: s.genre ?? undefined,
     isAdult: s.is_adult ?? false,
