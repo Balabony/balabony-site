@@ -3,12 +3,14 @@
 import SectionHead from './SectionHead'
 import BrandCover from './BrandCover'
 import { useEffect, useState } from 'react'
+import { coverStyle } from '@/lib/cover-frame'
 
 interface Fairytale {
   id: string
   title: string
   author: string
   coverUrl: string
+  coverPosition?: string | null
   teaser: string
   url: string
   duration_minutes?: number
@@ -84,7 +86,7 @@ export default function FairytalesSection({ initial }: { initial?: Fairytale[] }
                   <img
                     src={t.coverUrl}
                     alt={t.title}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', ...coverStyle(t.coverPosition, 'center 20%') }}
                   />
                 ) : (
                   <div style={{ position: 'absolute', inset: 0 }}>
