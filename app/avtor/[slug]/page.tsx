@@ -209,7 +209,7 @@ async function getWorks(
       coverPosition: s.cover_position ?? undefined,
       tags: [],
       hasAudio: false,
-      teaser: toExcerpt(pickPublishedText(s), 200),
+      teaser: toExcerpt(pickPublishedText(s), 200, s.title),
       url: workUrl(s.type, s.slug),
       genre: s.genre ?? undefined,
       isAdult: s.type === 'tysha' ? true : (s.is_adult ?? false),

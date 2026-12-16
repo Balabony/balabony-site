@@ -108,9 +108,29 @@ export function toPlainText(raw: string): string {
  * сирі «<p>», «<strong>» і вордівське «class="MsoNormal"». Спершу знімаємо
  * розмітку, і аж тоді ріжемо — інакше обрізка може розсікти тег навпіл.
  */
-export function toExcerpt(raw: string | null | undefined, maxLength: number): string {
+/**
+ * Багато творів у базі починаються з власної назви («Осіння насолода Ранкову
+ * каву знову…»). У зачині на картці, де назва вже стоїть заголовком, це дубль,
+ * тож назву з початку тексту прибираємо (регістр, пунктуація й лапки не важливі).
+ */
+export function stripLeadingTitle(text: string, title: string | null | undefined): string {
+  if (!title) return text
+  const letters = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+  const want = letters(title)
+  if (!want) return text
+  let got = ''
+  for (let i = 0; i < text.length && i < title.length + 30; i++) {
+    if (/[\p{L}\p{N}]/u.test(text[i])) got += text[i].toLowerCase()
+    if (got.length === want.length) {
+      return got === want ? text.slice(i + 1).replace(/^[\s.…!?:;,—–"«»“”-]+/, '') : text
+    }
+  }
+  return text
+}
+
+export function toExcerpt(raw: string | null | undefined, maxLength: number, title?: string | null): string {
   if (!raw) return ''
-  const text = toPlainText(raw).replace(/\s+/g, ' ').trim()
+  const text = stripLeadingTitle(toPlainText(raw).replace(/\s+/g, ' ').trim(), title)
   // Зачин, що вміщається і закінчується розділовим знаком, лишаємо як є.
   if (text.length <= maxLength && /[.!?…»”"')]$/.test(text)) return text
   const part = text.slice(0, maxLength)

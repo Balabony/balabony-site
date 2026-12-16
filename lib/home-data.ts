@@ -181,8 +181,8 @@ export function rotateDaily<T extends Row>(rows: T[], limit: number): T[] {
   return out
 }
 
-export function buildTeaser(text: string): string {
-  const stripped = toExcerpt(text, 100000)
+export function buildTeaser(text: string, title?: string | null): string {
+  const stripped = toExcerpt(text, 100000, title)
   if (stripped.length <= 200) return stripped
   const cut = stripped.slice(0, 200)
   const lastSpace = cut.lastIndexOf(' ')
@@ -207,7 +207,7 @@ export function mapStory(s: any): HomeStory {
     coverPosition:    s.cover_position ?? 'center',
     tags:             [s.genre].filter(Boolean),
     hasAudio:         false,
-    teaser:           buildTeaser(pickPublishedText(s)),
+    teaser:           buildTeaser(pickPublishedText(s), s.title),
     url:              `/stories/${s.slug ?? s.id}`,
     genre:            s.genre ?? undefined,
     // Час читання: у частини творів duration_minutes у базі порожній, і
