@@ -9,7 +9,7 @@ import { createHash } from 'crypto'
  */
 
 const MODEL = 'claude-sonnet-4-6'
-const MAX_CHANGES = 40
+const MAX_CHANGES = 60
 
 export type Change = { id: number; original: string; corrected: string; reason?: string }
 
