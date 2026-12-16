@@ -21,7 +21,7 @@ import { runCorrection, applyAll, textHash, type Change } from '@/lib/ai-correct
  * стару пропозицію не показуємо, і наступного запуску готуємо нову.
  */
 
-const PER_RUN = 4
+const PER_RUN = 8
 
 let ready = false
 export async function ensureCorrectionTable() {
@@ -103,7 +103,7 @@ export async function autoCorrections(budgetMs = 240_000): Promise<string[]> {
              or (c.status::text = 'published' and coalesce(c.published_at, c.created_at) > now() - interval '14 days'))
         and coalesce(c.text, '') <> ''
       order by c.publish_at asc nulls last
-      limit 60`,
+      limit 400`,
   )
   const done: string[] = []
   for (const row of r.rows as { id: string; title: string; genre: string | null; text: string; corrected_text: string | null; published_version: string | null; audio_url: string | null; audio_status: string | null }[]) {
