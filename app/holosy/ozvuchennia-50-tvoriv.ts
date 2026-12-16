@@ -285,7 +285,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Добрий чоловік",
-        "slug": "dobrij-cholovik625"
+        "slug": "dobrij-cholovik625",
+        "audio": "/audio/istorii/dobrij-cholovik625.mp3",
+        "audioMinutes": 17
       }
     ]
   },
