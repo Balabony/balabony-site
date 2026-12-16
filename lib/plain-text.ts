@@ -119,12 +119,19 @@ export function toExcerpt(raw: string | null | undefined, maxLength: number): st
   let end = -1
   let m: RegExpExecArray | null
   while ((m = re.exec(part))) end = m.index + m[0].length
-  if (end >= part.length * 0.6) return part.slice(0, end).trim()
+  if (end >= part.length * 0.6) return closeQuotes(part.slice(0, end).trim())
   // …інакше по останньому цілому слову, з трьома крапками (слово не рвемо).
   const sp = part.lastIndexOf(' ')
   // Не лишаємо наприкінці короткі службові слова («над», «що», «і», «у»…).
   const base = (sp > 0 ? part.slice(0, sp) : part)
     .replace(/(?:[\s,;:–—-]+[\p{L}’']{1,3})+$/u, '')
     .replace(/[\s,;:–—-]+$/, '')
-  return base + '…'
+  return closeQuotes(base + '…')
+}
+
+// Якщо обрізка лишила відкриту лапку «, закриваємо її, щоб зачин не виглядав обірваним.
+function closeQuotes(t: string): string {
+  const open = (t.match(/«/g) ?? []).length
+  const close = (t.match(/»/g) ?? []).length
+  return open > close ? t + '»' : t
 }
