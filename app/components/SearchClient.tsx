@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
+import { shortGenre } from '@/lib/genre-short'
 
 type Work = {
   id: string
@@ -226,7 +227,7 @@ export default function SearchClient() {
                   <span style={{
                     fontFamily: FONT, fontSize: 13, color: 'var(--muted)',
                   }}>
-                    {[w.author, w.genre, w.label].filter(Boolean).join(' · ')}
+                    {[w.author, shortGenre(w.genre), w.label].filter(Boolean).join(' · ')}
                   </span>
                 </a>
               </li>

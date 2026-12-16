@@ -1,6 +1,6 @@
 'use client'
 
-import { GENRE_PAGES, isGenre } from '@/lib/genres'
+import { shortGenre } from '@/lib/genre-short'
 
 import SectionHead from './SectionHead'
 import { coverStyle } from '@/lib/cover-frame'
@@ -274,9 +274,9 @@ export default function FreshStoriesGrid({
                   // куди вона веде, — інше. Назву в базі міняти не можна: за
                   // нею проставлені твори й працюють фільтри, тому підміна
                   // тут, з того самого довідника, що й заголовки сторінок.
-                  const genreLabel = isGenre(story.genre)
-                    ? GENRE_PAGES[story.genre].title
-                    : story.genre
+                  // 16.12.2026: на картці — один короткий стандартний жанр (lib/genre-short.ts);
+                  // довгі авторські формулювання з бази в рамці виглядали жахливо.
+                  const genreLabel = shortGenre(story.genre)
                   const displayTags = [
                     genreLabel,
                     story.duration_minutes ? `${story.duration_minutes} хв` : null,

@@ -7,6 +7,7 @@ import BrandCover from '../components/BrandCover'
 import { coverStyle } from '@/lib/cover-frame'
 import { vikDlyaSlug, VIK_KOLIR } from './vik-obmezhennia'
 import { readListenMemory, writeListenMemory } from '@/lib/listening-memory'
+import { shortGenre } from '@/lib/genre-short'
 
 const GOLD = '#ef9f27'
 const AMBER = '#FFB347'
@@ -301,7 +302,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
 
       <div style={{ padding: 13, flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
         <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.6, textTransform: 'uppercase' }}>{w.author}</div>
-        {w.genre && open !== 'audio' ? <div style={{ fontSize: 11, fontWeight: 500, fontStyle: 'italic', color: '#9fb0cc', fontFamily: "'Lora', Georgia, serif", letterSpacing: 0.2 }}>{w.genre}</div> : null}
+        {shortGenre(w.genre) && open !== 'audio' ? <div style={{ fontSize: 11, fontWeight: 500, fontStyle: 'italic', color: '#9fb0cc', fontFamily: "'Lora', Georgia, serif", letterSpacing: 0.2 }}>{shortGenre(w.genre)}</div> : null}
         <h3 id={titleId} className={real ? undefined : 'hw-sr'} style={{ margin: '2px 0 0', fontSize: 18, fontWeight: 600, lineHeight: 1.3 }}>
           <Link href={href} style={{ color: '#FFFFFF', fontFamily: "'Lora', Georgia, serif", textDecoration: 'none', display: 'inline-block', minHeight: 28 }}>
             {w.title}
