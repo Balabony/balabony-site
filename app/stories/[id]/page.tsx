@@ -17,6 +17,7 @@ import AgeGate from '@/app/components/AgeGate'
 import AudioPlayer from '@/app/components/AudioPlayer'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
 import { toPlainText, toExcerpt } from '@/lib/plain-text'
+import { shortGenre } from '@/lib/genre-short'
 import { leadInlineStyle, fitsLead } from '@/lib/reader-typography'
 import Link from 'next/link'
 import { authorSlug } from '@/lib/author-slug'
@@ -434,9 +435,9 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
         <div style={{ marginBottom: 36 }}>
           {/* Жанр. Умова обов'язкова: у частини творів поле порожнє, і бейдж
               малювався як безглуздий порожній кружечок над заголовком. */}
-          {story.genre?.trim() && (
+          {shortGenre(story.genre) && (
             <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--r-gold, #ef9f27)', background: `${GOLD}18`, border: `1px solid ${GOLD}44`, borderRadius: 20, padding: '3px 10px', textTransform: 'capitalize', fontFamily: FONT, letterSpacing: 0.4 }}>
-              {story.genre}
+              {shortGenre(story.genre)}
             </span>
           )}
 

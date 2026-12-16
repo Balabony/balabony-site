@@ -1,5 +1,6 @@
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { authorSlug } from '@/lib/author-slug'
+import { shortGenre } from '@/lib/genre-short'
 
 /**
  * Що читати далі — під текстом твору.
@@ -85,7 +86,7 @@ function Card({ item }: { item: Item }) {
         {item.title}
       </span>
       <span style={{ fontSize: 12, color: 'var(--on-dark-muted, #8899bb)', fontFamily: FONT }}>
-        {[item.author_name, item.genre].filter(Boolean).join(' · ')}
+        {[item.author_name, shortGenre(item.genre)].filter(Boolean).join(' · ')}
       </span>
     </a>
   )
@@ -146,7 +147,7 @@ export default async function RelatedStories({
         items={byAuthor}
         more={authorName ? { href: `/avtor/${authorSlug(authorName)}`, label: 'Усі твори автора' } : undefined}
       />
-      <Section title={genre ? `Схожі: ${genre}` : 'Схожі історії'} items={similar} />
+      <Section title={shortGenre(genre) ? `Схожі: ${shortGenre(genre)}` : 'Схожі історії'} items={similar} />
       <Section title="Читати далі — інші автори" items={others} more={{ href: '/stories', label: 'Усі історії' }} />
     </>
   )
