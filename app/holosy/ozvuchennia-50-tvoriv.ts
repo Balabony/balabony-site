@@ -268,7 +268,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Внуця. Історія про другу дружину мого діда",
-        "slug": "vnutsia-istoriia-pro-druhu-druzhynu-moho-dida"
+        "slug": "vnutsia-istoriia-pro-druhu-druzhynu-moho-dida",
+        "audio": "/audio/istorii/vnutsia-istoriia-pro-druhu-druzhynu-moho-dida.mp3",
+        "audioMinutes": 15
       }
     ]
   },
