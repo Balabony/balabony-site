@@ -115,17 +115,37 @@ export function toPlainText(raw: string): string {
  */
 export function stripLeadingTitle(text: string, title: string | null | undefined): string {
   if (!title) return text
-  const letters = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
-  const want = letters(title)
+  // Латинські двійники кирилиці (у текстах із ШІ та копіпасту трапляються) вважаємо тими самими літерами.
+  const LAT: Record<string, string> = { a: 'а', e: 'е', i: 'і', o: 'о', p: 'р', c: 'с', x: 'х', y: 'у', k: 'к', m: 'м', h: 'н', t: 'т', b: 'в' }
+  const norm = (ch: string) => { const l = ch.toLowerCase(); return LAT[l] ?? (l === 'є' || l === 'э' ? 'е' : l === 'ї' || l === 'ї' ? 'і' : l) }
+  const want = Array.from(title).filter((c) => /[\p{L}\p{N}]/u.test(c)).map(norm).join('')
   if (!want) return text
-  let got = ''
-  for (let i = 0; i < text.length && i < title.length + 30; i++) {
-    if (/[\p{L}\p{N}]/u.test(text[i])) got += text[i].toLowerCase()
-    if (got.length === want.length) {
-      return got === want ? text.slice(i + 1).replace(/^[\s.…!?:;,—–"«»“”-]+/, '') : text
+  const dist = (x: string, y: string) => {
+    const d: number[] = Array.from({ length: y.length + 1 }, (_, j) => j)
+    for (let i = 1; i <= x.length; i++) {
+      let prev = d[0]; d[0] = i
+      for (let j = 1; j <= y.length; j++) {
+        const tmp = d[j]
+        d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (x[i - 1] === y[j - 1] ? 0 : 1))
+        prev = tmp
+      }
     }
+    return d[y.length]
   }
-  return text
+  // Збираємо літери початку тексту разом із позиціями, де вони закінчуються.
+  const got: string[] = []; const ends: number[] = []
+  for (let i = 0; i < text.length && got.length < want.length + 3; i++) {
+    if (/[\p{L}\p{N}]/u.test(text[i])) { got.push(norm(text[i])); ends.push(i + 1) }
+  }
+  const tol = want.length >= 8 ? Math.max(1, Math.floor(want.length * 0.15)) : 0
+  let best = -1, bestD = 99
+  for (const n of [want.length, want.length - 1, want.length + 1]) {
+    if (n < 1 || n > got.length) continue
+    const dd = dist(got.slice(0, n).join(''), want)
+    if (dd < bestD) { bestD = dd; best = n }
+  }
+  if (best < 0 || bestD > tol) return text
+  return text.slice(ends[best - 1]).replace(/^[\s.…!?:;,—–"«»“”-]+/, '')
 }
 
 export function toExcerpt(raw: string | null | undefined, maxLength: number, title?: string | null): string {
