@@ -10,7 +10,7 @@ export const KIDS_CONTEST = {
   startText: '10 листопада',
   endText: '4 грудня 2026 року',
   voteText: '5–11 грудня 2026 року',
-  resultsText: '15 грудня 2026 року',
+  resultsText: '22 грудня 2026 року',
 }
 
 export const AGE_GROUPS = [

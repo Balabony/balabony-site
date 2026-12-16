@@ -57,7 +57,7 @@ export default function Page() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
             <Fact k="Прийом робіт" v={`${K.startText} – 4 грудня`} />
             <Fact k="Голосування" v="5–11 грудня" />
-            <Fact k="Переможці" v="15 грудня" />
+            <Fact k="Переможці" v="22 грудня" />
             <Fact k="Нагороди" v="Книжки й цифрові дипломи" />
             <Fact k="Участь" v="Обов’язкова реєстрація" />
           </div>
