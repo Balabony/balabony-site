@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { trackStoryEvent } from '@/lib/analytics'
 import { createSupabaseBrowserClient } from '@/lib/supabase-browser'
 import { AudioWaveIcon } from './AudioBadge'
+import { readListenMemory, writeListenMemory } from '@/lib/listening-memory'
 
 // ============================================================
 // AudioPlayer — справжній плеєр, керований пропсами.
@@ -108,12 +109,15 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
     // сторінки перезаписує позицію тим, що лишилося в стані від минулого разу,
     // і навіть видалений рядок відроджується при першому ж оновленні.
     if (!playedRef.current) return
-    if (!uid || !progressKey || !pos) return
+    if (!progressKey || !pos) return
     // Дослухане до кінця не зберігаємо: продовжувати нема з чого.
     const dur = durationRef.current
-    if (dur && pos > dur - 15) return
+    if (dur && pos > dur - 15) { writeListenMemory(progressKey, 0, 0); return }
     if (!force && Math.abs(pos - lastSavedRef.current) < 10) return
     lastSavedRef.current = pos
+    // У браузері пам'ятаємо для всіх, навіть без входу (спільне з картками /holosy).
+    writeListenMemory(progressKey, pos, dur)
+    if (!uid) return
     try {
       const supabase = createSupabaseBrowserClient()
       await supabase.from('listening_progress').upsert({
@@ -139,14 +143,17 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
         const uid = auth?.user?.id ?? null
         if (cancelled) return
         userIdRef.current = uid
-        if (!uid) return
+        // Без входу або без запису в базі беремо місце зупинки з браузера.
+        const local = readListenMemory(progressKey)
+        if (!uid) { if (local) setResumeAt(local.pos); return }
         const { data } = await supabase
           .from('listening_progress')
           .select('position_sec, duration_sec')
           .eq('user_id', uid)
           .eq('slug', progressKey)
           .maybeSingle()
-        if (cancelled || !data) return
+        if (cancelled) return
+        if (!data) { if (local) setResumeAt(local.pos); return }
         const pos = Number(data.position_sec) || 0
         const dur = Number(data.duration_sec) || 0
         // Не пропонуємо продовжити з самого початку і з майже кінця.

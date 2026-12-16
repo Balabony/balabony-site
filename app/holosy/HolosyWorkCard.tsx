@@ -6,6 +6,7 @@ import CoverImage from '../components/CoverImage'
 import BrandCover from '../components/BrandCover'
 import { coverStyle } from '@/lib/cover-frame'
 import { vikDlyaSlug, VIK_KOLIR } from './vik-obmezhennia'
+import { readListenMemory, writeListenMemory } from '@/lib/listening-memory'
 
 const GOLD = '#ef9f27'
 const AMBER = '#FFB347'
@@ -131,11 +132,52 @@ function CaptionedVideo({ src, vtt, title }: { src: string; vtt: string; title: 
 }
 
 // Великий плеєр: кнопки не менші за 56 px, щоб легко влучати пальцем; керується й з клавіатури та скрінрідером.
-function BigPlayer({ src, title }: { src: string; title: string }) {
+function BigPlayer({ src, title, slug }: { src: string; title: string; slug: string }) {
   const ref = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [cur, setCur] = useState(0)
   const [dur, setDur] = useState(0)
+  // Місце зупинки: продовжуємо з того, де слухач зупинився минулого разу.
+  const [resumed, setResumed] = useState<number | null>(null)
+  const restoredRef = useRef(false)
+  const lastSavedRef = useRef(0)
+  // Остання відома позиція: при переході на іншу сторінку елемент audio уже знято,
+  // тож беремо значення, яке запам'ятали з timeupdate.
+  const curRef = useRef(0)
+  const durRef = useRef(0)
+  const savePos = () => {
+    const a = ref.current
+    // Поки місце не відновлено, нічого не пишемо: інакше «0:00» затре збережене.
+    if (!restoredRef.current) return
+    const t = a ? a.currentTime : curRef.current
+    const d = a ? (a.duration || 0) : durRef.current
+    writeListenMemory(slug, t, d)
+    lastSavedRef.current = t
+  }
+  const restore = (a: HTMLAudioElement) => {
+    if (restoredRef.current) return
+    restoredRef.current = true
+    const m = readListenMemory(slug)
+    if (m && a.duration && m.pos < a.duration - 15) {
+      a.currentTime = m.pos
+      setCur(m.pos)
+      setResumed(m.pos)
+    }
+  }
+  const fromStart = () => {
+    const a = ref.current
+    if (a) a.currentTime = 0
+    setResumed(null)
+  }
+  useEffect(() => {
+    const onLeave = () => savePos()
+    window.addEventListener('pagehide', onLeave)
+    return () => {
+      window.removeEventListener('pagehide', onLeave)
+      savePos()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug])
   const round: React.CSSProperties = { width: 56, height: 56, borderRadius: '50%', border: `2px solid ${GOLD}`, background: 'transparent', color: '#f5f0e8', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 13, flexShrink: 0 }
   const skip = (d: number) => { const a = ref.current; if (a) a.currentTime = Math.max(0, Math.min((a.duration || 0), a.currentTime + d)) }
   const toggle = () => { const a = ref.current; if (!a) return; if (a.paused) a.play().catch(() => {}); else a.pause() }
@@ -146,9 +188,16 @@ function BigPlayer({ src, title }: { src: string; title: string }) {
         autoPlay
         src={src}
         onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onTimeUpdate={(e) => setCur(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
+        onPause={() => { setPlaying(false); savePos() }}
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime
+          curRef.current = t
+          durRef.current = e.currentTarget.duration || 0
+          setCur(t)
+          if (Math.abs(t - lastSavedRef.current) >= 5) savePos()
+        }}
+        onEnded={() => { writeListenMemory(slug, 0, 0); setResumed(null) }}
+        onLoadedMetadata={(e) => { setDur(e.currentTarget.duration); restore(e.currentTarget) }}
         onDurationChange={(e) => setDur(e.currentTarget.duration)}
       />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
@@ -162,6 +211,14 @@ function BigPlayer({ src, title }: { src: string; title: string }) {
         </button>
         <button type="button" style={round} aria-label="Вперед на 15 секунд" onClick={() => skip(15)}>+15</button>
       </div>
+      {resumed !== null ? (
+        <div role="status" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, flexWrap: 'wrap', color: '#dbe4f0', fontFamily: FONT, fontSize: 13 }}>
+          <span>Продовжуємо з {fmt(resumed)}</span>
+          <button type="button" onClick={fromStart} style={{ background: 'transparent', border: `1px solid ${GOLD}`, borderRadius: 16, color: '#f5f0e8', cursor: 'pointer', fontFamily: FONT, fontSize: 13, fontWeight: 600, minHeight: 36, padding: '4px 14px' }}>
+            Слухати спочатку
+          </button>
+        </div>
+      ) : null}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#dbe4f0', fontFamily: FONT, fontSize: 13, fontWeight: 600 }}>
         <span aria-hidden="true" style={{ minWidth: 38 }}>{fmt(cur)}</span>
         <input
@@ -254,7 +311,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
         {w.teaser && open !== 'audio' ? <p className="hw-teaser">{w.teaser}</p> : null}
 
         {open === 'audio' && w.audio && (
-          <BigPlayer src={`${w.audio}?v=${version}`} title={w.title} />
+          <BigPlayer src={`${w.audio}?v=${version}`} title={w.title} slug={w.slug} />
         )}
         {open === 'video' && w.video && (
           <>
