@@ -122,6 +122,9 @@ export function toExcerpt(raw: string | null | undefined, maxLength: number): st
   if (end >= part.length * 0.6) return part.slice(0, end).trim()
   // …інакше по останньому цілому слову, з трьома крапками (слово не рвемо).
   const sp = part.lastIndexOf(' ')
-  const base = (sp > 0 ? part.slice(0, sp) : part).replace(/[\s,;:–—-]+$/, '')
+  // Не лишаємо наприкінці короткі службові слова («над», «що», «і», «у»…).
+  const base = (sp > 0 ? part.slice(0, sp) : part)
+    .replace(/(?:[\s,;:–—-]+[\p{L}’']{1,3})+$/u, '')
+    .replace(/[\s,;:–—-]+$/, '')
   return base + '…'
 }
