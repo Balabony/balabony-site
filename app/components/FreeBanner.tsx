@@ -55,7 +55,7 @@ export default function FreeBanner() {
         </div>
 
         <div style={{ fontFamily: SERIF, fontSize: 20, fontWeight: 500, color: CREAM }}>
-          Понад 1000 історій і 24 серії
+          Понад 1400 історій і 24 серії
         </div>
 
         <Link

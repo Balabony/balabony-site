@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/free' },
   title: 'Спробуй безкоштовно — Balabony',
   description:
-    'Понад 1000 історій і 24 серії. Спробуй, перш ніж щось купувати.',
+    'Понад 1400 історій і 24 серії. Спробуй, перш ніж щось купувати.',
   openGraph: { images: ['https://balabony.com/og-image-v6.jpg'],
     title: 'Спробуй безкоштовно — Balabony',
     description:
-      'Понад 1000 історій і 24 серії. Без картки.',
+      'Понад 1400 історій і 24 серії. Без картки.',
     url: 'https://balabony.com/free',
     siteName: 'Balabony',
     locale: 'uk_UA',
