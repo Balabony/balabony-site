@@ -180,6 +180,19 @@ function BigPlayer({ src, title, slug }: { src: string; title: string; slug: str
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug])
   const round: React.CSSProperties = { width: 56, height: 56, borderRadius: '50%', border: `2px solid ${GOLD}`, background: 'transparent', color: '#f5f0e8', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 13, flexShrink: 0 }
+  const SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75]
+  const [speed, setSpeed] = useState(1)
+  useEffect(() => {
+    try { const v = Number(localStorage.getItem('bly_speed')); if (SPEEDS.includes(v)) setSpeed(v) } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => { const a = ref.current; if (a) a.playbackRate = speed })
+  const cycleSpeed = () => {
+    const n = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]
+    setSpeed(n)
+    try { localStorage.setItem('bly_speed', String(n)) } catch {}
+    const a = ref.current; if (a) a.playbackRate = n
+  }
   const skip = (d: number) => { const a = ref.current; if (a) a.currentTime = Math.max(0, Math.min((a.duration || 0), a.currentTime + d)) }
   const toggle = () => { const a = ref.current; if (!a) return; if (a.paused) a.play().catch(() => {}); else a.pause() }
   return (
@@ -198,7 +211,7 @@ function BigPlayer({ src, title, slug }: { src: string; title: string; slug: str
           if (Math.abs(t - lastSavedRef.current) >= 5) savePos()
         }}
         onEnded={() => { writeListenMemory(slug, 0, 0); setResumed(null) }}
-        onLoadedMetadata={(e) => { setDur(e.currentTarget.duration); restore(e.currentTarget) }}
+        onLoadedMetadata={(e) => { e.currentTarget.playbackRate = speed; setDur(e.currentTarget.duration); restore(e.currentTarget) }}
         onDurationChange={(e) => setDur(e.currentTarget.duration)}
       />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
@@ -210,7 +223,12 @@ function BigPlayer({ src, title, slug }: { src: string; title: string; slug: str
             <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor" /></svg>
           )}
         </button>
-        <button type="button" style={round} aria-label="Вперед на 15 секунд" onClick={() => skip(15)}>+15</button>
+        <button type="button" style={round} aria-label="Вперед на 30 секунд" onClick={() => skip(30)}>+30</button>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <button type="button" onClick={cycleSpeed} aria-label={`Швидкість ${speed}×. Натисніть, щоб змінити`} style={{ background: 'transparent', border: `1px solid ${GOLD}`, borderRadius: 16, color: '#f5f0e8', cursor: 'pointer', fontFamily: FONT, fontSize: 13, fontWeight: 700, minHeight: 36, padding: '4px 16px' }}>
+          Швидкість {speed}×
+        </button>
       </div>
       {resumed !== null ? (
         <div role="status" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, flexWrap: 'wrap', color: '#dbe4f0', fontFamily: FONT, fontSize: 13 }}>
