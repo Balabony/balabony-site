@@ -279,7 +279,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Добрий знак",
-        "slug": "dobrij-znak"
+        "slug": "dobrij-znak",
+        "audio": "/audio/istorii/dobrij-znak.mp3",
+        "audioMinutes": 18
       },
       {
         "title": "Добрий чоловік",
