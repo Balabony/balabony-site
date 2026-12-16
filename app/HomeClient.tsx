@@ -46,7 +46,6 @@ const doorTitleStyle: React.CSSProperties = { fontSize: 'clamp(12px, 3.4vw, 16px
 
 const doorSubStyle: React.CSSProperties = { fontSize: 'clamp(10px, 2.8vw, 12px)', color: '#C08A2E', lineHeight: 1.25 }
 
-const badge18Style: React.CSSProperties = { background: '#9b1b1e', color: '#FFF8EE', fontSize: 10, padding: '1px 5px', borderRadius: 3, verticalAlign: 2 }
 
 
 /**
@@ -119,9 +118,9 @@ export default function HomeClient({
           <span style={doorTitleStyle}>ДОРОСЛИМ</span>
           <span style={doorSubStyle}>історії авторів</span>
         </a>
-        <a href="#tysha" style={doorStyle}>
-          <span style={doorTitleStyle}>ТИША <span style={badge18Style}>18+</span></span>
-          <span style={doorSubStyle}>воєнна драма</span>
+        <a href="/holosy" style={doorStyle}>
+          <span style={doorTitleStyle}>СЛУХАТИ</span>
+          <span style={doorSubStyle}>аудіоісторії</span>
         </a>
       </nav>
 
