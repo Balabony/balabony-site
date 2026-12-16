@@ -110,8 +110,18 @@ export function toPlainText(raw: string): string {
  */
 export function toExcerpt(raw: string | null | undefined, maxLength: number): string {
   if (!raw) return ''
-  return toPlainText(raw)
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLength)
+  const text = toPlainText(raw).replace(/\s+/g, ' ').trim()
+  // Зачин, що вміщається і закінчується розділовим знаком, лишаємо як є.
+  if (text.length <= maxLength && /[.!?…»”"')]$/.test(text)) return text
+  const part = text.slice(0, maxLength)
+  // Охайна обрізка: спершу по кінцю останнього речення, якщо воно не надто коротке…
+  const re = /[.!?…]["»”’)]*(?=\s)/g
+  let end = -1
+  let m: RegExpExecArray | null
+  while ((m = re.exec(part))) end = m.index + m[0].length
+  if (end >= part.length * 0.6) return part.slice(0, end).trim()
+  // …інакше по останньому цілому слову, з трьома крапками (слово не рвемо).
+  const sp = part.lastIndexOf(' ')
+  const base = (sp > 0 ? part.slice(0, sp) : part).replace(/[\s,;:–—-]+$/, '')
+  return base + '…'
 }
