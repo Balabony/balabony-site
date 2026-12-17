@@ -459,7 +459,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Поліна",
-        "slug": "polina"
+        "slug": "polina",
+        "audio": "/audio/istorii/polina.mp3",
+        "audioMinutes": 27
       }
     ]
   },
