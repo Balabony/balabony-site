@@ -451,7 +451,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Симпатюля",
-        "slug": "simpatyulya"
+        "slug": "simpatyulya",
+        "audio": "/audio/istorii/simpatyulya.mp3",
+        "audioMinutes": 40
       },
       {
         "title": "Поліна",
