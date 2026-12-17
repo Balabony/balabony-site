@@ -162,6 +162,12 @@ async function getCards(): Promise<Map<string, Partial<HolosyCardData> & { genre
   return out
 }
 
+// Ручне кадрування карток: тримає обличчя в кадрі, не залежить від поля cover_position у базі.
+const COVER_FRAME: Record<string, string> = {
+  'dityachi-spovidi': '50% 38%',
+  'koly-u-sertsi-bil': '50% 28%',
+}
+
 export default async function HolosyPage() {
   const extra = await getCards()
   const all = OZVUCHENNYA_50.flatMap((a) =>
@@ -175,7 +181,7 @@ export default async function HolosyPage() {
         audioMinutes: w.audioMinutes,
         video: w.video,
         coverUrl: e?.coverUrl ?? null,
-        coverPosition: e?.coverPosition,
+        coverPosition: COVER_FRAME[w.slug] ?? e?.coverPosition,
         teaser: stripTitle(e?.teaser ?? '', w.title),
         minutes: e?.minutes,
         isAdult: e?.isAdult,
