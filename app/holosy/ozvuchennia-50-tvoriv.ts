@@ -433,7 +433,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Відьма з окраїни",
-        "slug": "vidma-z-okrayini"
+        "slug": "vidma-z-okrayini",
+        "audio": "/audio/istorii/vidma-z-okrayini.mp3",
+        "audioMinutes": 16
       }
     ]
   },
