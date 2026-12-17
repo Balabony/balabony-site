@@ -474,7 +474,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Дитячі сповіді",
-        "slug": "dityachi-spovidi"
+        "slug": "dityachi-spovidi",
+        "audio": "/audio/istorii/dityachi-spovidi.mp3",
+        "audioMinutes": 7
       }
     ]
   },
