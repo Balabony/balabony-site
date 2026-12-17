@@ -104,9 +104,6 @@ export default function HomeClient({
       <Header />
       <Hero />
 
-      {/* 16.11.2026: «Афіша без барʼєрів» — компактна смуга одразу під героєм */}
-      <AfishaTeaser items={afisha} />
-
       <FactsLine initial={stats} />
 
       <nav aria-label="Розділи" style={doorsWrapStyle}>
@@ -273,6 +270,11 @@ export default function HomeClient({
           /support — 4, календар приходить із пошуку й реклами (головну відкрило 591 користувач
           проти 22 477 на календарі). Вгорі їх місце — свіжі історії. */}
       <HomePromoRow />
+
+      {/* 16.11.2026: «Афіша без барʼєрів» — компактна смуга одразу під героєм.
+          17.12.2026: перенесено вниз. GA за 28 днів: /afisha — 28 переглядів, 21 користувач
+          (0,03% трафіку); у меню пункт «Афіша» лишається. */}
+      <AfishaTeaser items={afisha} />
 
 
       <Footer />
