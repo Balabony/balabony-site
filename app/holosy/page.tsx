@@ -166,6 +166,7 @@ async function getCards(): Promise<Map<string, Partial<HolosyCardData> & { genre
 const COVER_FRAME: Record<string, string> = {
   'dityachi-spovidi': '50% 38%',
   'koly-u-sertsi-bil': '50% 28%',
+  'zaichyk-iakyi-zbyrav-tyshu': '50% 56%',
 }
 
 export default async function HolosyPage() {
