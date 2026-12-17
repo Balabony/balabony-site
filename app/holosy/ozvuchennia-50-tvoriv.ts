@@ -444,7 +444,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Сповідь вчительки",
-        "slug": "spovid-vchitelki"
+        "slug": "spovid-vchitelki",
+        "audio": "/audio/istorii/spovid-vchitelki.mp3",
+        "audioMinutes": 24
       }
     ]
   },
