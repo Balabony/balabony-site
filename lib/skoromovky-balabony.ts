@@ -160,6 +160,21 @@ export const SKOROMOVKY: Skoromovka[] = [
   { t: 'Гарбуз гарний, гарбуз грубий,\nгарбузову кашу люблять губи.', tags: ['pro-osin', 'na-zvuk-r', 'smishni'] },
   { t: 'Опеньки на пеньку —\nпо п’ять опеньків на кожному пеньку.', tags: ['pro-osin', '1-klas'] },
   { t: 'Білка білі гриби брала,\nбілка з білкою гриби варила.', tags: ['pro-osin', 'na-zvuk-l', '2-klas'] },
+  // 17.12.2026: нові авторські скоромовки редакції.
+  { t: 'Зима засипала зелені зарості,\nзамела зайцям закутки й закапелки.', tags: ['pro-zymu', 'skladni', 'dlia-dyktsii', 'na-zvuk-s'] },
+  { t: 'Сніг стелиться, сніжинки сідають,\nсонце сушить срібні стежки.', tags: ['pro-zymu', 'na-zvuk-s', '2-klas'] },
+  { t: 'Сніговик Славко снігом стелить стежку.', tags: ['pro-zymu', 'korotki', 'dlia-doshkilnyat', 'na-zvuk-s'] },
+  { t: 'Мороз малює мереживо на мокрому віконці.', tags: ['pro-zymu', '2-klas'] },
+  { t: 'Осінні осики осипають оранжеве листя.', tags: ['pro-osin', 'korotki'] },
+  { t: 'Дощ дріботить по даху,\nдрібно дзвенить по двору.', tags: ['pro-osin', 'dlia-doshkilnyat', '1-klas'] },
+  { t: 'Дрозд у дуплі дрімає,\nдощик дрібно дзвенить.', tags: ['pro-osin', 'dlia-dyktsii', '2-klas'] },
+  { t: 'Жук жував жолуді,\nжолуді жував жук жовтий.', tags: ['na-zvuk-zh-ch', 'smishni', 'korotki'] },
+  { t: 'Чайка чекає на чайник,\nчапля чекає на чай.', tags: ['na-zvuk-zh-ch', 'smishni'] },
+  { t: 'Жабеня жваво жбурляє жолудь у жолоб.', tags: ['na-zvuk-zh-ch', 'skladni'] },
+  { t: 'Хоробрий Хома хрумтів хрусткі хлібці.', tags: ['smishni', 'korotki', 'dlia-doshkilnyat'] },
+  { t: 'У п’ятницю в пекарні\nпекар перепік пампушки.', tags: ['dlia-dyktsii', 'skladni', 'smishni'] },
+  { t: 'Директор дорікав дизайнеру,\nщо дизайн дорожчає.', tags: ['dlia-dyktsii', 'skladni'] },
+  { t: 'Прекрасний прапороносець\nприкрасив прапорцями прапор.', tags: ['dlia-dyktsii', 'skladni'] },
 ]
 
 export function byTema(slug: string): Skoromovka[] {
