@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import sharp from 'sharp'
 import { createSupabaseServerClient } from '@/lib/supabase-ssr'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
+import { autoCoverPosition } from '@/lib/cover-auto-position'
 
 /**
  * Заміна обкладинки твору самим автором: /api/author/cover
@@ -108,7 +109,7 @@ export async function POST(req: NextRequest) {
       .from('content')
       .update({
         cover_url: publicUrl,
-        cover_position: 'center',
+        cover_position: await autoCoverPosition(output),
         cover_uploaded_by: user.id,
         cover_uploaded_at: new Date().toISOString(),
         cover_rights_confirmed: true,

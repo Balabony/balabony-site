@@ -9,6 +9,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
+import { autoCoverPosition } from '@/lib/cover-auto-position'
 
 function checkAuth(req: NextRequest): boolean {
   return req.cookies.get('admin_session')?.value === process.env.ADMIN_PASSWORD
@@ -85,7 +86,7 @@ export async function POST(req: NextRequest) {
     // зсув від старої картинки на новій майже завжди виглядає навмання.
     const { error: updErr } = await supabase
       .from('content')
-      .update({ cover_url: publicUrl, cover_position: 'center' })
+      .update({ cover_url: publicUrl, cover_position: await autoCoverPosition(buffer) })
       .eq('id', contentId)
     if (updErr) {
       return NextResponse.json({ error: `База: ${updErr.message}` }, { status: 500 })
