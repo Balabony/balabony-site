@@ -470,7 +470,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Твір про біль",
-        "slug": "koly-u-sertsi-bil"
+        "slug": "koly-u-sertsi-bil",
+        "audio": "/audio/istorii/koly-u-sertsi-bil.mp3",
+        "audioMinutes": 7
       },
       {
         "title": "Дитячі сповіді",
