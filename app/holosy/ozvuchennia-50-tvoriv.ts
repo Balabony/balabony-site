@@ -22,7 +22,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Привиди минулого",
-        "slug": "prividi-minulogo"
+        "slug": "prividi-minulogo",
+        "audio": "/audio/prividi-minulogo.mp3",
+        "audioMinutes": 8
       }
     ]
   },
@@ -43,7 +45,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Світ для нього",
-        "slug": "svit-dlya-nogo"
+        "slug": "svit-dlya-nogo",
+        "audio": "/audio/svit-dlya-nogo.mp3",
+        "audioMinutes": 12
       }
     ]
   },
@@ -307,7 +311,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Продав дружка",
-        "slug": "prodav-druzhka2"
+        "slug": "prodav-druzhka2",
+        "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Prodav_druzhka_Nina_Kochubei_pravlenyi_naholos%20(1).mp3",
+        "audioMinutes": 15
       }
     ]
   },
@@ -316,11 +322,15 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Мрії здійснюються",
-        "slug": "mriyi-zdijsnyuyutsya"
+        "slug": "mriyi-zdijsnyuyutsya",
+        "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Mrii_zdiisniuiutsia_Bezushko_Hrab.mp3",
+        "audioMinutes": 8
       },
       {
         "title": "Усе вчасно",
-        "slug": "use-vchasno"
+        "slug": "use-vchasno",
+        "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Use_vchasno_Bezushko_Hrab.mp3",
+        "audioMinutes": 2
       }
     ]
   },
@@ -511,7 +521,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Осіння замальовка",
-        "slug": "osinnia-zamalovka"
+        "slug": "osinnia-zamalovka",
+        "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Osinnia_zamalovka_Kovtun.mp3",
+        "audioMinutes": 1
       }
     ]
   },
@@ -531,7 +543,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Я чекатиму, сину!",
-        "slug": "ya-chekatimu-sinu"
+        "slug": "ya-chekatimu-sinu",
+        "audio": "https://swwzsrtbfjsdsmpgfpsk.supabase.co/storage/v1/object/public/Audio/Balabony_Ya_chekatymu_synu_Filoniuk.mp3",
+        "audioMinutes": 2
       }
     ]
   },
