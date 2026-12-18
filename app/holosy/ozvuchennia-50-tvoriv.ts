@@ -414,7 +414,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
       },
       {
         "title": "Наснись мені живою",
-        "slug": "nasnis-meni-zhivoyu"
+        "slug": "nasnis-meni-zhivoyu",
+        "audio": "/audio/istorii/nasnis-meni-zhivoyu.mp3",
+        "audioMinutes": 42
       }
     ]
   },
