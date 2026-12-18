@@ -22,6 +22,7 @@ import SeasonToc from '@/app/components/SeasonToc'
 import ReaderActions from '@/app/components/ReaderActions'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
 import AudioPlayer from '@/app/components/AudioPlayer'
+import UcareNote from '@/app/components/UcareNote'
 import { leadCssDeclarations, fitsLead } from '@/lib/reader-typography'
 import { toExcerpt, toPlainText } from '@/lib/plain-text'
 import { getTeaserHtml } from '@/lib/episode-teaser'
@@ -569,6 +570,8 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
             contentId={episode.id}
           />
         )}
+
+        {episode.audio_status === 'ready' && episode.audio_url && <UcareNote />}
 
         <div style={{ marginTop: 52, paddingTop: 24, borderTop: '0.5px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
           <div style={{ fontSize: 13, color: 'var(--on-dark-muted)', fontFamily: FONT }}>
