@@ -553,7 +553,7 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "title": "Тортик з вишенькою і фіолетові коти",
         "slug": "tortik-z-vishenkoyu-i-fioletovi-koti",
         "audio": "/audio/istorii/tortik-z-vishenkoyu-i-fioletovi-koti.mp3",
-        "audioMinutes": 11
+        "audioMinutes": 12
       }
     ]
   },
