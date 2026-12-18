@@ -99,7 +99,7 @@ function ukPlural(n: number, one: string, few: string, many: string): string {
   return many
 }
 
-const PINNED_FIRST = ['iakby-ne-viina-iakby-ne-vona', 'reanimatsiia-valsu']
+const PINNED_FIRST = ['iakby-ne-viina-iakby-ne-vona', 'reanimatsiia-valsu', 'tortik-z-vishenkoyu-i-fioletovi-koti']
 
 type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
 
@@ -110,7 +110,7 @@ function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] 
   for (const it of items) {
     let r = it.genreKey === 'Військова проза' ? RUBRICS[0] : rubricOf(it.genreKey)
     // 18.12.2026: казка для дорослих (18+) не може стояти в рубриці «Казки для дітей»
-    if (r.kids && (it.isAdult || ADULT_TALE_SLUGS.has(it.slug))) r = RUBRICS.find((x) => x.key === 'humor') ?? RUBRICS[1]
+    if (r.kids && (it.isAdult || ADULT_TALE_SLUGS.has(it.slug))) r = RUBRICS.find((x) => x.key === 'drama') ?? RUBRICS[1]
     let g = map.get(r.key)
     if (!g) {
       g = { key: r.key, title: r.title, kids: r.kids, items: [] }
