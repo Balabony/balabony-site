@@ -149,6 +149,17 @@ export default function AuthorsStrip({ limit = 8, initial }: { limit?: number; i
               >
                 {a.name}
               </span>
+              <span
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  color: GOLD,
+                  textAlign: 'center',
+                  lineHeight: 1.25,
+                }}
+              >
+                Інші твори автора тут →
+              </span>
             </Link>
           </li>
         ))}

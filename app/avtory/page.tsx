@@ -608,6 +608,19 @@ export default async function AuthorsPage() {
                       {a.bio}
                     </span>
                   )}
+
+                  <span
+                    style={{
+                      display: 'block',
+                      marginTop: 8,
+                      fontFamily: FONT,
+                      fontSize: 13,
+                      fontWeight: 700,
+                      color: GOLD,
+                    }}
+                  >
+                    Інші твори автора тут →
+                  </span>
                 </span>
               </a>
             ))}
