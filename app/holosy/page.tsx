@@ -205,8 +205,8 @@ export default async function HolosyPage() {
           <section>
             <h1 style={{ fontSize: 30, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 12px' }}>Українські аудіоісторії для ветеранів, людей із порушеннями зору та їхніх дітей</h1>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
-              Ми записали як багатоголосе аудіо сучасну українську прозу авторів, яких найбільше читають і дочитують у нас.
-              У межах проєкту «Українські аудіоісторії» озвучено {voiced.length} {ukPlural(voiced.length, 'твір', 'твори', 'творів')}.
+              Слухайте безкоштовно онлайн сучасну українську прозу, записану як багатоголосе аудіо.
+              У межах проєкту «Українські аудіоісторії» озвучено {voiced.length} {ukPlural(voiced.length, 'твір', 'твори', 'творів')} авторів, яких найбільше читають і дочитують у нас.
             </p>
             <div style={{ fontWeight: 700, color: GOLD, fontSize: 15, marginBottom: 6 }}>
               {(() => { const w = voiced.length; const a = new Set(voiced.map((v) => v.author)).size; return `${w} ${ukPlural(w, 'твір', 'твори', 'творів')}, ${a} ${ukPlural(a, 'автор', 'автори', 'авторів')}` })()}
