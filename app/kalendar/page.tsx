@@ -208,6 +208,10 @@ export default function KalendarPage() {
             платформи Balabony. Оплатити можна онлайн карткою через LiqPay. Доставка Новою
             поштою за тарифами перевізника.
           </p>
+          <p style={{ margin: '0 0 1rem' }}>
+            Питання щодо замовлення: телефон і Viber{' '}
+            <a href="tel:+380983302416" style={{ color: GOLD_L }}>098 330 24 16</a>.
+          </p>
 
           <form
             onSubmit={e => { e.preventDefault(); order() }}
