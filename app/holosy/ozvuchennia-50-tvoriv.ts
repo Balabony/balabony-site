@@ -545,5 +545,28 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
         "audioMinutes": 11
       }
     ]
+  },
+  {
+    "author": "Леонід Данільчик",
+    "works": [
+      {
+        "title": "Тортик з вишенькою і фіолетові коти",
+        "slug": "tortik-z-vishenkoyu-i-fioletovi-koti",
+        "audio": "/audio/istorii/tortik-z-vishenkoyu-i-fioletovi-koti.mp3",
+        "audioMinutes": 11
+      }
+    ]
+  },
+  {
+    "author": "Олена Міхалець",
+    "works": [
+      {
+        "title": "Покута або лік від гріха. Серія 1",
+        "slug": "pokuta-abo-lik-vid-hrikha-seriia-1",
+        "audio": "/audio/istorii/pokuta-abo-lik-vid-hrikha-seriia-1.mp3",
+        "audioMinutes": 14
+      }
+    ]
   }
+
 ]
