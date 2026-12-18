@@ -436,7 +436,9 @@ export const OZVUCHENNYA_50: OzvuchennyaAuthor[] = [
     "works": [
       {
         "title": "Підступна дієта",
-        "slug": "pidstupna-diyeta"
+        "slug": "pidstupna-diyeta",
+        "audio": "/audio/istorii/pidstupna-diyeta.mp3",
+        "audioMinutes": 27
       }
     ]
   },
