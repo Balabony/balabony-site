@@ -15,7 +15,7 @@ import { withPlural } from '@/lib/plural'
  * Зображення лежать у /public/kalendar/. Це рендери сторінок макета, не
  * фото друкованого виробу — фото зробити варто, воно продає краще.
  *
- * Ціна одна — 550. «Розетку» зі сторінки прибрано 12.09.2026: сторінка
+ * Ціна одна — 400 (з 18.12.2026; раніше 550). «Розетку» зі сторінки прибрано 12.09.2026: сторінка
  * продажу не повинна відправляти покупця на майданчик, де ми платимо
  * комісію. Замість порівняння кажемо просто, що нижчої ціни немає, бо
  * продаємо як виробник.
@@ -34,7 +34,7 @@ const CARD   = '#0f1f38'
 const LINE   = 'rgba(239,159,39,.25)'
 const SERIF  = "'Lora', Georgia, serif"
 
-const PRICE = 550
+const PRICE = 400
 const MAX_QTY = 5
 
 const PAGES = [
@@ -195,25 +195,79 @@ export default function KalendarPage() {
           </p>
         </div>
 
-        {/* 14.11.2026: календар не продається — це подарунок найкращим авторам платформи.
-            Платформа безкоштовна й доходів не має (рішення Богдана), тому форму замовлення й оплату з сторінки прибрано. */}
-        <div style={{ background: CARD, border: `1px solid rgba(239,159,39,.55)`,
+        {/* 18.12.2026: календар знову продається, за ціною виробника — 400 грн для всіх.
+            Кошти йдуть на підтримку платформи. Оплата — LiqPay (мерчант ФОП, ГО продавати не може).
+            Форму збираємо ДО оплати: адреса Нової пошти потрібна для відправлення. */}
+        <div id="zamovlennia" style={{ background: CARD, border: `1px solid rgba(239,159,39,.55)`,
                       borderRadius: 12, padding: '1.25rem', margin: '2rem 0' }}>
           <div style={{ fontSize: '1.35rem', color: GOLD_L, fontWeight: 500 }}>
-            Календар не продається
+            Календар-планувальник 2027 — {PRICE} грн
           </div>
-          <p style={{ margin: '.6rem 0 0' }}>
-            Платформа Balabony безкоштовна й не отримує доходів. Настінний календар-планувальник
-            на 2027 рік ми не продаємо: це подарунок найкращим авторам платформи.
+          <p style={{ margin: '.6rem 0 1rem' }}>
+            Продаємо за ціною виробника: {PRICE} грн за примірник. Усі кошти йдуть на підтримку
+            платформи Balabony. Оплатити можна онлайн карткою через LiqPay. Доставка Новою
+            поштою за тарифами перевізника.
           </p>
+
+          <form
+            onSubmit={e => { e.preventDefault(); order() }}
+            style={{ display: 'grid', gap: '.8rem' }}
+          >
+            <div>
+              <label htmlFor="cal-name" style={label}>Прізвище та ім’я</label>
+              <input id="cal-name" style={input} value={form.buyerName} onChange={set('buyerName')}
+                     autoComplete="name" required />
+            </div>
+            <div>
+              <label htmlFor="cal-phone" style={label}>Телефон</label>
+              <input id="cal-phone" style={input} value={form.buyerPhone} onChange={set('buyerPhone')}
+                     autoComplete="tel" inputMode="tel" placeholder="0XX XXX XX XX" required />
+            </div>
+            <div>
+              <label htmlFor="cal-email" style={label}>Електронна пошта (необов’язково)</label>
+              <input id="cal-email" style={input} value={form.buyerEmail} onChange={set('buyerEmail')}
+                     autoComplete="email" inputMode="email" />
+            </div>
+            <div>
+              <label htmlFor="cal-city" style={label}>Місто</label>
+              <input id="cal-city" style={input} value={form.npCity} onChange={set('npCity')}
+                     autoComplete="address-level2" required />
+            </div>
+            <div>
+              <label htmlFor="cal-branch" style={label}>Відділення Нової пошти</label>
+              <input id="cal-branch" style={input} value={form.npBranch} onChange={set('npBranch')}
+                     placeholder="Наприклад, відділення № 5" required />
+            </div>
+            <div>
+              <label htmlFor="cal-qty" style={label}>Кількість (від 1 до {MAX_QTY})</label>
+              <input id="cal-qty" style={{ ...input, maxWidth: 120 }} type="number" min={1} max={MAX_QTY}
+                     value={qty}
+                     onChange={e => setQty(Math.max(1, Math.min(MAX_QTY, parseInt(e.target.value, 10) || 1)))} />
+            </div>
+            <div>
+              <label htmlFor="cal-comment" style={label}>Коментар (необов’язково)</label>
+              <textarea id="cal-comment" style={{ ...input, minHeight: 70 }} value={form.comment}
+                        maxLength={300} onChange={set('comment')} />
+            </div>
+
+            <div style={{ color: CREAM, fontSize: '1.05rem' }}>
+              До сплати: <b>{unit * qty} грн</b>
+            </div>
+            {err && <div role="alert" style={{ color: '#ff9b8a' }}>{err}</div>}
+            <button type="submit" disabled={busy}
+                    style={{ ...btn, fontSize: '1.05rem', padding: '.7rem 1.2rem',
+                             opacity: busy ? .6 : 1, cursor: busy ? 'wait' : 'pointer' }}>
+              {busy ? 'Зачекайте…' : `Оплатити онлайн ${unit * qty} грн`}
+            </button>
+          </form>
         </div>
 
         {/* Блок подарунка стоїть ПІД формою навмисно. Над нею він забирав би
             покупців: людина, готова заплатити, читає «можна безкоштовно» і
             йде думати. Тут його бачить той, хто вже прогорнув повз оплату. */}
-        <h2 style={h2}>Кому ми дарували календар</h2>
+        <h2 style={h2}>Календарі для найкращих авторів</h2>
         <p>
-          Календарі-планувальники ми даруємо найкращим авторам Balabony. Купити їх не можна.
+          Найкращим авторам Balabony ми дарували календарі-планувальники. Тепер їх може придбати кожен.
         </p>
 
         <h2 style={h2}>Що всередині</h2>

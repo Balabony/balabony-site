@@ -6,7 +6,7 @@ import { dbQuery } from '@/lib/db'
 import { getBalance } from '@/lib/points'
 import { levelFromReads } from '@/lib/levels'
 import { countInvited, inviteLink, REFERRAL_POINTS } from '@/lib/referral'
-import { CALENDAR, EXPERT_LEVEL, countYearlyInvited } from '@/lib/calendar-gift'
+import { CALENDAR, countYearlyInvited } from '@/lib/calendar-gift'
 import { withPlural } from '@/lib/plural'
 import ReferralLink from '@/app/components/ReferralLink'
 
@@ -87,7 +87,6 @@ export default async function ProfilePage() {
   // Скільки приведених оформили річну передплату — умова на подарунковий
   // календар. Рахуємо тут, щоб людина бачила свій прогрес, а не питала.
   const yearlyInvited = await countYearlyInvited(user.id)
-  const isExpertLevel = level.current.key === EXPERT_LEVEL.key
 
   // Чи має ця людина кабінет автора. Раніше сюди потрапляли й автори — і не
   // мали звідси жодного шляху до своїх творів, бо кабінет живе за іншою
@@ -307,11 +306,8 @@ export default async function ProfilePage() {
               : `Коли ${CALENDAR.needYearly} приведені вами читачі оформлять річну передплату — особисту або сімейну, — надішлемо друкований календар безкоштовно, доставку оплачуємо ми.`}
           </div>
           <div style={{ fontSize: '0.85rem', color: '#8CA0B8', marginTop: '0.35rem', lineHeight: 1.6 }}>
-            {isExpertLevel
-              ? `Ваш рівень дає ціну ${CALENDAR.priceExpert} грн замість ${CALENDAR.price} — знижка застосується сама при замовленні.`
-              : `Читачам рівня «${EXPERT_LEVEL.title}» календар коштує ${CALENDAR.priceExpert} грн замість ${CALENDAR.price}.`}
-            {' '}
-            <a href="/bonusy" style={{ color: '#FAC775' }}>Бонусна програма →</a>
+            Календар можна придбати за {CALENDAR.price} грн.{' '}
+            <a href="/kalendar" style={{ color: '#FAC775' }}>Сторінка календаря →</a>
           </div>
         </div>
 
