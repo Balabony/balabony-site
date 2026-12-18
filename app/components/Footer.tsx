@@ -679,6 +679,12 @@ export default function Footer() {
         borderTop: '1px solid rgba(255,255,255,0.15)', paddingTop: 22, textAlign: 'center',
         fontSize: 13, color: 'rgba(255,255,255,0.6)', maxWidth: 1200, margin: '0 auto'
       }}>
+        <p style={{ margin: '0 0 14px 0', fontSize: 14, lineHeight: 1.6, color: 'rgba(255,255,255,0.8)' }}>
+          Проєкт існує завдяки підтримці благодійників. Благодійні внески на статутну діяльність приймає ЛОГО «Інститут громадянського суспільства».{' '}
+          <a href="/support" style={{ color: '#FAC775', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+            Реквізити для благодійників →
+          </a>
+        </p>
         <p style={{ marginBottom: 6 }}>
           © 2026 Balabony. Історії українською. Усі права захищено згідно із законодавством України.
         </p>
