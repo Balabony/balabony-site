@@ -35,7 +35,7 @@ export default function FeaturedAuthor({ a }: { a: FA | null }) {
             </>
           )}
           <p style={{ margin: '14px 0 0' }}>
-            <a href={`/avtor/${a.slug}`} style={{ color: '#ef9f27', fontWeight: 700, textDecoration: 'none' }}>Усі твори автора →</a>
+            <a href={`/avtor/${a.slug}`} style={{ color: '#ef9f27', fontWeight: 700, textDecoration: 'none' }}>Інші твори автора тут →</a>
           </p>
         </div>
       </div>
