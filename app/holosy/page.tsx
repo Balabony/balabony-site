@@ -201,7 +201,7 @@ export default async function HolosyPage() {
             <h1 style={{ fontSize: 30, fontWeight: 800, color: '#f5f0e8', lineHeight: 1.22, margin: '0 0 12px' }}>Українські аудіоісторії для ветеранів, людей із порушеннями зору та їхніх дітей</h1>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#c9d4e8', margin: '0 0 14px' }}>
               Ми записали як багатоголосе аудіо сучасну українську прозу авторів, яких найбільше читають і дочитують у нас.
-              У межах проєкту «Українські аудіоісторії» озвучено 62 твори за підтримки uCare.
+              У межах проєкту «Українські аудіоісторії» озвучено 62 твори.
             </p>
             <div style={{ fontWeight: 700, color: GOLD, fontSize: 15, marginBottom: 6 }}>
               {(() => { const w = OZVUCHENNYA_50.reduce((n, a) => n + a.works.length, 0); const a = OZVUCHENNYA_50.length; return `${w} ${ukPlural(w, 'твір', 'твори', 'творів')}, ${a} ${ukPlural(a, 'автор', 'автори', 'авторів')}` })()}
@@ -342,10 +342,7 @@ export default async function HolosyPage() {
                 style={{ display: 'block', flexShrink: 0 }}
               />
               <span style={{ flex: '1 1 280px' }}>
-                Проєкт «Українські аудіоісторії для ветеранів, які втратили зір»
-                реалізується за підтримки програми uCare Empowerment. Щиро дякуємо за підтримку українських письменників
-                і за довіру до проєкту: завдяки цій підтримці українська проза зазвучить для ветеранів.
-              </span>
+                Цей проєкт реалізовано за підтримки uCare в межах програми Victory Hubs 2026 Rise.</span>
             </div>
           </div>
 

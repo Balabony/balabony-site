@@ -15,6 +15,7 @@ import ReadingProgressBar from '@/app/components/ReadingProgressBar'
 import BackToTop from '@/app/components/BackToTop'
 import AgeGate from '@/app/components/AgeGate'
 import AudioPlayer from '@/app/components/AudioPlayer'
+import UcareNote from '@/app/components/UcareNote'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
 import { toPlainText, toExcerpt } from '@/lib/plain-text'
 import { shortGenre } from '@/lib/genre-short'
@@ -655,6 +656,8 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
         <div style={{ marginTop: 20 }}>
           <ShareButtons url={`https://balabony.com/stories/${id}`} title={story.title} storyId={story.id} />
         </div>
+
+        {story.audio_status === 'ready' && story.audio_url && <UcareNote />}
 
         {/* Footer */}
         <div style={{ marginTop: 52, paddingTop: 24, borderTop: '0.5px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
