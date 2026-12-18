@@ -103,10 +103,14 @@ const PINNED_FIRST = ['iakby-ne-viina-iakby-ne-vona', 'reanimatsiia-valsu']
 
 type Group = { key: string; title: string; kids: boolean; items: HolosyCardData[] }
 
+const ADULT_TALE_SLUGS = new Set(['tortik-z-vishenkoyu-i-fioletovi-koti'])
+
 function buildGroups(items: (HolosyCardData & { genreKey: string })[]): Group[] {
   const map = new Map<string, Group>()
   for (const it of items) {
-    const r = it.genreKey === 'Військова проза' ? RUBRICS[0] : rubricOf(it.genreKey)
+    let r = it.genreKey === 'Військова проза' ? RUBRICS[0] : rubricOf(it.genreKey)
+    // 18.12.2026: казка для дорослих (18+) не може стояти в рубриці «Казки для дітей»
+    if (r.kids && (it.isAdult || ADULT_TALE_SLUGS.has(it.slug))) r = RUBRICS.find((x) => x.key === 'humor') ?? RUBRICS[1]
     let g = map.get(r.key)
     if (!g) {
       g = { key: r.key, title: r.title, kids: r.kids, items: [] }
