@@ -103,8 +103,9 @@ async function post(token: string, chat: string, r: Row): Promise<boolean> {
   const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=11&t=${Date.now()}`
   const p = await call(token, 'sendPhoto', { chat_id: chat, photo: card, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
   if (p.ok) return true
-  if (r.cover_url && /^https:\/\//.test(r.cover_url)) {
-    const p2 = await call(token, 'sendPhoto', { chat_id: chat, photo: r.cover_url, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
+  const coverAbs = r.cover_url?.startsWith('/') && !r.cover_url.startsWith('//') ? `${SITE}${r.cover_url}` : r.cover_url
+  if (coverAbs && /^https:\/\//.test(coverAbs)) {
+    const p2 = await call(token, 'sendPhoto', { chat_id: chat, photo: coverAbs, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
     if (p2.ok) return true
   }
   const m = await call(token, 'sendMessage', { chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', reply_markup: markup, link_preview_options: { is_disabled: true } })
@@ -273,7 +274,7 @@ export async function GET(req: NextRequest) {
             where status = 'published'
               and coalesce(is_adult, false) = false
               and description is not null and length(description) > 40
-              and cover_url like 'https://%'
+              and (cover_url like 'https://%' or (cover_url like '/%' and cover_url not like '//%'))
               and not exists (select 1 from tg_channel_posted p where p.slug = c.slug)
             order by random()
             limit 1`,
