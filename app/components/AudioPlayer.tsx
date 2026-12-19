@@ -3,7 +3,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { trackStoryEvent } from '@/lib/analytics'
 import { createSupabaseBrowserClient } from '@/lib/supabase-browser'
-import { AudioWaveIcon } from './AudioBadge'
 import { readListenMemory, writeListenMemory } from '@/lib/listening-memory'
 
 // ============================================================
@@ -11,7 +10,7 @@ import { readListenMemory, writeListenMemory } from '@/lib/listening-memory'
 //
 // Поведінка (ТЗ Блок 1.3):
 //   • audioStatus === 'ready' і є audioUrl → програвати реальний <audio>;
-//   • інакше, якщо передано title → чесний стан «аудіоверсія у розробці»;
+//   • інакше нічого не показуємо (смугу «у розробці» прибрано 19.12.2026);
 //   • якщо пропсів нема (напр. сторінка-список) → не рендеримо нічого.
 //
 // Жодного плеєра без файлу. Жодної симуляції прогресу.
@@ -288,26 +287,9 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
   // коли audioStatus стає ready на відкритій сторінці.
   const probedRef = useRef(false)
 
-  // --- Стан «аудіо у розробці» (чесно, без плеєра) ---
-  if (!ready) {
-    if (!title) return null
-    return (
-      <div
-        role="status"
-        style={{
-          position: 'fixed', bottom: 'var(--bb-offset, 0px)', left: 0, width: '100%',
-          background: '#14253B', color: '#FAC775',
-          borderTop: '1px solid rgba(239,159,39,0.4)',
-          boxShadow: '0 -4px 24px rgba(0,0,0,0.3)', zIndex: 200,
-          padding: '12px 4%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          gap: 8, fontFamily: "'Montserrat', sans-serif", fontSize: 14, fontWeight: 600,
-        }}
-      >
-        <AudioWaveIcon size={18} color="#FAC775" />
-        <span>Аудіоверсія у розробці</span>
-      </div>
-    )
-  }
+  // 19.12.2026, рішення Назара: смугу «Аудіоверсія у розробці» прибрано —
+  // вона висіла внизу на кожному творі без аудіо. Немає аудіо — немає плеєра.
+  if (!ready) return null
 
   const togglePlay = () => {
     const a = audioRef.current
