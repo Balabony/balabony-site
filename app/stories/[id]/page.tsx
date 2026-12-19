@@ -18,6 +18,7 @@ import AudioPlayer from '@/app/components/AudioPlayer'
 import UcareNote from '@/app/components/UcareNote'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
 import { toPlainText, toExcerpt } from '@/lib/plain-text'
+import { countWords } from '@/lib/contests'
 import { shortGenre } from '@/lib/genre-short'
 import { leadInlineStyle, fitsLead } from '@/lib/reader-typography'
 import Link from 'next/link'
@@ -352,7 +353,10 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
         }),
   }
 
-  const wordCount = body.trim().split(/\s+/).length
+  // 19.12.2026: рахуємо так само, як конкурсна форма і Word (lib/contests.ts):
+  // окреме тире в діалогах — не слово. Раніше сторінка показувала на 130–190
+  // слів більше, ніж Word, і автори думали, що перевищили ліміт.
+  const wordCount = countWords(toPlainText(body))
   // Знаки чистого тексту — з них рахується мінімальний час перегляду
   // за договором (15 секунд на кожні 1000 знаків, п. 1.5).
   const charCount = toPlainText(body).length
