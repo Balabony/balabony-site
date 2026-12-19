@@ -23,7 +23,7 @@ import TyshaSection from './components/TyshaSection'
 import AuthorSection from './components/AuthorSection'
 import AboutBalabonySection from './components/AboutBalabonySection'
 import PwaSection from './components/PwaSection'
-import EmailCapture from './components/EmailCapture'
+import NoveNaBalabonakh from './components/StoryEmailCapture'
 import AuthorsStrip from './components/AuthorsStrip'
 import GenreChips from './components/GenreChips'
 import FactsLine from './components/FactsLine'
@@ -172,7 +172,8 @@ export default function HomeClient({
 
       <div id="tysha"><TyshaSection limit={1} showAllLink initial={tyshaItems} coverOverride="/tysha-oblozhka-20260910-d.webp" /></div>
 
-      <EmailCapture />
+      {/* 19.12.2026: розсилки не буде — замість форми пошти блок «Нове на Балабонах». */}
+      <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 16px' }}><NoveNaBalabonakh /></div>
 
       <div style={{ display: 'block' }}>
         <HowItWorks />
