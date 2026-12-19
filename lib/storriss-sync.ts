@@ -1,5 +1,6 @@
 import { dbQuery } from '@/lib/db'
 import { importStorrissItem } from '@/lib/storriss-import'
+import { newspaperFromRubric } from '@/lib/storriss-newspaper'
 
 /**
  * Щотижневе перенесення нових історій з газет зі Storriss у Балабони.
@@ -358,6 +359,7 @@ export async function syncStorriss(budgetMs = 240_000): Promise<SyncReport> {
             image_url: first.image ?? post.image,
             published_at: first.date,
             tags: first.source,
+            newspaper: newspaperFromRubric(first.categories) ?? newspaperFromRubric(post.categories),
           })
           await note(first.id, first.date, first.title, res.kind)
           await note(row.id, post.date, post.title, res.kind === 'added' ? 'merged' : res.kind)
@@ -390,6 +392,7 @@ export async function syncStorriss(budgetMs = 240_000): Promise<SyncReport> {
         image_url: post.image,
         published_at: post.date,
         tags: post.source,
+        newspaper: newspaperFromRubric(post.categories),
       })
       await note(row.id, post.date, post.title, res.kind)
       if (res.kind === 'added') report.added.push(niceTitle(post.title, post.text))

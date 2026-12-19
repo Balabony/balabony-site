@@ -20,6 +20,7 @@ import StoryEmailCapture from '@/app/components/StoryEmailCapture'
 import { toPlainText, toExcerpt, stripLeadingTitle } from '@/lib/plain-text'
 import { countWords } from '@/lib/contests'
 import { shortGenre } from '@/lib/genre-short'
+import { newspaperFromNote } from '@/lib/storriss-newspaper'
 import { leadInlineStyle, fitsLead, splitLeadSentence } from '@/lib/reader-typography'
 import Link from 'next/link'
 import { authorSlug } from '@/lib/author-slug'
@@ -63,6 +64,7 @@ interface StoryRow {
   approved_at:       string
   audio_url:         string | null
   audio_status:      string | null
+  writer_note?:      string | null
 }
 
 /**
@@ -80,7 +82,7 @@ async function getStory(id: string): Promise<StoryRow | null> {
   const supabase = getSupabaseAdmin()
   const { data, error } = await supabase
     .from('content')
-    .select('id, slug, title, author_name, author_id, genre, status, publish_at, text, corrected_text, humanized_text, published_version, cover_url, images, is_adult, is_free, is_premium, approved_at, updated_at, audio_url, audio_status, recipe')
+    .select('id, slug, title, author_name, author_id, genre, status, publish_at, text, corrected_text, humanized_text, published_version, cover_url, images, is_adult, is_free, is_premium, approved_at, updated_at, audio_url, audio_status, recipe, writer_note')
     .eq('type', 'story')
     .eq('slug', id)
     .maybeSingle()
@@ -362,6 +364,7 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
   const charCount = toPlainText(body).length
   const isFairytale = story.genre === 'Казка'
   const readMin   = Math.ceil(wordCount / 180)
+  const newspaper = newspaperFromNote(story.writer_note)
   const date      = story.approved_at
     ? new Date(story.approved_at).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' })
     : ''
@@ -475,6 +478,13 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
             >
               {story.author_name}
             </Link>
+            {/* Газета для історій зі Storriss (19.12.2026): «Ім'я · газета «Життя»».
+                Береться лише з білого списку в lib/storriss-newspaper.ts. */}
+            {newspaper && (
+              <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--on-dark-muted)', fontFamily: FONT, marginLeft: -10 }}>
+                · газета «{newspaper}»
+              </span>
+            )}
             <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--on-dark-muted)', fontFamily: FONT }}>{date}</span>
             <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--on-dark-muted)', fontFamily: FONT }}>{wordCount} слів · ~{readMin} хв</span>
           </div>
