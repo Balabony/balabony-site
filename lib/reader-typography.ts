@@ -68,3 +68,16 @@ export const LEAD_MAX_CHARS = 400
 export function fitsLead(paragraph: string): boolean {
   return paragraph.trim().length <= LEAD_MAX_CHARS
 }
+
+/**
+ * 19.12.2026, рішення Назара: зачин має бути в УСІХ творах. Якщо перший
+ * абзац задовгий для ліду, лідом подаємо лише його перше речення.
+ * Повертає [перше речення, решта абзацу] або null, якщо речення не
+ * виділяється (немає крапки) чи й саме воно задовге.
+ */
+export function splitLeadSentence(paragraph: string): [string, string] | null {
+  const m = paragraph.trim().match(/^([\s\S]{10,}?[.!?…]+[»"”)]*)\s+([\s\S]+)$/)
+  if (!m) return null
+  if (!fitsLead(m[1])) return null
+  return [m[1], m[2]]
+}
