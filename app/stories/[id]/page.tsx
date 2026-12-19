@@ -596,6 +596,42 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
         <ReadingProgressBar />
         <BackToTop />
 
+        {/* Заклик увійти після тексту (19.12.2026, погоджено Назаром): гість,
+            який дочитав, уже знає, що історія йому сподобалася. Стоїть після
+            маркера кінця тексту, щоб не впливати на облік дочитування. */}
+        {!user && (
+          <div style={{
+            margin: '28px 0', padding: '14px 16px', borderRadius: 10,
+            background: 'rgba(239,159,39,0.09)',
+            border: '1px solid rgba(239,159,39,0.24)',
+            borderLeft: `3px solid ${GOLD}`,
+            fontFamily: FONT, fontSize: 14, lineHeight: 1.6, color: 'var(--on-dark-muted)',
+          }}>
+            <div style={{ color: '#FFF8EE', fontWeight: 700, fontSize: 15 }}>
+              Сподобалася історія?
+            </div>
+            <p style={{ margin: '8px 0 0' }}>
+              Увійдіть через Google за один клік, і ваше прочитання зарахують
+              авторові. Ви збережете улюблених авторів і отримаєте бали, якими
+              можна проголосувати за озвучення.
+            </p>
+            <a
+              href={`/login?next=${encodeURIComponent(`/stories/${id}`)}`}
+              style={{
+                display: 'inline-block', marginTop: 10,
+                background: GOLD, color: '#0a1628',
+                fontWeight: 800, fontSize: 13.5, fontFamily: FONT,
+                padding: '9px 18px', borderRadius: 10, textDecoration: 'none',
+              }}
+            >
+              Увійти через Google
+            </a>
+            <div style={{ marginTop: 9, color: '#c8d4e8', fontWeight: 600 }}>
+              Безкоштовно, без передплат і прив’язки карти.
+            </div>
+          </div>
+        )}
+
         {/* Рецепт до історії — лише там, де заповнено content.recipe (пілот 18.09.2026).
             Стоїть ПІСЛЯ маркера кінця тексту: рецепт не має зараховуватися як дочитування. */}
         <StoryRecipe recipe={(story as { recipe?: string | null }).recipe} />
