@@ -51,6 +51,10 @@
     {
       "path": "/api/cron/telegram-channel",
       "schedule": "10,40 5-16 * * *"
+    },
+    {
+      "path": "/api/cron/storriss-sync",
+      "schedule": "0 6 * * 1"
     }
   ]
 }
