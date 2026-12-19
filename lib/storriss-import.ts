@@ -32,6 +32,8 @@ export type StorrissItem = {
   category?: string | null
   tags?: string | null
   is_pay?: string | null
+  /** Назва газети, див. lib/storriss-newspaper.ts */
+  newspaper?: string | null
 }
 
 export type ImportResult =
@@ -114,6 +116,7 @@ export async function importStorrissItem(it: StorrissItem): Promise<ImportResult
     it.source_url ? `джерело: ${it.source_url}` : '',
     it.published_at ? `у газеті: ${String(it.published_at).slice(0, 10)}` : '',
     it.pen_name ? `псевдонім: ${it.pen_name}` : '',
+    it.newspaper ? `газета: ${it.newspaper}` : '',
     it.tags ? `теги: ${it.tags}` : '',
   ].filter(Boolean).join(' · ')
 
