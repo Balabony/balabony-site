@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { NextRequest } from 'next/server'
+import sharp from 'sharp'
 import { dbQuery } from '@/lib/db'
 import { getSiteStats } from '@/lib/home-data'
 import { CardView, CARD_W, CARD_H, fit, cardTitle } from '@/lib/tg-card-layout'
@@ -31,16 +32,25 @@ function plural(n: number, one: string, few: string, many: string): string {
   return many
 }
 
+const SITE = 'https://balabony.com'
+// 19.12.2026: спільні обкладинки серій — для епізодів без власної обкладинки.
+const SERIES_COVER: Record<string, string> = {
+  episode: '/cover-balabony.png',
+  balabony: '/cover-balabony.png',
+  tysha: '/tysha-oblozhka-20260910-d.webp',
+}
+
+// 19.12.2026: обкладинки на сайті записані коротко (/covers/…), тому відносну адресу доповнюємо доменом.
+// Картинку будь-якого формату (jpg, png, webp) переводимо в jpeg 1080 px: next/og не читає webp.
 async function coverDataUri(url: string | null): Promise<string | null> {
-  if (!url || !/^https:\/\//.test(url)) return null
+  if (!url) return null
+  const abs = url.startsWith('/') && !url.startsWith('//') ? `${SITE}${url}` : url
+  if (!/^https:\/\//.test(abs)) return null
   try {
-    const r = await fetch(url)
+    const r = await fetch(abs)
     if (!r.ok) return null
-    const buf = Buffer.from(await r.arrayBuffer())
-    const isPng = buf[0] === 0x89 && buf[1] === 0x50
-    const isJpg = buf[0] === 0xff && buf[1] === 0xd8
-    if (!isPng && !isJpg) return null
-    return `data:image/${isPng ? 'png' : 'jpeg'};base64,${buf.toString('base64')}`
+    const buf = await sharp(Buffer.from(await r.arrayBuffer())).rotate().resize({ width: 1080, withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()
+    return `data:image/jpeg;base64,${buf.toString('base64')}`
   } catch {
     return null
   }
@@ -51,16 +61,16 @@ export async function GET(req: NextRequest) {
   if (!slug) return new Response('no slug', { status: 400 })
 
   const q = await dbQuery(
-    `select title, author_name, cover_url, published_version, text, corrected_text, humanized_text, null::text as author_photo
+    `select title, author_name, cover_url, type::text as type, published_version, text, corrected_text, humanized_text, null::text as author_photo
        from content
       where slug = $1 and status = 'published' and coalesce(is_adult, false) = false`,
     [slug],
   )
   const w = q.rows[0] as
-    | { title: string; author_name: string | null; cover_url: string | null; published_version: string | null; text: string | null; corrected_text: string | null; humanized_text: string | null; author_photo: string | null }
+    | { title: string; author_name: string | null; cover_url: string | null; type: string; published_version: string | null; text: string | null; corrected_text: string | null; humanized_text: string | null; author_photo: string | null }
     | undefined
   if (!w) return new Response('not found', { status: 404 })
-  // Фото автора, якщо в твору нема обкладинки. Окремий запит у try: якщо він упаде, картка все одно буде.
+  // Фото автора, якщо в твору нема обкладинки (для епізодів серій спершу йде спільна обкладинка серії). Окремий запит у try: якщо він упаде, картка все одно буде.
   if (!w.cover_url) {
     try {
       const ph = await dbQuery(
@@ -84,7 +94,9 @@ export async function GET(req: NextRequest) {
   const { titleSize, hook } = fit(shownTitle, body, w.author_name)
 
   const [cover, stats, f400, f600] = await Promise.all([
-    coverDataUri(w.cover_url).then((c) => c ?? coverDataUri(w.author_photo)),
+    coverDataUri(w.cover_url)
+      .then((c) => c ?? coverDataUri(SERIES_COVER[w.type] ?? null))
+      .then((c) => c ?? coverDataUri(w.author_photo)),
     getSiteStats().catch(() => null),
     fetch(FONT_URL).then((r) => r.arrayBuffer()),
     fetch(FONT_BOLD_URL).then((r) => r.arrayBuffer()),
