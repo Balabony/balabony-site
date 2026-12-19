@@ -17,10 +17,10 @@ import AgeGate from '@/app/components/AgeGate'
 import AudioPlayer from '@/app/components/AudioPlayer'
 import UcareNote from '@/app/components/UcareNote'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
-import { toPlainText, toExcerpt } from '@/lib/plain-text'
+import { toPlainText, toExcerpt, stripLeadingTitle } from '@/lib/plain-text'
 import { countWords } from '@/lib/contests'
 import { shortGenre } from '@/lib/genre-short'
-import { leadInlineStyle, fitsLead } from '@/lib/reader-typography'
+import { leadInlineStyle, fitsLead, splitLeadSentence } from '@/lib/reader-typography'
 import Link from 'next/link'
 import { authorSlug } from '@/lib/author-slug'
 import ReaderSettings from '@/app/components/ReaderSettings'
@@ -521,14 +521,14 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
             <article
               className="story-body reader-body"
               style={{ fontSize: 18, lineHeight: 1.9, color: '#dde6f0', fontFamily: FONT, wordBreak: 'break-word' }}
-              dangerouslySetInnerHTML={{ __html: toStoryHtml(body, story.images ?? []) }}
+              dangerouslySetInnerHTML={{ __html: toStoryHtml(body, story.images ?? [], story.title, story.author_name) }}
             />
           </AgeGate>
         ) : (
           <article
             className="story-body reader-body"
             style={{ fontSize: 18, lineHeight: 1.9, color: '#dde6f0', fontFamily: FONT, wordBreak: 'break-word' }}
-            dangerouslySetInnerHTML={{ __html: toStoryHtml(body, story.images ?? []) }}
+            dangerouslySetInnerHTML={{ __html: toStoryHtml(body, story.images ?? [], story.title, story.author_name) }}
           />
         )}
 
@@ -712,12 +712,21 @@ function renderParaInner(p: string): string {
 // Розбиває текст на абзаци й обгортає кожен у <p> з відступом 14px.
 // Якщо є ілюстрації (казки) — рівномірно розставляє їх між абзацами,
 // за хронологією: малюнок 1 ближче до початку, останній — ближче до кінця.
-function toStoryHtml(raw: string, images: string[] = []): string {
+function toStoryHtml(raw: string, images: string[] = [], title?: string, author?: string): string {
   const source = toPlainText(raw)
   const paras = source
     .split(/\n+/)
     .map(p => p.trim())
     .filter(p => p.length > 0)
+
+  // 19.12.2026, рішення Назара: автори часто починають текст із назви твору
+  // (і своїм іменем), і тоді назва стояла на сторінці двічі, а золотим
+  // лідом ставав саме цей повтор («Чорне море»). Показ прибирає такі рядки
+  // на самому початку; текст у базі не змінюється.
+  const isEcho = (p: string) =>
+    (!!title && stripLeadingTitle(p, title).trim() === '') ||
+    (!!author && stripLeadingTitle(p, author).trim() === '')
+  for (let k = 0; k < 2 && paras.length > 1 && isEcho(paras[0]); k++) paras.shift()
 
   const imgs = (images ?? []).filter(u => typeof u === 'string' && u.length > 0)
 
@@ -743,6 +752,7 @@ function toStoryHtml(raw: string, images: string[] = []): string {
   // навмисно: золото на сайті означає керування (кнопки, меню, посилання),
   // і золотий абзац читався б як щось клікабельне.
   const LEAD = leadInlineStyle(BODY_FONT_SIZE)
+  const LEAD_SPAN = leadInlineStyle(BODY_FONT_SIZE).replace(/^margin:[^;]*;/, '')
 
   let html = ''
   paras.forEach((p, i) => {
@@ -761,8 +771,14 @@ function toStoryHtml(raw: string, images: string[] = []): string {
     // другий акцент поруч перевантажив би рядок.
     // Довгий перший абзац лідом не робимо — див. LEAD_MAX_CHARS.
     const isLead = i === 0 && !SPEAKER_RE.test(p) && fitsLead(p)
-    const style = isLead ? LEAD : 'margin:0 0 14px 0'
-    html += `<p${isLead ? ' class="lead"' : ''} style="${style}">${renderParaInner(p)}</p>`
+    // Задовгий перший абзац: лідом стає лише його перше речення (19.12.2026).
+    const split = i === 0 && !isLead && !SPEAKER_RE.test(p) ? splitLeadSentence(p) : null
+    if (split) {
+      html += `<p style="margin:0 0 14px 0"><span class="lead" style="${LEAD_SPAN}">${escapeChars(split[0])}</span> ${escapeChars(split[1])}</p>`
+    } else {
+      const style = isLead ? LEAD : 'margin:0 0 14px 0'
+      html += `<p${isLead ? ' class="lead"' : ''} style="${style}">${renderParaInner(p)}</p>`
+    }
     const here = insertAfter.get(i)
     if (here) here.forEach(u => { html += imgTag(u) })
   })

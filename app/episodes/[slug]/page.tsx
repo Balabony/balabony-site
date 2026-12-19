@@ -23,7 +23,7 @@ import ReaderActions from '@/app/components/ReaderActions'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
 import AudioPlayer from '@/app/components/AudioPlayer'
 import UcareNote from '@/app/components/UcareNote'
-import { leadCssDeclarations, fitsLead } from '@/lib/reader-typography'
+import { leadCssDeclarations, fitsLead, splitLeadSentence } from '@/lib/reader-typography'
 import { toExcerpt, toPlainText } from '@/lib/plain-text'
 import { getTeaserHtml } from '@/lib/episode-teaser'
 import ReaderSettings from '@/app/components/ReaderSettings'
@@ -632,6 +632,8 @@ function formatEpisodeText(raw: string): string {
   const firstNarrative =
     firstParagraph && !SPEAKER_REGEX.test(firstParagraph) ? firstParagraph : undefined
   const leadAllowed = firstNarrative !== undefined && fitsLead(firstNarrative)
+  // Задовгий перший абзац — лідом стає лише його перше речення (19.12.2026).
+  const leadSplit = firstNarrative !== undefined && !leadAllowed ? splitLeadSentence(firstNarrative) : null
   const renderedScenes = scenes.map((scene, sceneIdx) => {
     const paragraphs = scene.split(/\n/).filter(p => p.trim().length > 0)
     const renderedParagraphs = paragraphs.map(p => {
@@ -645,6 +647,9 @@ function formatEpisodeText(raw: string): string {
       // Лід позначаємо класом, а не селектором :first-child: клас читає ще й
       // app/reader.css, і без нього задовгий абзац усе одно ставав би лідом.
       const isLead = leadAllowed && sceneIdx === 0 && trimmed === firstNarrative
+      if (leadSplit && sceneIdx === 0 && trimmed === firstNarrative) {
+        return `<p class="narrative"><span class="lead">${escapeHtmlChars(leadSplit[0])}</span> ${escapeHtmlChars(leadSplit[1])}</p>`
+      }
       return `<p class="narrative${isLead ? ' lead' : ''}">${escapeHtmlChars(trimmed)}</p>`
     }).join('')
     const sceneClass = sceneIdx === 0 ? 'scene scene-first' : 'scene'
@@ -653,6 +658,6 @@ function formatEpisodeText(raw: string): string {
   // Лід: перший абзац нарації трохи більший і світліший — око чіпляється за
   // початок. На репліки («Панас: …») не поширюється: там уже є золоте імʼя,
   // другий акцент поруч перевантажив би рядок.
-  const styles = `<style>.scene{margin-top:28px}.scene-first{margin-top:0}.scene p{margin:0 0 14px 0}.scene p:last-child{margin-bottom:0}.speaker{padding-left:0}.narrative{}${leadAllowed ? `.scene p.lead{${leadCssDeclarations(BODY_FONT_SIZE)}}` : ''}</style>`
+  const styles = `<style>.scene{margin-top:28px}.scene-first{margin-top:0}.scene p{margin:0 0 14px 0}.scene p:last-child{margin-bottom:0}.speaker{padding-left:0}.narrative{}${leadAllowed ? `.scene p.lead{${leadCssDeclarations(BODY_FONT_SIZE)}}` : ''}${leadSplit ? `.scene span.lead{${leadCssDeclarations(BODY_FONT_SIZE)}}` : ''}</style>`
   return styles + renderedScenes
 }

@@ -41,9 +41,12 @@ html[data-reader-font='system'] { --r-ff: system-ui, -apple-system, 'Segoe UI', 
 
 /* Лід (зачин) лишається трохи більшим за решту — але відносно, а не
    на фіксовані +2px, інакше при масштабі 1.5 стрибок би зник. */
-.reader-body p.lead {
+.reader-body p.lead,
+.reader-body span.lead {
   font-size: calc(var(--r-base, 17px) * var(--r-scale, 1) * 1.12) !important;
 }
+/* Лід-речення всередині довгого першого абзацу (19.12.2026). */
+.reader-body span.lead { color: #EF9F27; font-weight: 500; }
 
 /* ---------- День ----------
    ВАЖЛИВО про задум. Спершу денна тема перефарбовувала всю сторінку — і це
@@ -99,7 +102,8 @@ html[data-reader-theme='day'] .reader-body .speaker-name {
    нормі 4,5 — для літніх і слабозорих читачів, які денну тему й вмикають, це
    нечитабельно. Тому тут темний відтінок того самого золота (~4,4:1) плюс
    вага 600. */
-html[data-reader-theme='day'] .reader-body p.lead {
+html[data-reader-theme='day'] .reader-body p.lead,
+html[data-reader-theme='day'] .reader-body span.lead {
   color: #8A5406 !important;
   font-weight: 600 !important;
 }
