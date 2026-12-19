@@ -24,7 +24,7 @@ export default function DemoPage() {
           Тестовий голос Balabony
         </h1>
         <p style={{ fontSize: 16, color: '#8fa3c4', lineHeight: 1.7, margin: '0 auto 28px', maxWidth: 560, fontFamily: FONT }}>
-          Демо озвучення серії. Повноцінне багатоголосе озвучення — у розробці.
+          Демо озвучення серії. Багатоголосі озвучення інших творів — на сторінці «Голоси».
         </p>
 
         <div style={{ background: '#FFF8EE', padding: '20px', borderRadius: 18, textAlign: 'left' }}>
