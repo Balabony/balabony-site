@@ -16,7 +16,7 @@ export default function KlubCta({ text }: { text?: string }) {
         <span style={{ lineHeight: 1.5 }}>
           <strong style={{ color: '#FAC775', display: 'block', fontSize: '1.05rem' }}>Клуб Балабонів — безкоштовно</strong>
           <span style={{ color: '#B8C6D8', fontSize: '.95rem' }}>
-            {text ?? 'Нові історії щотижня, першими — про конкурси, а щогрудня найактивнішим — календар у подарунок.'}
+            {text ?? 'Нові історії щодня, першими — про конкурси, а щогрудня найактивнішим — календар у подарунок.'}
           </span>
           <span style={{ color: '#EF9F27', fontWeight: 700, display: 'block', marginTop: '.2rem' }}>Вступити →</span>
         </span>
