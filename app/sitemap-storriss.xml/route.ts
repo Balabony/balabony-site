@@ -24,12 +24,13 @@ export const maxDuration = 60
 
 const SITE = 'https://storriss.com'
 
-// Місяці календаря 2026 так, як їх пише Storriss в адресах.
+// Місяці календаря так, як їх пише Storriss в адресах.
 const MONTHS = [
   'sichen', 'lutuy', 'berezen', 'kviten', 'traven', 'cherven',
   'lupen', 'serpen', 'veresen', 'jovten', 'lustopad', 'gruden',
 ]
-const CAL_YEAR = 2026
+// 2027 додано 19.12.2026: сторінки місяців 2027 року вже є на Storriss.
+const CAL_YEARS = [2026, 2027]
 
 // Головні рубрики з меню Storriss. Решта (понад двісті) — випадкові
 // й порожні, їх у карту свідомо не беремо.
@@ -44,6 +45,7 @@ const CATEGORIES = [
 const STATIC_PATHS = [
   '/dreams',
   '/game',
+  '/calendar',
   '/calendar/download',
   '/horoscope',
   '/horoscope/today',
@@ -96,7 +98,7 @@ export async function GET() {
   })
 
   // Календар: місяці → дні.
-  const monthPaths = MONTHS.map((m) => `/calendar/${m}/${CAL_YEAR}`)
+  const monthPaths = CAL_YEARS.flatMap((y) => MONTHS.map((m) => `/calendar/${m}/${y}`))
   const monthPages = await Promise.all(monthPaths.map((p) => getHtml(p)))
   monthPaths.forEach((p, i) => {
     if (!monthPages[i]) return
