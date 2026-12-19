@@ -51,7 +51,7 @@ export default function HomePromoRow() {
                 padding: '16px 18px', textDecoration: 'none', color: CREAM,
               }}
             >
-              <span style={{ fontFamily: FONT, fontSize: 11, fontWeight: 700, letterSpacing: 1.2, color: GOLD }}>{it.kicker}</span>
+              <span style={{ fontFamily: FONT, fontSize: 13, fontWeight: 700, letterSpacing: 1.2, color: GOLD }}>{it.kicker}</span>
               <span style={{ fontFamily: SERIF, fontSize: 19, margin: '4px 0 6px' }}>{it.title}</span>
               <span style={{ fontFamily: FONT, fontSize: 14, lineHeight: 1.5, color: MUTED, flex: 1 }}>{it.text}</span>
               <span style={{ fontFamily: FONT, fontSize: 14, fontWeight: 700, color: GOLD_SOFT, marginTop: 10 }}>{it.cta} →</span>

@@ -49,7 +49,7 @@ const CSS = `
 .hw-card:hover{transform:translateY(-3px);border-color:rgba(239,159,39,.95);box-shadow:0 14px 32px rgba(0,0,0,.45),0 0 0 1px rgba(239,159,39,.25)}
 .hw-img{transition:transform .35s ease;width:100%;height:100%;object-fit:cover;display:block}
 .hw-card:hover .hw-img{transform:scale(1.05)}
-.hw-teaser{font-size:12.5px;color:var(--on-dark-muted,#b9c6db);font-family:${FONT};line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.hw-teaser{font-size: 13px;color:var(--on-dark-muted,#b9c6db);font-family:${FONT};line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 @media (prefers-reduced-motion: reduce){.hw-card,.hw-img{transition:none}.hw-card:hover{transform:none}.hw-card:hover .hw-img{transform:none}}
 `
 
@@ -289,7 +289,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
             {vik ? (
               <span
                 title={`Вікове обмеження ${vik}`}
-                style={{ position: 'absolute', top: 8, right: 8, zIndex: 2, fontSize: 12, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '4px 10px', borderRadius: 20, letterSpacing: 0.3, boxShadow: '0 2px 8px rgba(0,0,0,.45)' }}
+                style={{ position: 'absolute', top: 8, right: 8, zIndex: 2, fontSize: 13, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '4px 10px', borderRadius: 20, letterSpacing: 0.3, boxShadow: '0 2px 8px rgba(0,0,0,.45)' }}
               >
                 {vik}
               </span>
@@ -319,8 +319,8 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
       </div>
 
       <div style={{ padding: 13, flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.6, textTransform: 'uppercase' }}>{w.author}</div>
-        {shortGenre(w.genre) && open !== 'audio' ? <div style={{ fontSize: 11, fontWeight: 500, fontStyle: 'italic', color: '#9fb0cc', fontFamily: "'Lora', Georgia, serif", letterSpacing: 0.2 }}>{shortGenre(w.genre)}</div> : null}
+        <div style={{ fontSize: 13, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.6, textTransform: 'uppercase' }}>{w.author}</div>
+        {shortGenre(w.genre) && open !== 'audio' ? <div style={{ fontSize: 13, fontWeight: 500, fontStyle: 'italic', color: '#9fb0cc', fontFamily: "'Lora', Georgia, serif", letterSpacing: 0.2 }}>{shortGenre(w.genre)}</div> : null}
         <h3 id={titleId} className={real ? undefined : 'hw-sr'} style={{ margin: '2px 0 0', fontSize: 18, fontWeight: 600, lineHeight: 1.3 }}>
           <Link href={href} style={{ color: '#FFFFFF', fontFamily: "'Lora', Georgia, serif", textDecoration: 'none', display: 'inline-block', minHeight: 28 }}>
             {w.title}
@@ -344,7 +344,7 @@ export default function HolosyWorkCard({ w, version, priority }: { w: HolosyCard
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 'auto' }}>
           {w.minutes && !w.audio ? (
-            <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
+            <span style={{ fontSize: 13, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
               {w.minutes} хв
             </span>
           ) : null}

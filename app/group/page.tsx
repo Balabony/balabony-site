@@ -184,7 +184,7 @@ export default function GroupPage() {
               Запросити
             </button>
           </div>
-          <p style={{ fontSize: 12, color: MUTED, margin: '10px 0 0', lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: MUTED, margin: '10px 0 0', lineHeight: 1.5 }}>
             Людині прийде лист із посиланням. Увійти треба саме цією поштою.
             Якщо запрошення не приймуть за сім днів — місце звільниться саме.
           </p>
@@ -217,7 +217,7 @@ export default function GroupPage() {
             }}>
               <span style={{ flex: '1 1 180px', minWidth: 0, wordBreak: 'break-all', fontSize: 15 }}>
                 {m.email}
-                <span style={{ display: 'block', fontSize: 12, color: MUTED, marginTop: 3 }}>
+                <span style={{ display: 'block', fontSize: 13, color: MUTED, marginTop: 3 }}>
                   {m.status === 'accepted'
                     ? 'читає'
                     : m.stale

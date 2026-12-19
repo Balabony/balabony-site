@@ -284,6 +284,10 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
     setSleepIdx(SLEEP_OPTIONS.length - 1)
   }, [audioUrl])
 
+  // Хук мусить стояти ДО раннього return, інакше React ламається,
+  // коли audioStatus стає ready на відкритій сторінці.
+  const probedRef = useRef(false)
+
   // --- Стан «аудіо у розробці» (чесно, без плеєра) ---
   if (!ready) {
     if (!title) return null
@@ -328,8 +332,6 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
   // вперед не має верхньої межі. Такі файли дає більшість TTS-конвеєрів.
   // Обхід відомий: перемотати у завідомо недосяжну точку — браузер дочитує
   // структуру файлу й повертає справжню тривалість, після чого вертаємось на 0.
-  const probedRef = useRef(false)
-
   const readDuration = (a: HTMLAudioElement) => {
     const d = a.duration
     if (isFinite(d) && d > 0) {
@@ -381,6 +383,10 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const a = audioRef.current
     if (!a) return
+    // Натискання на внутрішніх кнопках (перемотка, швидкість, таймер) не
+    // перехоплюємо: Enter/Пробіл мають натиснути саме ту кнопку.
+    const t = e.target as HTMLElement
+    if (t !== e.currentTarget && t.closest('button, a, input, select, textarea')) return
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault(); togglePlay()
     } else if (e.key === 'ArrowRight') {
@@ -499,7 +505,7 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
           style={SKIP_BTN_STYLE}
         >
           <span aria-hidden="true">↺</span>
-          <span style={{ fontSize: 9, fontWeight: 700, marginTop: -2 }}>15</span>
+          <span style={{ fontSize: 13, fontWeight: 700, marginTop: -2 }}>15</span>
         </button>
 
         {/* Відтворення / пауза */}
@@ -514,11 +520,11 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
         >
           {playing ? (
             <div style={{ display: 'flex', gap: 3 }}>
-              <span style={{ display: 'block', width: 3, height: 12, background: '#fff', borderRadius: 2 }} />
-              <span style={{ display: 'block', width: 3, height: 12, background: '#fff', borderRadius: 2 }} />
+              <span style={{ display: 'block', width: 3, height: 12, background: '#0E1A2B', borderRadius: 2 }} />
+              <span style={{ display: 'block', width: 3, height: 12, background: '#0E1A2B', borderRadius: 2 }} />
             </div>
           ) : (
-            <div style={{ width: 0, height: 0, borderTop: '6px solid transparent', borderBottom: '6px solid transparent', borderLeft: '11px solid #fff', marginLeft: 2 }} />
+            <div style={{ width: 0, height: 0, borderTop: '6px solid transparent', borderBottom: '6px solid transparent', borderLeft: '11px solid #0E1A2B', marginLeft: 2 }} />
           )}
         </button>
 
@@ -529,11 +535,11 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
           style={SKIP_BTN_STYLE}
         >
           <span aria-hidden="true">↻</span>
-          <span style={{ fontSize: 9, fontWeight: 700, marginTop: -2 }}>30</span>
+          <span style={{ fontSize: 13, fontWeight: 700, marginTop: -2 }}>30</span>
         </button>
 
         {/* Час */}
-        <span style={{ fontSize: 12, color: '#94a3b8', fontFamily: 'monospace', flexShrink: 0, minWidth: 84 }}>
+        <span style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'monospace', flexShrink: 0, minWidth: 84 }}>
           {fmt(current)} / {fmt(duration)}
         </span>
 
@@ -548,7 +554,7 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
           onClick={cycleSpeed}
           aria-label={`Швидкість ${SPEEDS[speedIdx].toFixed(2)}×`}
           style={{
-            fontSize: 11, fontWeight: 700, border: '1px solid #475569', color: '#94a3b8',
+            fontSize: 13, fontWeight: 700, border: '1px solid #475569', color: '#94a3b8',
             padding: '6px 8px', borderRadius: 8, cursor: 'pointer', background: 'transparent',
             fontFamily: "'Montserrat', sans-serif", flexShrink: 0,
           }}
@@ -562,7 +568,7 @@ export default function AudioPlayer({ audioUrl, audioStatus, title, contentId, s
           aria-label={sleepLabel(sleepOption)}
           title={sleepLabel(sleepOption)}
           style={{
-            fontSize: 11, fontWeight: 700,
+            fontSize: 13, fontWeight: 700,
             border: sleepOption !== null ? '1px solid var(--accent-gold, #EF9F27)' : '1px solid #475569',
             color: sleepOption !== null ? 'var(--accent-gold, #EF9F27)' : '#94a3b8',
             padding: '6px 8px', borderRadius: 8, cursor: 'pointer', background: 'transparent',

@@ -30,6 +30,8 @@ export default function ReaderKeyboardNav({
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      // Стрілку вже обробив плеєр (перемотка) — на іншу серію не йдемо.
+      if (e.defaultPrevented) return
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
 
       const el = document.activeElement as HTMLElement | null
@@ -40,7 +42,8 @@ export default function ReaderKeyboardNav({
           tag === 'TEXTAREA' ||
           tag === 'SELECT' ||
           el.isContentEditable ||
-          el.closest('[role="dialog"]')
+          el.closest('[role="dialog"]') ||
+          el.closest('[role="slider"]')
         ) {
           return
         }

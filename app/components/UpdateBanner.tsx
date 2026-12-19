@@ -45,7 +45,7 @@ export default function UpdateBanner() {
       <button
         onClick={handleUpdate}
         style={{
-          fontSize: 12, fontWeight: 700,
+          fontSize: 13, fontWeight: 700,
           background: 'var(--accent-gold)', color: '#081420',
           border: 'none', borderRadius: 8,
           padding: '7px 16px', cursor: 'pointer',

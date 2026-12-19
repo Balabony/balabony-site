@@ -97,7 +97,7 @@ export default function FairytalesSection({ initial }: { initial?: Fairytale[] }
 
               {/* Body */}
               <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.3 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.3 }}>
                   {t.author}
                 </div>
                 {/* Назва вже написана на брендовій обкладинці — двічі не повторюємо. */}
@@ -113,7 +113,7 @@ export default function FairytalesSection({ initial }: { initial?: Fairytale[] }
                   </div>
                 )}
                 <p style={{
-                  fontSize: 12,
+                  fontSize: 13,
                   color: '#7A90A8',
                   fontFamily: FONT,
                   lineHeight: 1.65,
@@ -124,7 +124,7 @@ export default function FairytalesSection({ initial }: { initial?: Fairytale[] }
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 5, marginTop: 8 }}>
                   {t.duration_minutes ? (
-                    <span style={{ fontSize: 11, color: GOLD, fontFamily: FONT }}>
+                    <span style={{ fontSize: 13, color: GOLD, fontFamily: FONT }}>
                       {t.duration_minutes} хв
                     </span>
                   ) : null}
@@ -133,7 +133,7 @@ export default function FairytalesSection({ initial }: { initial?: Fairytale[] }
                     display: 'inline-flex', alignItems: 'center', gap: 5,
                     background: GOLD, color: '#081420',
                     padding: '5px 12px', borderRadius: 20,
-                    fontSize: 11, fontWeight: 700, fontFamily: FONT,
+                    fontSize: 13, fontWeight: 700, fontFamily: FONT,
                     whiteSpace: 'nowrap',
                   }}>
                     Читати →

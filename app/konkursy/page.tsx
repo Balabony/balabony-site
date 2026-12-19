@@ -744,7 +744,7 @@ function Toc() {
           key={id}
           href={`#${id}`}
           style={{
-            fontSize: 12.5,
+            fontSize: 13,
             color: GOLD_SOFT,
             textDecoration: 'none',
             border: '1px solid rgba(239,159,39,0.35)',
@@ -910,7 +910,7 @@ function ShortContestCard({ c }: { c: ShortContest }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
         <span
           style={{
-            fontSize: 11, fontWeight: 800, letterSpacing: 1.6, textTransform: 'uppercase',
+            fontSize: 13, fontWeight: 800, letterSpacing: 1.6, textTransform: 'uppercase',
             color: A.badgeFilled ? '#0a1628' : A.line,
             background: A.badgeFilled ? A.line : 'rgba(239,159,39,0.12)',
             border: `1px solid ${A.badgeFilled ? A.line : A.edge}`,
@@ -945,7 +945,7 @@ function ShortContestCard({ c }: { c: ShortContest }) {
         }}
       >
         <div style={{
-          fontSize: 11, fontWeight: 800, letterSpacing: 1.5, textTransform: 'uppercase',
+          fontSize: 13, fontWeight: 800, letterSpacing: 1.5, textTransform: 'uppercase',
           color: A.prizeCream ? GOLD_DEEP : A.soft, marginBottom: 8,
         }}>
           Призи
@@ -1092,7 +1092,7 @@ function ContestPicker() {
   )
   const tag = (text: string, filled: boolean) => (
     <span style={{
-      display: 'inline-block', fontSize: 10.5, fontWeight: 800, letterSpacing: 1, textTransform: 'uppercase',
+      display: 'inline-block', fontSize: 13, fontWeight: 800, letterSpacing: 1, textTransform: 'uppercase',
       color: filled ? NAVY_DEEP : GOLD, background: filled ? GOLD : 'rgba(239,159,39,0.12)',
       border: `1px solid ${GOLD}`, borderRadius: 6, padding: '3px 8px', marginLeft: 10, verticalAlign: 'middle',
     }}>{text}</span>
@@ -1134,7 +1134,7 @@ function ContestPicker() {
             border: `2px solid ${GOLD}`, borderRadius: 16, padding: '20px 20px 18px', margin: '0 0 22px',
             boxShadow: '0 14px 34px rgba(239,159,39,0.20)',
           }}>
-            <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 800, letterSpacing: 1.4, textTransform: 'uppercase', color: NAVY_DEEP, background: GOLD, borderRadius: 6, padding: '4px 10px' }}>Для дітей · 1–11 клас</span>
+            <span style={{ display: 'inline-block', fontSize: 13, fontWeight: 800, letterSpacing: 1.4, textTransform: 'uppercase', color: NAVY_DEEP, background: GOLD, borderRadius: 6, padding: '4px 10px' }}>Для дітей · 1–11 клас</span>
             <div style={{ fontFamily: SERIF, fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 700, color: CREAM, margin: '12px 0 4px', lineHeight: 1.2 }}>
               Конкурс скоромовок {KIDS_CONTEST.title}
             </div>
@@ -1162,8 +1162,8 @@ function ContestPicker() {
               }}>
                 <Mark kind={t.mark} color={t.accent.line} />
                 <div style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 700, color: t.accent.title, margin: '8px 0 2px', lineHeight: 1.25 }}>{t.name}</div>
-                <div style={{ fontSize: 12.5, color: t.accent.quiet }}>{t.what}</div>
-                <div style={{ fontSize: 12.5, color: t.accent.quiet, marginTop: 8 }}>{acceptanceLabel(t.id).text}</div>
+                <div style={{ fontSize: 13, color: t.accent.quiet }}>{t.what}</div>
+                <div style={{ fontSize: 13, color: t.accent.quiet, marginTop: 8 }}>{acceptanceLabel(t.id).text}</div>
               </a>
             ))}
           </div>
@@ -1286,7 +1286,7 @@ export default function KonkursyPage() {
           <span
             style={{
               display: 'inline-block',
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: 800,
               letterSpacing: 2,
               textTransform: 'uppercase',
@@ -1342,7 +1342,7 @@ export default function KonkursyPage() {
                 }}
               >
                 <div style={{ fontFamily: SERIF, fontSize: 27, color: GOLD_SOFT, lineHeight: 1.1 }}>{n.value}</div>
-                <div style={{ fontSize: 12.5, color: MUTED, marginTop: 5 }}>{n.label}</div>
+                <div style={{ fontSize: 13, color: MUTED, marginTop: 5 }}>{n.label}</div>
               </div>
             ))}
           </div>
@@ -1403,7 +1403,7 @@ export default function KonkursyPage() {
             scrollMarginTop: 90,
           }}
         >
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, textTransform: 'uppercase', color: GOLD }}>
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, textTransform: 'uppercase', color: GOLD }}>
             Підсумки
           </div>
           <h2 id="pidsumky-title" style={{ fontFamily: SERIF, fontSize: 'clamp(24px, 4.5vw, 32px)', color: CREAM, margin: '8px 0 10px' }}>
@@ -1426,7 +1426,7 @@ export default function KonkursyPage() {
               >
                 <WinnerBadge place={a.place} size={52} />
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: GOLD_SOFT }}>
+                  <div style={{ fontSize: 13, letterSpacing: 1.2, textTransform: 'uppercase', color: GOLD_SOFT }}>
                     {PLACE_LABEL[a.place]}
                   </div>
                   <div style={{ fontFamily: SERIF, fontSize: 19, color: CREAM, lineHeight: 1.3 }}>
@@ -1466,7 +1466,7 @@ export default function KonkursyPage() {
                 padding: '14px 16px',
               }}
             >
-              <div style={{ fontSize: 10.5, letterSpacing: 1.4, textTransform: 'uppercase', color: GOLD }}>
+              <div style={{ fontSize: 13, letterSpacing: 1.4, textTransform: 'uppercase', color: GOLD }}>
                 {f.label}
               </div>
               <div style={{ fontSize: 15, color: CREAM, marginTop: 6, lineHeight: 1.45 }}>{f.value}</div>

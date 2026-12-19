@@ -41,7 +41,7 @@ const ROWS: Row[] = [
 ]
 
 const th: React.CSSProperties = {
-  textAlign: 'left', fontSize: 11.5, fontWeight: 800, letterSpacing: 0.6,
+  textAlign: 'left', fontSize: 13, fontWeight: 800, letterSpacing: 0.6,
   textTransform: 'uppercase', color: MUTED, padding: '8px 8px',
   borderBottom: '1px solid rgba(239,159,39,0.35)',
 }

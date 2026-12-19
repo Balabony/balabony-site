@@ -16,7 +16,7 @@ const FONT = "'Montserrat', Arial, sans-serif"
 
 const STYLES = `
 .ts-kicker {
-  display: inline-block; font-size: 10px; font-weight: 700; color: #ffffff;
+  display: inline-block; font-size: 13px; font-weight: 700; color: #ffffff;
   letter-spacing: 1.5px; text-transform: uppercase; line-height: 1;
   background: #1a3a6b; border: none;
   padding: 7px 14px; border-radius: 6px; margin-bottom: 12px;
@@ -37,7 +37,7 @@ const STYLES = `
   width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transition: transform 0.3s ease; display: block;
 }
 .ts-teaser {
-  font-size: 12.5px; line-height: 1.5; color: rgba(245,240,232,0.7); margin: 0;
+  font-size: 13px; line-height: 1.5; color: rgba(245,240,232,0.7); margin: 0;
   font-family: ${FONT}; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
   overflow: hidden; min-height: 57px;
 }
@@ -153,18 +153,18 @@ export default function TyshaSection(
                       className="ts-cover-img"
                     />
                   ) : (
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: 11, color: 'rgba(245,240,232,0.3)', fontFamily: FONT }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: 13, color: 'rgba(245,240,232,0.3)', fontFamily: FONT }}>
                       обкладинка серії
                     </div>
                   )}
-                  <div style={{ position: 'absolute', top: 8, right: 8, background: '#9b1b1e', color: '#fff', fontSize: 12, fontWeight: 800, padding: '3px 8px', borderRadius: 6, letterSpacing: 0.5, fontFamily: FONT, lineHeight: 1, boxShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>18+</div>
+                  <div style={{ position: 'absolute', top: 8, right: 8, background: '#9b1b1e', color: '#fff', fontSize: 13, fontWeight: 800, padding: '3px 8px', borderRadius: 6, letterSpacing: 0.5, fontFamily: FONT, lineHeight: 1, boxShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>18+</div>
                 </div>
               </div>
 
               <div className="ts-body" style={{ padding: '11px 12px 12px', flex: 1, display: 'flex', flexDirection: 'column', gap: 5 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: '#FFFFFF', fontFamily: FONT, letterSpacing: 0.3 }}>Назар Колодій</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#FFFFFF', fontFamily: FONT, letterSpacing: 0.3 }}>Назар Колодій</div>
                 {ep.number != null && (
-                  <div style={{ fontSize: 10.5, fontWeight: 700, color: AMBER, fontFamily: FONT, letterSpacing: 0.4, textTransform: 'uppercase' }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: AMBER, fontFamily: FONT, letterSpacing: 0.4, textTransform: 'uppercase' }}>
                     {ep.season != null ? `Сезон ${ep.season} · ` : ''}Серія {ep.number}
                   </div>
                 )}
@@ -173,19 +173,19 @@ export default function TyshaSection(
                 </div>
                 {ep.description && <p className="ts-teaser">{ep.description}</p>}
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 5, marginTop: 'auto' }}>
-                  <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>Військова драма</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>Військова драма</span>
                   {ep.duration_minutes && (
-                    <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>{ep.duration_minutes} хв</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>{ep.duration_minutes} хв</span>
                   )}
                   {ep.has_audio && (
-                    <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>аудіо</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>аудіо</span>
                   )}
                   <span style={{
                     marginLeft: 'auto',
                     display: 'inline-flex', alignItems: 'center', gap: 5,
                     background: GOLD, color: '#081420',
                     padding: '5px 12px', borderRadius: 20,
-                    fontSize: 11, fontWeight: 700, fontFamily: FONT,
+                    fontSize: 13, fontWeight: 700, fontFamily: FONT,
                     whiteSpace: 'nowrap',
                   }}>
                     Читати →

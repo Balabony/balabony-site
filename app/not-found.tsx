@@ -125,7 +125,7 @@ export default function NotFound() {
           borderTop: '0.5px solid rgba(255,255,255,0.08)',
         }}>
           <p style={{
-            fontSize: 12,
+            fontSize: 13,
             color: '#445566',
             margin: '0 0 12px',
             textTransform: 'uppercase',

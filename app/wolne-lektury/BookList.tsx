@@ -163,7 +163,7 @@ export default function BookList({ books }: { books: Book[] }) {
                 {b.hasAudio && (
                   <span
                     style={{
-                      fontSize: 12,
+                      fontSize: 13,
                       padding: '3px 10px',
                       borderRadius: 999,
                       background: 'rgba(181,212,244,0.15)',
@@ -197,7 +197,7 @@ export default function BookList({ books }: { books: Book[] }) {
                     <span
                       key={f}
                       style={{
-                        fontSize: 11,
+                        fontSize: 13,
                         letterSpacing: 0.5,
                         padding: '2px 8px',
                         borderRadius: 6,

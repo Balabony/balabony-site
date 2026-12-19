@@ -347,7 +347,7 @@ function Board({
       >
         {title}
       </h2>
-      <p style={{ fontFamily: FONT, fontSize: 12, color: '#94a3b8', margin: '0 0 14px' }}>
+      <p style={{ fontFamily: FONT, fontSize: 13, color: '#94a3b8', margin: '0 0 14px' }}>
         {note}
       </p>
 

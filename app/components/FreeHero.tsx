@@ -144,7 +144,7 @@ export default function FreeHero({
         </Link>
         <p
           style={{
-            fontSize: 11,
+            fontSize: 13,
             color: 'rgba(255,255,255,0.35)',
             margin: '14px 0 0',
             letterSpacing: '0.1em',
@@ -218,7 +218,7 @@ export default function FreeHero({
           color: #f0a500;
           padding: 8px 22px;
           border-radius: 100px;
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 700;
           letter-spacing: 0.12em;
           border: 1px solid #f0a500;

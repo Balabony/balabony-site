@@ -54,7 +54,7 @@ export default function StoryRecipe({ recipe }: { recipe: string | null | undefi
         color: '#dde6f0', fontFamily: "'Montserrat', sans-serif",
       }}
     >
-      <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, textTransform: 'uppercase', color: GOLD }}>
+      <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, textTransform: 'uppercase', color: GOLD }}>
         Рецепт до історії
       </div>
       <h2 id="story-recipe-title" style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 24, color: '#FFF8EE', margin: '8px 0 12px' }}>

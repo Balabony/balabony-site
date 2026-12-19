@@ -441,7 +441,7 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
           {/* Жанр. Умова обов'язкова: у частини творів поле порожнє, і бейдж
               малювався як безглуздий порожній кружечок над заголовком. */}
           {shortGenre(story.genre) && (
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--r-gold, #ef9f27)', background: `${GOLD}18`, border: `1px solid ${GOLD}44`, borderRadius: 20, padding: '3px 10px', textTransform: 'capitalize', fontFamily: FONT, letterSpacing: 0.4 }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--r-gold, #ef9f27)', background: `${GOLD}18`, border: `1px solid ${GOLD}44`, borderRadius: 20, padding: '3px 10px', textTransform: 'capitalize', fontFamily: FONT, letterSpacing: 0.4 }}>
               {shortGenre(story.genre)}
             </span>
           )}
@@ -456,7 +456,7 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
               <span
                 title={`Вікове обмеження ${vik}`}
                 aria-label={`Вікове обмеження ${vik}`}
-                style={{ display: 'inline-block', fontSize: 12, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '3px 10px', borderRadius: 20, margin: '0 0 10px' }}
+                style={{ display: 'inline-block', fontSize: 13, fontWeight: 800, color: '#fff', fontFamily: FONT, background: VIK_KOLIR[vik], padding: '3px 10px', borderRadius: 20, margin: '0 0 10px' }}
               >
                 {vik}
               </span>
@@ -502,62 +502,17 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
             конкретному читачеві була б невиконанна. Із тієї ж причини
             прочитання (йде авторові в статистику) і бали (йдуть у
             голосування) розведені: це два різні механізми. */}
+        {/* 19.12.2026, рішення Назара після аудиту: над текстом більше немає
+            блоку «Ви читаєте як гість» з кнопкою і словом «втрачаєте» — він
+            створював враження, що без реєстрації читати не можна (відгук
+            Віктора). Лишився один тихий рядок; заклик увійти стоїть після тексту. */}
         {!user && (
-          <div style={{
-            marginBottom: 28, padding: '13px 16px', borderRadius: 10,
-            background: 'rgba(239,159,39,0.09)',
-            border: '1px solid rgba(239,159,39,0.24)',
-            // Ліва золота смуга — головна підсвітка блока. Дешевша за яскраве
-            // тло: помітна краєм ока й не перетягує увагу з тексту історії,
-            // яка починається одразу під нею.
-            borderLeft: `3px solid ${GOLD}`,
-            fontFamily: FONT, fontSize: 13.5, lineHeight: 1.6, color: 'var(--on-dark-muted)',
+          <p style={{
+            margin: '0 0 24px', fontFamily: FONT, fontSize: 14, lineHeight: 1.6,
+            color: 'var(--on-dark-muted)',
           }}>
-            {/* Акцентів рівно чотири, і вони різної сили: статус (кремовий
-                жирний), дія (кнопка), зняття страху (світлий жирний), втрата
-                (золоте слово в згортці). Більше виділень означало б, що не
-                виділено нічого. */}
-            <div style={{ color: '#FFF8EE', fontWeight: 700, fontSize: 14 }}>
-              Ви читаєте як гість.
-            </div>
-
-            {/* Кнопка, а не посилання в рядку: це головна дія блока, і вона
-                має читатися як вказівка, а не як запрошення. Темний текст на
-                суцільному золотому — найвищий контраст, який тут можливий. */}
-            <a
-              href={`/login?next=${encodeURIComponent(`/stories/${id}`)}`}
-              style={{
-                display: 'inline-block', marginTop: 10,
-                background: GOLD, color: '#0a1628',
-                fontWeight: 800, fontSize: 13.5, fontFamily: FONT,
-                padding: '9px 18px', borderRadius: 10, textDecoration: 'none',
-              }}
-            >
-              Увійдіть через Google за один клік
-            </a>
-
-            <div style={{ marginTop: 9, color: '#c8d4e8', fontWeight: 600 }}>
-              Безкоштовно, без передплат і прив’язки карти.
-            </div>
-
-            <details style={{ marginTop: 10 }}>
-              <summary style={{ cursor: 'pointer', color: '#c8d4e8', fontSize: 12.5, listStyle: 'revert' }}>
-                Що дає акаунт
-              </summary>
-              <p style={{ margin: '8px 0 0', fontSize: 12.5, lineHeight: 1.75 }}>
-                Без акаунта ви <b style={{ color: GOLD }}>втрачаєте</b> історію читання
-                й улюблених авторів, накопичувальні бали за читання, знижки та бонуси
-                платформи.
-              </p>
-              <p style={{ margin: '8px 0 0', fontSize: 12.5, lineHeight: 1.75 }}>
-                Зареєструйтеся — і ваше{' '}
-                <b style={{ color: '#FFF8EE' }}>прочитання зарахують улюбленому авторові</b>,
-                а балами ви{' '}
-                <a href="/cherga" style={{ color: GOLD }}>проголосуєте за озвучення</a>{' '}
-                його творів.
-              </p>
-            </details>
-          </div>
+            Читайте безкоштовно, реєстрація не потрібна.
+          </p>
         )}
 
         {/* Story body */}

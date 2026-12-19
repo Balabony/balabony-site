@@ -140,7 +140,7 @@ export default function SurveyPreviewSection() {
         }
         .survey-label {
           color: #EF9F27;
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 700;
           letter-spacing: 0.12em;
           font-family: 'Montserrat', sans-serif;
@@ -191,7 +191,7 @@ export default function SurveyPreviewSection() {
           display: block;
           margin-top: 0;
           color: #B5D4F4;
-          font-size: 12.5px;
+          font-size: 13px;
           font-family: 'Montserrat', sans-serif;
           margin-bottom: 22px;
         }

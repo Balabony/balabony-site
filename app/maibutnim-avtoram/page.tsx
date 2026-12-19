@@ -48,7 +48,7 @@ export default function MaibutnimAvtoramPage() {
         <Breadcrumbs items={[{ label: 'Майбутнім авторам і журналістам' }]} />
 
         <div style={{ marginBottom: 32 }}>
-          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: GOLD, fontFamily: FONT, marginBottom: 12 }}>Для студентів і молодих авторів</div>
+          <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: GOLD, fontFamily: FONT, marginBottom: 12 }}>Для студентів і молодих авторів</div>
           <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: 700, color: '#f5f0e8', margin: '0 0 14px', lineHeight: 1.2 }}>Майбутнім авторам і журналістам</h1>
           <p style={{ fontSize: 17, color: 'rgba(255,255,255,0.82)', lineHeight: 1.75, margin: 0 }}>
             Хочете писати для людей, а не «в шухляду»? Почніть з першої публікації на Balabony або пройдіть практику в редакції літературних газет «Життя», «Життя. Історії» та «Життєві історії», які читають по всій Україні.

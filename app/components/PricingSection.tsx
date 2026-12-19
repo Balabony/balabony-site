@@ -357,7 +357,7 @@ function PaymentModal({ pkg, onClose }: PaymentModalProps) {
                   }}
                 />
                 <span style={{
-                  fontSize: 12,
+                  fontSize: 13,
                   color: 'var(--muted, #64748b)',
                   lineHeight: 1.5,
                 }}>
@@ -405,7 +405,7 @@ function PaymentModal({ pkg, onClose }: PaymentModalProps) {
                   Купуй зараз — плати частинами
                 </div>
                 <div style={{
-                  fontSize: 12,
+                  fontSize: 13,
                   color: 'var(--muted, #64748b)',
                   marginBottom: 14,
                   lineHeight: 1.5,
@@ -418,7 +418,7 @@ function PaymentModal({ pkg, onClose }: PaymentModalProps) {
                   borderRadius: 10,
                   padding: '10px 14px',
                   marginBottom: 14,
-                  fontSize: 11,
+                  fontSize: 13,
                   color: '#92400e',
                   lineHeight: 1.5,
                 }}>
@@ -451,7 +451,7 @@ function PaymentModal({ pkg, onClose }: PaymentModalProps) {
                     <div style={{ fontSize: 13, fontWeight: 700, color: '#1B4F9B' }}>
                       {installmentLoading === 'privat' ? 'Перенаправлення...' : 'Оплата частинами'}
                     </div>
-                    <div style={{ fontSize: 11, color: '#64748b' }}>
+                    <div style={{ fontSize: 13, color: '#64748b' }}>
                       ПриватБанк · {pkg.tier.includes('Сімейний') ? 'від 232 ₴/міс' : 'від 148 ₴/міс'}
                     </div>
                   </div>
@@ -483,7 +483,7 @@ function PaymentModal({ pkg, onClose }: PaymentModalProps) {
                     <div style={{ fontSize: 13, fontWeight: 700, color: '#007A3D' }}>
                       {installmentLoading === 'oschadbank' ? 'Перенаправлення...' : 'Ощад-Розстрочка'}
                     </div>
-                    <div style={{ fontSize: 11, color: '#64748b' }}>
+                    <div style={{ fontSize: 13, color: '#64748b' }}>
                       Ощадбанк · {pkg.tier.includes('Сімейний') ? 'від 232 ₴/міс' : 'від 148 ₴/міс'}
                     </div>
                   </div>
@@ -761,7 +761,7 @@ export default function PricingSection({ variant = 'full' }: { variant?: Pricing
             </span>
             <span style={{
               display: 'inline-block',
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 700,
               color: '#a05f00',
               marginTop: 9,
@@ -827,7 +827,7 @@ export default function PricingSection({ variant = 'full' }: { variant?: Pricing
         {/* РАЗОВА ОПЛАТА — плоска картка, 9₴ поштучно */}
         <div style={{ maxWidth: 720, margin: '0 auto 26px', fontFamily: "'Montserrat', Arial, sans-serif" }}>
           <div style={{
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 600,
             color: 'rgba(255,255,255,0.6)',
             textTransform: 'uppercase',
@@ -1228,7 +1228,7 @@ function OrgCard({
       <span
         style={{
           position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)',
-          background: accent, color: '#0a1628', fontSize: 11, fontWeight: 800,
+          background: accent, color: '#0a1628', fontSize: 13, fontWeight: 800,
           letterSpacing: '0.04em', textTransform: 'uppercase',
           padding: '5px 14px', borderRadius: 999, whiteSpace: 'nowrap',
         }}
@@ -1240,7 +1240,7 @@ function OrgCard({
         {social ? 'Соціальна ціна' : `${seats} місць · ${perPerson.replace(' на рік', '')}`}
       </span>
 
-      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: accent, marginBottom: 10 }}>
+      <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: accent, marginBottom: 10 }}>
         {title}
       </div>
 
@@ -1281,7 +1281,7 @@ function OrgCard({
       >
         Залишити заявку →
       </a>
-      <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', textAlign: 'center', marginTop: 9 }}>
+      <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', textAlign: 'center', marginTop: 9 }}>
         Рахунок надішлемо на пошту
       </div>
     </div>
@@ -1552,7 +1552,7 @@ const styles = `
   }
   .bb-pricing-diya-tag {
     display: inline-flex;
-    font-size: 12px;
+    font-size: 13px;
     background: linear-gradient(135deg, #FFB347, #FAC775);
     color: #0a1a33 !important;
     padding: 3px 9px;
@@ -1572,7 +1572,7 @@ const styles = `
     white-space: nowrap;
   }
   .bb-pricing-util-period {
-    font-size: 11px;
+    font-size: 13px;
     color: #B5D4F4;
     font-weight: 500;
     margin-top: 3px;
@@ -1640,7 +1640,7 @@ const styles = `
     transform: translateX(-50%);
     background: linear-gradient(135deg, #EF9F27, #FAC775);
     color: #0E1A2B !important;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: 1.5px;
     padding: 6px 14px;
@@ -1717,7 +1717,7 @@ const styles = `
   .bb-pricing-perk-ad::before {
     content: "\\25B6" !important;
     color: #E24B4A !important;
-    font-size: 12px !important;
+    font-size: 13px !important;
     margin-top: 2px;
   }
 
@@ -1915,7 +1915,7 @@ const styles = `
     white-space: nowrap;
   }
   .bb-pricing-thanks-note {
-    font-size: 12px;
+    font-size: 13px;
     color: rgba(255,255,255,0.62);
   }
   .bb-pricing-thanks-foot {
@@ -1957,7 +1957,7 @@ const styles = `
     max-width: 540px;
   }
   .bb-pricing-gift-section-label {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
     color: #FFB347;
     letter-spacing: 1.5px;
@@ -1992,7 +1992,7 @@ const styles = `
   }
   .bb-pricing-gift-opt:active { transform: translateY(0) scale(1); }
   .bb-pricing-gift-opt-period {
-    font-size: 12px;
+    font-size: 13px;
     color: #FFB347;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -2007,7 +2007,7 @@ const styles = `
     line-height: 1;
   }
   .bb-pricing-gift-opt-save {
-    font-size: 11px;
+    font-size: 13px;
     color: #FFB347;
     font-weight: 600;
     min-height: 14px;
@@ -2036,7 +2036,7 @@ const styles = `
   .bb-pricing-gift-family:active { transform: translateY(0) scale(0.99); }
   .bb-pricing-gift-family-info { display: flex; flex-direction: column; }
   .bb-pricing-gift-family-period {
-    font-size: 12px;
+    font-size: 13px;
     color: #FFB347;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -2050,7 +2050,7 @@ const styles = `
     line-height: 1;
   }
   .bb-pricing-gift-family-save {
-    font-size: 11px;
+    font-size: 13px;
     color: #FFB347;
     font-weight: 600;
   }
@@ -2086,12 +2086,12 @@ const styles = `
     .bb-pricing-wrap { padding: 30px 14px 24px; }
     .bb-pricing-title { font-size: 22px; }
     .bb-pricing-subtitle { font-size: 13px; }
-    .bb-pricing-eyebrow { font-size: 11px; letter-spacing: 2.5px; }
+    .bb-pricing-eyebrow { font-size: 13px; letter-spacing: 2.5px; }
 
     .bb-pricing-util-row { grid-template-columns: 1fr; }
     .bb-pricing-util-name { font-size: 13px; }
-    .bb-pricing-util-sub { font-size: 12px; }
-    .bb-pricing-diya-tag { font-size: 10px; }
+    .bb-pricing-util-sub { font-size: 13px; }
+    .bb-pricing-diya-tag { font-size: 13px; }
     .bb-pricing-util-price { font-size: 20px; }
 
     .bb-pricing-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -2101,19 +2101,19 @@ const styles = `
     .bb-pricing-perks li { font-size: 13px; }
 
     .bb-pricing-installments { padding: 10px; }
-    .bb-pricing-installments-title { font-size: 11px; }
-    .bb-pricing-installments-sub { font-size: 12px; }
-    .bb-pricing-bank-btn { font-size: 12px; padding: 9px 6px; }
+    .bb-pricing-installments-title { font-size: 13px; }
+    .bb-pricing-installments-sub { font-size: 13px; }
+    .bb-pricing-bank-btn { font-size: 13px; padding: 9px 6px; }
 
     .bb-pricing-cta { padding: 12px; font-size: 14px; }
-    .bb-pricing-cancel { font-size: 12px; }
+    .bb-pricing-cancel { font-size: 13px; }
 
     .bb-pricing-gift { padding: 20px 14px; }
     .bb-pricing-gift-title { font-size: 18px; }
     .bb-pricing-thanks-title { font-size: 18px; }
     .bb-pricing-thanks { padding: 20px 16px; }
     .bb-pricing-thanks-name { font-size: 14px; }
-    .bb-pricing-gift-text { font-size: 12.5px; }
+    .bb-pricing-gift-text { font-size: 13px; }
     .bb-pricing-gift-options { grid-template-columns: 1fr 1fr; }
     .bb-pricing-gift-opt-price { font-size: 19px; }
     .bb-pricing-gift-family-price { font-size: 20px; }
@@ -2175,7 +2175,7 @@ const styles = `
   .bb-pricing-cta-diia:active { transform: translateY(0) scale(0.98); }
   .bb-pricing-diia-soon {
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
     color: rgba(181,212,244,0.65);
     margin-bottom: 4px;
     font-family: 'Montserrat', Arial, sans-serif;

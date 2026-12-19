@@ -281,7 +281,7 @@ export default function DiiaValidationModal({
                 >
                   <span>{opt.label}</span>
                   {opt.soon && (
-                    <span style={{ fontSize: 11, fontWeight: 700, color: '#ef9f27', flexShrink: 0 }}>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: '#ef9f27', flexShrink: 0 }}>
                       незабаром
                     </span>
                   )}
@@ -386,7 +386,7 @@ export default function DiiaValidationModal({
                 boxSizing: 'border-box',
               }}
             />
-            <div style={{ fontSize: 12, color: '#64748b', marginBottom: 16 }}>
+            <div style={{ fontSize: 13, color: '#64748b', marginBottom: 16 }}>
               {barcode.length}/13
             </div>
 

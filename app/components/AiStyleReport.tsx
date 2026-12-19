@@ -70,7 +70,7 @@ export default function AiStyleReport({ check }: { check: StyleCheck }) {
         <div style={{ height: 8, background: C.deep, borderRadius: 4, overflow: 'hidden', marginBottom: 6 }}>
           <div style={{ width: `${idx}%`, height: 8, background: bandColor }} />
         </div>
-        <p style={{ fontSize: 12, color: C.muted, margin: '0 0 12px' }}>
+        <p style={{ fontSize: 13, color: C.muted, margin: '0 0 12px' }}>
           0–30 низька · 31–55 помірна · 56–75 значна · 76–100 дуже значна. Це не ймовірність і не відсоток тексту, написаного ШІ,
           а зведений показник виразності 10 ознак (сума балів ÷ 120 × 100).
         </p>
@@ -80,7 +80,7 @@ export default function AiStyleReport({ check }: { check: StyleCheck }) {
           <strong>Редакційна порада:</strong>{' '}
           <span style={{ color: recColor(r.recommendation), fontWeight: 700 }}>{r.recommendation}</span> — {r.recommendation_reason}
         </p>
-        <p style={{ margin: 0, fontSize: 12.5, color: C.muted, fontStyle: 'italic' }}>
+        <p style={{ margin: 0, fontSize: 13, color: C.muted, fontStyle: 'italic' }}>
           Це не є доказом того, що текст створено ШІ. Для встановлення авторства потрібні додаткові матеріали: попередні тексти
           автора, чернетки, історія редагування або порівняльний стилометричний аналіз.
         </p>
@@ -124,7 +124,7 @@ export default function AiStyleReport({ check }: { check: StyleCheck }) {
                 <ul style={{ margin: '4px 0 0', paddingLeft: 20 }}>{ty.segmentSwitches.map((x, i) => <li key={i}>{x}</li>)}</ul>
               </div>
             )}
-            <p style={{ margin: '8px 0 0', fontSize: 12, color: C.muted }}>
+            <p style={{ margin: '8px 0 0', fontSize: 13, color: C.muted }}>
               Часте довге тире для української — норма, не ознака ШІ. Інформативні змішування стилів і їх зміна між частинами тексту: це може означати частини різного походження.
             </p>
           </div>
@@ -171,7 +171,7 @@ export default function AiStyleReport({ check }: { check: StyleCheck }) {
           {r.unverified_quotes.map((q, i) => <div key={i} style={{ color: C.muted }}>«{q}»</div>)}
         </div>
       )}
-      <p style={{ color: C.muted, fontSize: 12 }}>Перевірка #{check.id} · {check.words} слів · {new Date(check.created_at).toLocaleString('uk-UA')}</p>
+      <p style={{ color: C.muted, fontSize: 13 }}>Перевірка #{check.id} · {check.words} слів · {new Date(check.created_at).toLocaleString('uk-UA')}</p>
     </div>
   )
 }

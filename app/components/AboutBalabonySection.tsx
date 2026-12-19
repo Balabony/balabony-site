@@ -466,7 +466,7 @@ export default function AboutBalabonySection() {
         }
 
         .beneficiary-subtitle {
-          font-size: 12px;
+          font-size: 13px;
           color: #B5D4F4;
           margin: 0;
           line-height: 1.4;

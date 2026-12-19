@@ -209,7 +209,7 @@ export default function BonusSection() {
           flex-shrink: 0;
         }
         .bn-eyebrow {
-          font-size: 10px;
+          font-size: 13px;
           font-weight: 700;
           color: ${GOLD};
           letter-spacing: 2px;
@@ -242,7 +242,7 @@ export default function BonusSection() {
           gap: 16px;
         }
         .bn-balance-label {
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 700;
           color: rgba(14,26,43,0.7);
           letter-spacing: 1.5px;
@@ -280,7 +280,7 @@ export default function BonusSection() {
           margin-top: 14px;
           padding-top: 14px;
           border-top: 1px solid rgba(14,26,43,0.15);
-          font-size: 12px;
+          font-size: 13px;
           color: rgba(14,26,43,0.75);
           line-height: 1.5;
           font-family: ${FONT};
@@ -341,14 +341,14 @@ export default function BonusSection() {
           border: 1px solid rgba(239,159,39,0.4);
           border-radius: 14px;
           padding: 2px 9px;
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 800;
           letter-spacing: 0.5px;
           font-family: ${FONT};
           flex-shrink: 0;
         }
         .bn-quest-desc {
-          font-size: 12px;
+          font-size: 13px;
           color: #B5D4F4;
           line-height: 1.45;
           font-family: ${FONT};
@@ -363,7 +363,7 @@ export default function BonusSection() {
           margin: 0 auto;
         }
         .bn-invite-label {
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 700;
           color: #B5D4F4;
           letter-spacing: 1.5px;

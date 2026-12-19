@@ -353,7 +353,7 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div style={{ marginBottom: 36 }}>
-          <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--r-gold, #ef9f27)', background: `${GOLD}18`, border: `1px solid ${GOLD}44`, borderRadius: 20, padding: '3px 10px', textTransform: 'capitalize', fontFamily: FONT, letterSpacing: 0.4 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--r-gold, #ef9f27)', background: `${GOLD}18`, border: `1px solid ${GOLD}44`, borderRadius: 20, padding: '3px 10px', textTransform: 'capitalize', fontFamily: FONT, letterSpacing: 0.4 }}>
             Сезон {episode.season_number} · Серія {episode.episode_number}
           </span>
           <h1 style={{ fontSize: 'clamp(22px, 5.5vw, 28px)', fontWeight: 800, color: '#f5f0e8', lineHeight: 1.25, margin: '14px 0 10px', fontFamily: FONT, textWrap: 'balance' }}>
@@ -385,7 +385,7 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
             borderLeft: `3px solid ${GOLD}`,
           }}>
             <div style={{
-              fontSize: 11, fontWeight: 700, color: GOLD, textTransform: 'uppercase',
+              fontSize: 13, fontWeight: 700, color: GOLD, textTransform: 'uppercase',
               letterSpacing: 0.6, marginBottom: 8, fontFamily: FONT,
             }}>
               Що було раніше

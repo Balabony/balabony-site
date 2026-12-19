@@ -198,7 +198,7 @@ export default function AuthorApplyForm() {
       {AUTHOR_QUESTIONS.map((q, i) => (
         <div key={q.id}>
           <label style={label} htmlFor={`aa-${q.id}`}>{i + 1}. {q.label}{q.required ? ' *' : ''}</label>
-          {q.hint && <p style={{ fontSize: 12.5, color: C.muted, margin: '-2px 0 6px' }}>{q.hint}</p>}
+          {q.hint && <p style={{ fontSize: 13, color: C.muted, margin: '-2px 0 6px' }}>{q.hint}</p>}
           <textarea id={`aa-${q.id}`} maxLength={q.max} value={answers[q.id] ?? ''}
             onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value }))}
             style={{ ...field, minHeight: q.max > 1000 ? 120 : 70, resize: 'vertical' }} />

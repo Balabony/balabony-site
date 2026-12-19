@@ -94,7 +94,7 @@ export default function StoryEmailCapture({
       }}
     >
       {compact ? (
-        <p style={{ fontSize: 12.5, color: '#c8d4e8', lineHeight: 1.6, margin: '0 0 9px' }}>
+        <p style={{ fontSize: 13, color: '#c8d4e8', lineHeight: 1.6, margin: '0 0 9px' }}>
           Не хочете акаунт? Лишіть пошту — надішлемо, щойно вийде нове.
         </p>
       ) : (
@@ -190,7 +190,7 @@ export default function StoryEmailCapture({
             aria-hidden="true"
           />
 
-          <p style={{ fontSize: 11, color: '#c9d6e5', lineHeight: 1.5, margin: compact ? '8px 0 0' : '10px 0 0' }}>
+          <p style={{ fontSize: 13, color: '#c9d6e5', lineHeight: 1.5, margin: compact ? '8px 0 0' : '10px 0 0' }}>
             Натискаючи «Надсилайте», ви погоджуєтеся отримувати листи про нові твори.
           </p>
 

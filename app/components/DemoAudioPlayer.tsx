@@ -253,7 +253,7 @@ export default function DemoAudioPlayer({ src, badge, caption, title = 'Ауді
         {badge && (
           <span style={{
             flexShrink: 0, whiteSpace: 'nowrap',
-            fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
+            fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
             color: '#0E1A2B', background: GOLD, padding: '5px 12px', borderRadius: 8,
           }}>
             {badge}

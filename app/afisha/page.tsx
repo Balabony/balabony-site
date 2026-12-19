@@ -46,7 +46,7 @@ export default async function AfishaPage() {
     <div aria-hidden style={{ flex: '0 0 84px', textAlign: 'center', background: 'linear-gradient(160deg,#ef9f27,#c97a0c)', color: '#1a1206', borderRadius: 14, padding: '10px 6px', alignSelf: 'flex-start' }}>
       <div style={{ fontSize: 34, fontWeight: 800, lineHeight: 1 }}>{d}</div>
       <div style={{ fontSize: 13, fontWeight: 700, marginTop: 4 }}>{MONTHS[m - 1]}</div>
-      <div style={{ fontSize: 12, opacity: .8 }}>{DAYS[w]}</div>
+      <div style={{ fontSize: 13, opacity: .8 }}>{DAYS[w]}</div>
       {time && <div style={{ fontSize: 13, fontWeight: 800, marginTop: 6, background: '#1a1206', color: '#ffd98a', borderRadius: 8, padding: '2px 0' }}>{time}</div>}
     </div>) }
   return (
@@ -56,7 +56,7 @@ export default async function AfishaPage() {
         <div style={{ maxWidth: 980, margin: '0 auto' }}>
           <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 28, alignItems: 'center', marginBottom: 36 }}>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: GOLD, textTransform: 'uppercase', marginBottom: 12 }}>Балабони · Культура для всіх</div>
+              <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 2, color: GOLD, textTransform: 'uppercase', marginBottom: 12 }}>Балабони · Культура для всіх</div>
               <h1 style={{ fontSize: 'clamp(30px,4.5vw,44px)', fontWeight: 800, color: CREAM, lineHeight: 1.12, margin: '0 0 14px' }}>Афіша без барʼєрів</h1>
               <p style={{ fontSize: 17, lineHeight: 1.65, color: '#dbe4f0', margin: '0 0 18px' }}>Вистави, кіно, концерти й читання, куди можуть прийти всі. Збираємо лише ті події, де організатор сам оголосив формат доступності. По всій Україні.</p>
               <ul aria-label="Формати доступності" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>

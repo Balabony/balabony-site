@@ -126,7 +126,7 @@ export default function GamesPage() {
         </div>
         {USEFUL.map((g) => <GameCard key={g.href} game={g} evidence={false} />)}
 
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', marginTop: 22, lineHeight: 1.5 }}>
+        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', marginTop: 22, lineHeight: 1.5 }}>
           Матеріал має інформаційний характер і не є медичною консультацією. За потреби звертайтеся до лікаря.
         </p>
       </div>

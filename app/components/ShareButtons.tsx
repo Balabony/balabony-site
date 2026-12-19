@@ -160,7 +160,7 @@ export default function ShareButtons({ url, title, storyId, season, compact = fa
         }
         .share-label {
           flex-basis: 100%;
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 600;
           letter-spacing: 1.2px;
           color: rgba(239, 159, 39, 0.85);
@@ -205,7 +205,7 @@ export default function ShareButtons({ url, title, storyId, season, compact = fa
         }
         .share-row-compact .share-label {
           flex-basis: auto;
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 500;
           letter-spacing: 0;
           text-transform: none;

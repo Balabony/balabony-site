@@ -18,7 +18,7 @@ export default function PravopysBanner() {
   return (
     <section aria-labelledby="pravopys-anons" style={{ maxWidth: 1100, margin: '0 auto', padding: '8px 20px 4px' }}>
       <div style={{ border: '1px solid rgba(239,159,39,0.45)', borderRadius: 14, background: NAVY_CARD, padding: '18px 20px' }}>
-        <div style={{ fontFamily: FONT, fontSize: 11, fontWeight: 700, letterSpacing: 1.2, color: GOLD, marginBottom: 4 }}>НОВЕ · ПРАВОПИС</div>
+        <div style={{ fontFamily: FONT, fontSize: 13, fontWeight: 700, letterSpacing: 1.2, color: GOLD, marginBottom: 4 }}>НОВЕ · ПРАВОПИС</div>
         <h2 id="pravopys-anons" style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 500, color: CREAM, margin: '0 0 8px' }}>
           Правопис української мови 2026: абетка, правила й тести
         </h2>

@@ -100,7 +100,7 @@ export default function JoinPage() {
         </button>
       )}
 
-      <p style={{ fontSize: 12, color: MUTED, marginTop: 22, lineHeight: 1.6 }}>
+      <p style={{ fontSize: 13, color: MUTED, marginTop: 22, lineHeight: 1.6 }}>
         Увійти треба саме тією поштою, на яку прийшов лист.
       </p>
     </main>

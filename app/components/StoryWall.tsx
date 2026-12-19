@@ -186,7 +186,7 @@ export default function StoryWall({ slug }: { slug: string }) {
         >
           Увійти через Google за один клік
         </a>
-        <div style={{ marginTop: 10, fontSize: 12.5 }}>
+        <div style={{ marginTop: 10, fontSize: 13 }}>
           Ваші прочитання зараховуватимуться авторам, а місце в тексті
           збережеться на всіх пристроях.
         </div>

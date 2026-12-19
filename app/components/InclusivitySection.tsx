@@ -136,7 +136,7 @@ export default function InclusivitySection() {
           animation: incHeartBeat 1.6s ease-in-out infinite;
         }
         .inc-eyebrow {
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 700;
           color: ${GOLD};
           letter-spacing: 2px;

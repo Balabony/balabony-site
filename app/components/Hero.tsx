@@ -39,7 +39,7 @@ export default function Hero() {
                     aria-hidden="true"
                     style={{
                       color: 'rgba(239,159,39,0.4)',
-                      fontSize: 12,
+                      fontSize: 13,
                     }}
                   >
                     ·
@@ -50,7 +50,7 @@ export default function Hero() {
                   style={{
                     color: '#EF9F27',
                     fontWeight: 700,
-                    fontSize: 12,
+                    fontSize: 13,
                     textDecoration: 'none',
                     fontFamily: "'Montserrat', sans-serif",
                     letterSpacing: 1,

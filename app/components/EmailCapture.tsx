@@ -134,7 +134,7 @@ export default function EmailCapture() {
                 onChange={e => { setConsent(e.target.checked); if (status === 'error') setStatus('idle') }}
                 style={{ marginTop: 3, accentColor: GOLD, width: 16, height: 16, flexShrink: 0 }}
               />
-              <span style={{ fontSize: 12, color: '#8aa3c0', lineHeight: 1.5 }}>
+              <span style={{ fontSize: 13, color: '#8aa3c0', lineHeight: 1.5 }}>
                 Погоджуюся отримувати листи від Балабонів. Відписатися можна будь-коли.
               </span>
             </label>

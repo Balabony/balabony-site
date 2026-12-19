@@ -4,7 +4,7 @@
 
 const headingStyle: React.CSSProperties = {
   color: "var(--accent-gold)",
-  fontSize: 12,
+  fontSize: 13,
   fontWeight: 700,
   textTransform: "uppercase",
   letterSpacing: "0.8px",

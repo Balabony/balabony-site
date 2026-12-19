@@ -141,7 +141,7 @@ export default function BottomBar() {
                 }}
               />
               <span style={{ color: CREAM, display: 'flex' }}>{tab.icon}</span>
-              <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: 0.2, color: CREAM }}>
+              <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 0.2, color: CREAM }}>
                 {tab.label}
               </span>
             </a>

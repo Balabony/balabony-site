@@ -76,7 +76,7 @@ export default function AuthMenu() {
   if (loading) return null
 
   const base = {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: 700,
     padding: '8px 12px',
     minHeight: 28,
@@ -108,7 +108,9 @@ export default function AuthMenu() {
     <a
       href="/login"
       title="Увійти на Балабони"
-      style={{ ...base, background: 'transparent', color: 'var(--accent-gold)' }}
+      // 19.12.2026: золотий текст на білій шапці мав контраст 2,2:1 і майже
+      // не читався. Суцільна золота кнопка з темним текстом — понад 7:1.
+      style={{ ...base, background: 'var(--accent-gold)', color: '#1a1f2e' }}
     >
       Увійти
     </a>
