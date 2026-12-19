@@ -110,6 +110,10 @@ export function cleanText(s: string): string {
     .replace(/\u00a0/g, ' ')
     .replace(/[A-Za-zА-ЩЬЮЯЄІЇҐа-щьюяєіїґ’'-]+/g, w =>
       /[А-ЩЬЮЯЄІЇҐа-щьюяєіїґ]/.test(w) ? w.replace(/I/g, 'І').replace(/i/g, 'і') : w)
+    // Рядок-посилання на рубрику «Долі», який з 19.12.2026 стоїть у кінці
+    // газетних історій на Storriss. На Балабони він не потрібен.
+    .replace(/\n?[ \t]*Ще більше справжніх історій\s*[—–-]\s*у рубриці «Долі»\.?[ \t]*(?=\n|$)/g, '')
+    .trimEnd()
 }
 
 function titleCaseName(s: string): string {
