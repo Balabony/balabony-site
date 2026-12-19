@@ -139,7 +139,7 @@ export default function ChannelsSection() {
         }
         .ch-label {
           color: ${GOLD};
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 700;
           letter-spacing: 2px;
           margin-bottom: 10px;
@@ -202,7 +202,7 @@ export default function ChannelsSection() {
         }
         .ch-handle {
           color: #DCE5F0;
-          font-size: 12px;
+          font-size: 13px;
           opacity: 0.8;
           white-space: nowrap;
           overflow: hidden;

@@ -74,7 +74,7 @@ export default function DescriptionSuggest({ contentId, onPick }: Props) {
 
       {variants.length > 0 && (
         <div style={{ marginTop: 10 }}>
-          <div style={{ fontSize: 12.5, color: MUTED, marginBottom: 8 }}>
+          <div style={{ fontSize: 13, color: MUTED, marginBottom: 8 }}>
             Оберіть варіант — його можна буде дописати або замінити своїм.
           </div>
           {variants.map((v, i) => (
@@ -99,7 +99,7 @@ export default function DescriptionSuggest({ contentId, onPick }: Props) {
               }}
             >
               {v}
-              <span style={{ display: 'block', marginTop: 5, fontSize: 11.5, color: MUTED }}>
+              <span style={{ display: 'block', marginTop: 5, fontSize: 13, color: MUTED }}>
                 {v.length} символів
               </span>
             </button>

@@ -114,7 +114,7 @@ export default async function AllContestsAfisha(
       <div className="a-wrap">
       <div className="a-sheet">
 
-        <div style={{ fontSize: 12.5, fontWeight: 800, letterSpacing: 3, textTransform: 'uppercase' }}>
+        <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 3, textTransform: 'uppercase' }}>
           Balabony · літературні конкурси
         </div>
 
@@ -162,7 +162,7 @@ export default async function AllContestsAfisha(
           </div>
         </div>
 
-        <div style={{ fontSize: 12.5, color: '#555', marginTop: 18, borderTop: '1px solid #ddd', paddingTop: 11 }}>
+        <div style={{ fontSize: 13, color: '#555', marginTop: 18, borderTop: '1px solid #ddd', paddingTop: 11 }}>
           Balabony — українська платформа історій. balabony.com
         </div>
 

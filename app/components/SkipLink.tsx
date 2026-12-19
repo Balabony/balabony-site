@@ -14,7 +14,10 @@ export default function SkipLink() {
       onFocus={() => setShown(true)}
       onBlur={() => setShown(false)}
       onClick={(e) => {
-        const m = document.querySelector('main')
+        // На сторінках читання немає <main>: тоді ведемо до тексту або заголовка.
+        const m = (document.querySelector('main') ||
+          document.querySelector('article') ||
+          document.querySelector('h1')) as HTMLElement | null
         if (!m) return
         e.preventDefault()
         m.id = 'holovnyi-zmist'

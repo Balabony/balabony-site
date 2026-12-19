@@ -430,7 +430,7 @@ export default function FAQ({ limit, showAllLink, only }: { limit?: number; show
           color: var(--accent-gold);
           padding: 8px 22px;
           border-radius: 100px;
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 700;
           letter-spacing: 0.12em;
           border: 1px solid var(--accent-gold);

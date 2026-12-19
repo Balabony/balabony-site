@@ -118,11 +118,11 @@ export default async function DodatokPage({ params }: { params: Promise<{ id: st
   const published = works.filter(r => (r.content_status ?? '') === 'published').length
 
   const th: React.CSSProperties = {
-    textAlign: 'left', fontSize: 12, fontWeight: 700, color: BRAND.navy,
+    textAlign: 'left', fontSize: 13, fontWeight: 700, color: BRAND.navy,
     borderBottom: `2px solid ${BRAND.navy}`, padding: '8px 6px', verticalAlign: 'bottom',
   }
   const td: React.CSSProperties = {
-    fontSize: 12.5, color: BRAND.ink, borderBottom: `1px solid ${BRAND.line}`,
+    fontSize: 13, color: BRAND.ink, borderBottom: `1px solid ${BRAND.line}`,
     padding: '7px 6px', verticalAlign: 'top',
   }
 

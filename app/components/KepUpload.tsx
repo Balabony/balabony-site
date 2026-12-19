@@ -103,7 +103,7 @@ export default function KepUpload({ contractId, docUrl }: { contractId: string; 
 
   return (
     <div style={{ marginTop: 14, padding: '18px 18px 16px', borderRadius: 12, background: NAVY_DEEP, border: `1px solid ${GOLD}55`, fontFamily: FONT }}>
-      <div style={{ fontSize: 12, letterSpacing: 1.4, textTransform: 'uppercase', color: GOLD, fontWeight: 700, marginBottom: 12 }}>
+      <div style={{ fontSize: 13, letterSpacing: 1.4, textTransform: 'uppercase', color: GOLD, fontWeight: 700, marginBottom: 12 }}>
         Підписання кваліфікованим підписом
       </div>
 

@@ -166,7 +166,7 @@ export default function Footer() {
             Українські історії для всієї родини
           </p>
 
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Контакти
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
@@ -214,11 +214,11 @@ export default function Footer() {
             <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style={{ flexShrink: 0, color: 'var(--accent-gold)' }}><path d="M3 21V9Q12 2 21 9v12" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /><path d="M3 9q3 1 4.5-.5C7 13 7 17 8 21M21 9q-3 1-4.5-.5C17 13 17 17 16 21" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M10.3 14.6c-.8.9-.8 2.4 0 3.3M13.7 14.6c.8.9.8 2.4 0 3.3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /><circle cx="12" cy="16.2" r="1.1" fill="currentColor" /></svg>
             <span style={{ display: 'grid', gap: 2 }}>
               <span style={{ color: 'var(--accent-gold)', fontWeight: 800, fontSize: 14.5, fontFamily: "'Montserrat', sans-serif" }}>Афіша без барʼєрів</span>
-              <span style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12.5, lineHeight: 1.4 }}>Вистави й кіно з аудіодескрипцією, субтитрами, жестовою мовою</span>
+              <span style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, lineHeight: 1.4 }}>Вистави й кіно з аудіодескрипцією, субтитрами, жестовою мовою</span>
             </span>
           </a>
 
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 10, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 10, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Підтримати
           </h2>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -263,7 +263,7 @@ export default function Footer() {
 
         {/* ───── КОЛОНКА 2: ЧИТАТИ + ПЛАТФОРМИ + ДЛЯ АВТОРІВ ───── */}
         <div>
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Читати
           </h2>
           <ul style={{ listStyle: 'none', padding: 0, marginBottom: 14 }}>
@@ -283,7 +283,7 @@ export default function Footer() {
               підвалу. Виглядало як окремий поверх під усім іншим.
               Місце тут правильне й по суті: жанри — це продовження
               списку «Читати», а не сусід «Про нас». */}
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Жанри
           </h2>
           <ul style={{ listStyle: 'none', padding: 0, marginBottom: 14 }}>
@@ -296,7 +296,7 @@ export default function Footer() {
             ))}
           </ul>
 
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Платформи
           </h2>
           <ul style={{ listStyle: 'none', padding: 0, marginBottom: 14 }}>
@@ -311,7 +311,7 @@ export default function Footer() {
                 )}
                 {item.soon && (
                   <span style={{
-                    fontSize: 10, fontWeight: 700, letterSpacing: '0.3px',
+                    fontSize: 13, fontWeight: 700, letterSpacing: '0.3px',
                     padding: '2px 7px', borderRadius: 999,
                     background: 'rgba(239,159,39,0.15)',
                     color: 'var(--accent-gold)',
@@ -328,7 +328,7 @@ export default function Footer() {
                     текст, і читач не бачив ні що це готове, ні куди тиснути. */}
                 {item.badge && (
                   <a href={item.href ?? '/vstanovyty'} style={{
-                    fontSize: 10, fontWeight: 700, letterSpacing: '0.3px',
+                    fontSize: 13, fontWeight: 700, letterSpacing: '0.3px',
                     padding: '4px 9px', borderRadius: 999, minHeight: 24, display: 'inline-flex', alignItems: 'center',
                     background: 'var(--accent-gold)',
                     color: '#0a1628',
@@ -344,7 +344,7 @@ export default function Footer() {
             ))}
           </ul>
 
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 10, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 10, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Для авторів
           </h2>
           <a
@@ -360,7 +360,7 @@ export default function Footer() {
           >
             Стати автором →
           </a>
-          <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.55)', margin: '0 0 10px' }}>
+          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)', margin: '0 0 10px' }}>
             Запропонувати свою історію
           </p>
           <a
@@ -501,7 +501,7 @@ export default function Footer() {
 
         {/* ───── КОЛОНКА 4: ДОКУМЕНТИ + ПРО НАС + НАВІГАЦІЯ ───── */}
         <div>
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 8, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Документи
           </h2>
           <ul style={{ listStyle: 'none', padding: 0, marginBottom: 8 }}>
@@ -518,7 +518,7 @@ export default function Footer() {
             ))}
           </ul>
 
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 10, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 10, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Про нас
           </h2>
           <ul style={{ listStyle: 'none', padding: 0, marginBottom: 8 }}>
@@ -550,7 +550,7 @@ export default function Footer() {
             </li>
           </ul>
 
-          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 10, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <h2 style={{ color: 'var(--accent-gold)', marginBottom: 10, fontSize: 13, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             Розділи
           </h2>
           <ul style={{ listStyle: 'none', padding: 0 }}>
@@ -600,7 +600,7 @@ export default function Footer() {
           Balabony — українська літературна платформа: серіали, історії письменників і казки для читачів різного віку. Проєкт розвиває <span style={{ color: 'var(--accent-gold)', fontWeight: 600 }}>ЛОГО «Інститут громадянського суспільства»</span> (Львів, з 2005 року). Після запуску передплати ветерани, люди з інвалідністю та родини ВПО отримуватимуть повний доступ за 1 гривню на рік (статус підтверджуватиметься через «Дію» або за документом). Платформа побудована з урахуванням стандарту доступності WCAG 2.1 рівня AA. Десятки історій уже озвучено кількома голосами — слухайте на сторінці «Голоси».
         </p>
         <p style={{
-          fontSize: 12, lineHeight: 1.6, color: 'rgba(255,255,255,0.55)',
+          fontSize: 13, lineHeight: 1.6, color: 'rgba(255,255,255,0.55)',
           margin: 0, fontStyle: 'italic',
           fontFamily: "'Montserrat', sans-serif",
         }}>
@@ -619,7 +619,7 @@ export default function Footer() {
         display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px 20px',
       }}>
         <div style={{ fontFamily: "'Montserrat', sans-serif" }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '1.2px', color: '#FFD888', marginBottom: 4 }}>ОНЛАЙН-ГРА · 5–11 КЛАСИ</div>
+          <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '1.2px', color: '#FFD888', marginBottom: 4 }}>ОНЛАЙН-ГРА · 5–11 КЛАСИ</div>
           <div style={{ fontSize: 17, fontWeight: 700, color: '#FFFFFF', marginBottom: 2 }}>Моя Україна на мапі</div>
           <div style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.88)' }}>Запитання про історію, пам’ять і культуру міст України.</div>
         </div>
@@ -636,7 +636,7 @@ export default function Footer() {
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
       }}>
         <h2 style={{
-          color: 'var(--accent-gold)', fontSize: 11, fontWeight: 700,
+          color: 'var(--accent-gold)', fontSize: 13, fontWeight: 700,
           textTransform: 'uppercase', letterSpacing: '0.8px', margin: 0,
           fontFamily: "'Montserrat', sans-serif",
         }}>
@@ -688,10 +688,10 @@ export default function Footer() {
         <p style={{ marginBottom: 6 }}>
           © 2026 Balabony. Історії українською. Усі права захищено згідно із законодавством України.
         </p>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', margin: '3px 0 0 0' }}>
+        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', margin: '3px 0 0 0' }}>
           Торговельна марка: заявка №m202607908 до Укрпатенту.
         </p>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', margin: '3px 0 0 0' }}>
+        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', margin: '3px 0 0 0' }}>
           Авторське право: свідоцтво АП №147106 від 18.05.2026 (УКРНОІВІ).
         </p>
         {/* 09.11.2026: підпис студії-розробника — активне посилання на OLBO на всіх сторінках */}

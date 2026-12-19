@@ -372,7 +372,7 @@ export default function ChessPage() {
               {isTarget && !p && <div style={{ position: 'absolute', width: '32%', height: '32%', borderRadius: '50%', background: 'rgba(14,26,43,0.35)' }} />}
               {isTarget && p && <div style={{ position: 'absolute', inset: 0, border: '4px solid rgba(14,26,43,0.5)', borderRadius: 4 }} />}
               {/* координати: цифри лишаються в кутку клітинки, літери — окремим рядком під дошкою */}
-              {c === (flip ? 7 : 0) && <span style={{ position: 'absolute', top: 2, left: 3, fontSize: 11, lineHeight: 1, fontWeight: 700, pointerEvents: 'none', color: lightSq ? LBL_LIGHT : LBL_DARK }}>{8 - r}</span>}
+              {c === (flip ? 7 : 0) && <span style={{ position: 'absolute', top: 2, left: 3, fontSize: 13, lineHeight: 1, fontWeight: 700, pointerEvents: 'none', color: lightSq ? LBL_LIGHT : LBL_DARK }}>{8 - r}</span>}
             </div>
           );
         })}

@@ -18,7 +18,7 @@ const FONT = "'Montserrat', Arial, sans-serif"
 const STYLES = `
 .fs-kicker {
   display: inline-block;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   color: ${GOLD};
   letter-spacing: 2px;
@@ -79,7 +79,7 @@ const STYLES = `
   transition: color 0.2s ease;
 }
 .fs-teaser {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--on-dark-muted);
   font-family: ${FONT};
   line-height: 1.55;
@@ -244,13 +244,13 @@ export default function FreshStoriesGrid({
                     <CoverPlaceholder title={story.title} />
                   )}
                   {story.isAdult && (
-                    <div style={{ position: 'absolute', top: 8, right: 8, background: '#9b1b1e', color: '#fff', fontSize: 12, fontWeight: 800, padding: '3px 8px', borderRadius: 6, letterSpacing: 0.5, fontFamily: FONT, lineHeight: 1, boxShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>18+</div>
+                    <div style={{ position: 'absolute', top: 8, right: 8, background: '#9b1b1e', color: '#fff', fontSize: 13, fontWeight: 800, padding: '3px 8px', borderRadius: 6, letterSpacing: 0.5, fontFamily: FONT, lineHeight: 1, boxShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>18+</div>
                   )}
                 </div>
               </div>
 
               <div style={{ padding: '13px 13px 13px', flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.3 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: GOLD, fontFamily: FONT, letterSpacing: 0.3 }}>
                   {story.author}
                 </div>
                 {hasRealCover(story.coverUrl) && (
@@ -284,7 +284,7 @@ export default function FreshStoriesGrid({
                   return (
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 5, marginTop: 'auto' }}>
                       {displayTags.map(tag => (
-                        <span key={tag} style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
+                        <span key={tag} style={{ fontSize: 13, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
                           {tag}
                         </span>
                       ))}
@@ -299,7 +299,7 @@ export default function FreshStoriesGrid({
                         display: 'inline-flex', alignItems: 'center', gap: 5,
                         background: GOLD, color: '#081420',
                         padding: '5px 12px', borderRadius: 20,
-                        fontSize: 11, fontWeight: 700, fontFamily: FONT,
+                        fontSize: 13, fontWeight: 700, fontFamily: FONT,
                         whiteSpace: 'nowrap',
                       }}>
                         Читати →

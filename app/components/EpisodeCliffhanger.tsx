@@ -68,7 +68,7 @@ function CountBox({ value, label, fg }: { value: number; label: string; fg: stri
       }}>
         {String(value).padStart(2, '0')}
       </div>
-      <div style={{ fontSize: 10, fontWeight: 700, color: fg, opacity: 0.6, letterSpacing: 1, textTransform: 'uppercase', fontFamily: FONT, marginTop: 6 }}>
+      <div style={{ fontSize: 13, fontWeight: 700, color: fg, opacity: 0.6, letterSpacing: 1, textTransform: 'uppercase', fontFamily: FONT, marginTop: 6 }}>
         {label}
       </div>
     </div>
@@ -97,7 +97,7 @@ export default function EpisodeCliffhanger({ hook, next, allSeriesUrl = '/episod
     boxShadow: '0 6px 32px rgba(239,159,39,0.14)',
   }
   const kicker: React.CSSProperties = {
-    fontSize: 10, fontWeight: 700, color: GOLD, letterSpacing: 2.5,
+    fontSize: 13, fontWeight: 700, color: GOLD, letterSpacing: 2.5,
     textTransform: 'uppercase', fontFamily: FONT, marginBottom: 12,
   }
   const ctaPrimary: React.CSSProperties = {
@@ -173,7 +173,7 @@ export default function EpisodeCliffhanger({ hook, next, allSeriesUrl = '/episod
                 <span style={{
                   position: 'absolute', left: 12, bottom: 12,
                   background: 'rgba(8,20,32,0.82)', color: GOLD,
-                  fontSize: 12, fontWeight: 700, fontFamily: FONT,
+                  fontSize: 13, fontWeight: 700, fontFamily: FONT,
                   padding: '5px 11px', borderRadius: 9,
                   backdropFilter: 'blur(2px)', WebkitBackdropFilter: 'blur(2px)',
                 }}>
@@ -191,7 +191,7 @@ export default function EpisodeCliffhanger({ hook, next, allSeriesUrl = '/episod
               {/* Стан 1: відлік до релізу */}
               {hasFutureRelease && left && (
                 <div style={{ marginTop: 18 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: colors.fg, opacity: 0.7, letterSpacing: 1, textTransform: 'uppercase', fontFamily: FONT, marginBottom: 10 }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: colors.fg, opacity: 0.7, letterSpacing: 1, textTransform: 'uppercase', fontFamily: FONT, marginBottom: 10 }}>
                     До нової серії
                   </div>
                   <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end' }}>

@@ -56,7 +56,7 @@ export default function VydannyaPage() {
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 14, flexWrap: 'wrap' }}>
         <h3 style={{ margin: 0, fontSize: 19, color: CREAM, fontWeight: 700 }}>«{v.name}»</h3>
-        <span style={{ fontSize: 12.5, color: GOLD, letterSpacing: 1, textTransform: 'uppercase' }}>{v.kind}</span>
+        <span style={{ fontSize: 13, color: GOLD, letterSpacing: 1, textTransform: 'uppercase' }}>{v.kind}</span>
       </div>
       {(v.founded || v.note) && (
         <p style={{ margin: '8px 0 0', fontSize: 14.5, color: MUTED, lineHeight: 1.6 }}>

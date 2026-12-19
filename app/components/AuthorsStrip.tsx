@@ -63,14 +63,14 @@ export default function AuthorsStrip({ limit = 8, initial }: { limit?: number; i
           >
             Наші автори
           </h2>
-          <p style={{ fontSize: 12, color: '#C08A2E', margin: '3px 0 0', lineHeight: 1.25 }}>
+          <p style={{ fontSize: 13, color: '#C08A2E', margin: '3px 0 0', lineHeight: 1.25 }}>
             люди, які пишуть для Balabony
           </p>
         </div>
         <Link
           href="/avtory"
           style={{
-            fontSize: 12,
+            fontSize: 13,
             color: GOLD,
             fontWeight: 700,
             letterSpacing: '0.04em',
@@ -139,7 +139,7 @@ export default function AuthorsStrip({ limit = 8, initial }: { limit?: number; i
               </span>
               <span
                 style={{
-                  fontSize: 12.5,
+                  fontSize: 13,
                   fontWeight: 600,
                   color: CREAM,
                   textAlign: 'center',
@@ -151,7 +151,7 @@ export default function AuthorsStrip({ limit = 8, initial }: { limit?: number; i
               </span>
               <span
                 style={{
-                  fontSize: 11.5,
+                  fontSize: 13,
                   fontWeight: 700,
                   color: GOLD,
                   textAlign: 'center',

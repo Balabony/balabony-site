@@ -126,7 +126,7 @@ export default async function AfishaPage(
 
       <div className="a-wrap">
       <div className="a-sheet">
-        <div style={{ fontSize: 12.5, fontWeight: 800, letterSpacing: 3, textTransform: 'uppercase', color: '#111' }}>
+        <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: 3, textTransform: 'uppercase', color: '#111' }}>
           Літературний конкурс · Balabony
         </div>
 
@@ -169,7 +169,7 @@ export default async function AfishaPage(
           <li>Половину оцінки дають читачі, половину — редакція</li>
         </ul>
 
-        <div style={{ fontSize: 12.5, color: '#555', marginTop: 22, borderTop: '1px solid #ddd', paddingTop: 12 }}>
+        <div style={{ fontSize: 13, color: '#555', marginTop: 22, borderTop: '1px solid #ddd', paddingTop: 12 }}>
           Balabony — українська платформа історій. balabony.com
         </div>
       </div>

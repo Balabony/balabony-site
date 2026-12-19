@@ -50,7 +50,7 @@ export default function EpisodeNav({
   }
 
   const label: React.CSSProperties = {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: 700,
     letterSpacing: 0.6,
     textTransform: 'uppercase',

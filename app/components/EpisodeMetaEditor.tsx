@@ -137,7 +137,7 @@ export default function EpisodeMetaEditor({ id }: { id: string }) {
           <div style={{ fontFamily: SERIF, fontSize: 21, color: CREAM }}>{ep.title}</div>
           <div style={{ fontSize: 13.5, color: MUTED, marginTop: 4 }}>{dayLabel(ep.publish_at)}</div>
         </div>
-        <span style={{ fontSize: 12, color: locked ? MUTED : GOLD, border: `1px solid ${locked ? 'rgba(143,163,196,0.4)' : 'rgba(239,159,39,0.5)'}`, background: locked ? 'transparent' : 'rgba(239,159,39,0.12)', borderRadius: 20, padding: '5px 12px' }}>
+        <span style={{ fontSize: 13, color: locked ? MUTED : GOLD, border: `1px solid ${locked ? 'rgba(143,163,196,0.4)' : 'rgba(239,159,39,0.5)'}`, background: locked ? 'transparent' : 'rgba(239,159,39,0.12)', borderRadius: 20, padding: '5px 12px' }}>
           {locked ? (STATUS_LABEL[ep.status] ?? ep.status) : 'Редагування відкрите'}
         </span>
       </div>
@@ -186,19 +186,19 @@ export default function EpisodeMetaEditor({ id }: { id: string }) {
       })}
 
       <div style={{ marginTop: 22, paddingTop: 16, borderTop: '1px solid rgba(143,163,196,0.2)' }}>
-        <div style={{ fontSize: 12, color: GOLD, letterSpacing: 1.4, textTransform: 'uppercase', fontWeight: 700, marginBottom: 12 }}>Як це виглядатиме</div>
+        <div style={{ fontSize: 13, color: GOLD, letterSpacing: 1.4, textTransform: 'uppercase', fontWeight: 700, marginBottom: 12 }}>Як це виглядатиме</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 10 }}>
           <div style={{ background: NAVY_DEEP, border: '1px solid rgba(143,163,196,0.18)', borderRadius: 8, padding: '11px 12px' }}>
-            <div style={{ fontSize: 11, color: MUTED, letterSpacing: 1, textTransform: 'uppercase' }}>Картка в стрічці</div>
+            <div style={{ fontSize: 13, color: MUTED, letterSpacing: 1, textTransform: 'uppercase' }}>Картка в стрічці</div>
             <div style={{ fontSize: 14, color: CREAM, marginTop: 6 }}>{ep.title}</div>
             <div style={{ fontSize: 13, color: '#b9c6db', marginTop: 4, lineHeight: 1.5 }}>{vals.description || '—'}</div>
           </div>
           <div style={{ background: NAVY_DEEP, borderRadius: 8, padding: '11px 12px', borderLeft: `3px solid ${GOLD}` }}>
-            <div style={{ fontSize: 11, color: GOLD, letterSpacing: 1, textTransform: 'uppercase' }}>Що було раніше</div>
+            <div style={{ fontSize: 13, color: GOLD, letterSpacing: 1, textTransform: 'uppercase' }}>Що було раніше</div>
             <div style={{ fontSize: 13, color: '#d8d2c6', marginTop: 6, lineHeight: 1.5, fontStyle: 'italic' }}>{vals.recap || '—'}</div>
           </div>
           <div style={{ background: NAVY_DEEP, borderRadius: 8, padding: '11px 12px', border: '1px solid #FFB347' }}>
-            <div style={{ fontSize: 11, color: MUTED }}>Наступна серія →</div>
+            <div style={{ fontSize: 13, color: MUTED }}>Наступна серія →</div>
             <div style={{ fontSize: 13, color: '#b9c6db', marginTop: 6, lineHeight: 1.5 }}>{vals.next_teaser || '—'}</div>
           </div>
         </div>

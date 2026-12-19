@@ -123,7 +123,7 @@ export default function CookieConsent() {
     >
       <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45, flex: '1 1 220px' }}>
         Ми рахуємо, які історії читають, і перевіряємо нашу рекламу в Google — для цього потрібні cookie.{' '}
-        <a href="/legal/cookies" style={{ color: GOLD, fontWeight: 600, fontSize: 12.5 }}>
+        <a href="/legal/cookies" style={{ color: GOLD, fontWeight: 600, fontSize: 13 }}>
           Політика Cookies
         </a>
       </p>

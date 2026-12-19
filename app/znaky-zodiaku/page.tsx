@@ -164,7 +164,7 @@ const GOLD = "#B5710C";
 const GOLD_BRIGHT = "#EF9F27";
 const SERIF = "'Lora', Georgia, serif";
 const capsLabel: React.CSSProperties = {
-  display: "block", fontSize: 11.5, fontWeight: 800, letterSpacing: "1.4px",
+  display: "block", fontSize: 13, fontWeight: 800, letterSpacing: "1.4px",
   textTransform: "uppercase", color: "#8a5a10", margin: "0 0 4px",
 };
 
@@ -228,7 +228,7 @@ export default function HoroskopPage() {
         <div style={{ overflowX: "auto", margin: "0 0 8px" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}>
             <thead>
-              <tr style={{ textAlign: "left", color: "#8a5a10", fontSize: 12, letterSpacing: "1px", textTransform: "uppercase" }}>
+              <tr style={{ textAlign: "left", color: "#8a5a10", fontSize: 13, letterSpacing: "1px", textTransform: "uppercase" }}>
                 <th scope="col" style={{ padding: "8px 10px 8px 0" }}>Знак</th>
                 <th scope="col" style={{ padding: "8px 0 8px 10px" }}>Дати, місяці й стихія</th>
               </tr>

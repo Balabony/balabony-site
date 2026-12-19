@@ -315,9 +315,9 @@ export default async function TyshaEpisodePage({ params }: { params: Promise<{ s
           <div style={{ minWidth: 0 }}>
             <Breadcrumbs items={[{ label: 'Тиша', href: '/tysha' }, { label: ep.title }]} />
           </div>
-          <span style={{ fontSize: 11, fontWeight: 800, color: '#fff', background: '#9b1b1e', padding: '3px 8px', borderRadius: 6, flexShrink: 0 }}>18+</span>
+          <span style={{ fontSize: 13, fontWeight: 800, color: '#fff', background: '#9b1b1e', padding: '3px 8px', borderRadius: 6, flexShrink: 0 }}>18+</span>
         </div>
-        <span style={{ display: 'inline-block', marginTop: 12, fontSize: 10, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: 'var(--r-gold, #ef9f27)', background: 'rgba(239,159,39,0.14)', border: '1px solid rgba(239,159,39,0.5)', padding: '4px 9px', borderRadius: 4 }}>
+        <span style={{ display: 'inline-block', marginTop: 12, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: 'var(--r-gold, #ef9f27)', background: 'rgba(239,159,39,0.14)', border: '1px solid rgba(239,159,39,0.5)', padding: '4px 9px', borderRadius: 4 }}>
           Авторський серіал
         </span>
         <h1 style={{ fontSize: 26, fontWeight: 800, color: '#fff', margin: '10px 0 5px', lineHeight: 1.2 }}>{ep.title}</h1>
@@ -336,7 +336,7 @@ export default async function TyshaEpisodePage({ params }: { params: Promise<{ s
           ) : null
         })()}
         {isAdmin && ep.status !== 'published' && (
-          <div style={{ marginTop: 10, fontSize: 12, color: '#9b8cff', border: '1px solid #9b8cff', borderRadius: 6, padding: '5px 10px', display: 'inline-block' }}>
+          <div style={{ marginTop: 10, fontSize: 13, color: '#9b8cff', border: '1px solid #9b8cff', borderRadius: 6, padding: '5px 10px', display: 'inline-block' }}>
             попередній перегляд ({ep.status}) — видно лише адміну
           </div>
         )}
@@ -353,7 +353,7 @@ export default async function TyshaEpisodePage({ params }: { params: Promise<{ s
       {prev?.recap && (
         <div style={{ maxWidth: 720, margin: '20px auto 0', padding: '0 20px' }}>
           <div style={{ padding: '18px 20px', background: `${GOLD}0f`, border: `1px solid ${GOLD}33`, borderRadius: 12, borderLeft: `3px solid ${GOLD}` }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: GOLD, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 8 }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: GOLD, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 8 }}>
               Що було раніше
             </div>
             <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#d8d2c6', fontStyle: 'italic' }}>
@@ -453,7 +453,7 @@ export default async function TyshaEpisodePage({ params }: { params: Promise<{ s
           )}
           {next && ep.next_teaser && (
             <Link href={`/tysha/${next.slug}`} id="tysha-next-link" className="reader-card" style={{ display: 'block', padding: 16, borderRadius: 12, background: '#0f1e3a', border: `1.5px solid ${AMBER}`, textDecoration: 'none' }}>
-              <div style={{ fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(245,240,232,0.5)', marginBottom: 6 }}>Далі буде…</div>
+              <div style={{ fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(245,240,232,0.5)', marginBottom: 6 }}>Далі буде…</div>
               <div style={{ fontSize: 15, fontWeight: 600, color: 'rgba(245,240,232,0.9)', lineHeight: 1.5 }}>{ep.next_teaser}</div>
             </Link>
           )}

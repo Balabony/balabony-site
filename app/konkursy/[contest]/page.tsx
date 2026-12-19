@@ -149,7 +149,7 @@ export default async function ContestPage(
           background: NAVY, border: `1px solid rgba(239,159,39,0.28)`,
         }}>
           <span style={{
-            display: 'inline-block', fontSize: 11, fontWeight: 800, letterSpacing: 2,
+            display: 'inline-block', fontSize: 13, fontWeight: 800, letterSpacing: 2,
             textTransform: 'uppercase', color: GOLD,
             background: 'rgba(239,159,39,0.14)', border: '1px solid rgba(239,159,39,0.5)',
             borderRadius: 6, padding: '6px 12px',

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 function Card({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section aria-labelledby={`p${n}-h`} style={{ background: '#0f1e3a', border: `1.5px solid ${GOLD}`, borderRadius: 16, padding: '24px 26px' }}>
-      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: GOLD, fontFamily: FONT, marginBottom: 8 }}>Порада {n}</div>
+      <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: GOLD, fontFamily: FONT, marginBottom: 8 }}>Порада {n}</div>
       <h2 id={`p${n}-h`} style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 700, color: '#f5f0e8', margin: '0 0 14px', lineHeight: 1.3 }}>{title}</h2>
       {children}
     </section>
@@ -39,7 +39,7 @@ export default function PoradyAvtoramPage() {
         <Breadcrumbs items={[{ label: 'Поради авторам' }]} />
 
         <div style={{ marginBottom: 32 }}>
-          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: GOLD, fontFamily: FONT, marginBottom: 12 }}>Для авторів</div>
+          <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: GOLD, fontFamily: FONT, marginBottom: 12 }}>Для авторів</div>
           <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: 700, color: '#f5f0e8', margin: '0 0 14px', lineHeight: 1.2 }}>Що читають до кінця</h1>
           <p style={{ fontSize: 17, color: 'rgba(255,255,255,0.82)', lineHeight: 1.75, margin: 0 }}>
             Це не теорія, а спостереження редакції: де читачі Balabony дочитують, де кидають, і як невеликі зміни в тексті впливають на результат.

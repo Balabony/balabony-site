@@ -119,7 +119,7 @@ export default function GiftPage() {
           <div style={{
             display: 'inline-block', padding: '8px 16px', borderRadius: 999,
             border: '1px solid rgba(239,159,39,0.5)', color: 'var(--accent-gold)',
-            fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 16,
+            fontSize: 13, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 16,
           }}>Подарунок</div>
           <h1 style={{ fontSize: 36, fontWeight: 700, margin: '0 0 12px' }}>
             Подаруй <span style={{ color: 'var(--accent-gold)' }}>Балабонів</span>
@@ -166,14 +166,14 @@ export default function GiftPage() {
                 }}>
                 {disc > 0 && (
                   <div style={{
-                    position: 'absolute', top: 8, right: 8, fontSize: 11, fontWeight: 700,
+                    position: 'absolute', top: 8, right: 8, fontSize: 13, fontWeight: 700,
                     color: '#0a1628', background: 'var(--accent-gold)', borderRadius: 6, padding: '2px 6px',
                   }}>−{disc}%</div>
                 )}
                 <div style={{ fontSize: 32, marginBottom: 6 }} aria-hidden>🎁</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: '#f5f0e8', marginBottom: 6 }}>{label}</div>
                 <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--accent-gold)' }}>{p} ₴</div>
-                <div style={{ fontSize: 12, color: '#8899bb', marginTop: 2 }}>≈ {perMonth} ₴/міс</div>
+                <div style={{ fontSize: 13, color: '#8899bb', marginTop: 2 }}>≈ {perMonth} ₴/міс</div>
               </div>
             )
           })}
@@ -247,7 +247,7 @@ export default function GiftPage() {
             {busy ? 'Обробка…' : `Оплатити подарунок — ${price} ₴`}
           </button>
 
-          <p style={{ marginTop: 16, fontSize: 12, color: '#8899bb', textAlign: 'center' }}>
+          <p style={{ marginTop: 16, fontSize: 13, color: '#8899bb', textAlign: 'center' }}>
             Оплата захищена LiqPay · Visa · Mastercard · Apple Pay · Google Pay
           </p>
         </form>
@@ -260,7 +260,7 @@ export default function GiftPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 24 }}>
-      <div style={{ fontSize: 11, color: '#8899bb', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 12 }}>
+      <div style={{ fontSize: 13, color: '#8899bb', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 12 }}>
         {title}
       </div>
       {children}

@@ -70,7 +70,7 @@ export default function SeriesNav({ name, parts, index }: { name: string; parts:
             rel="next"
             style={{ ...btn, order: 2, background: GOLD, color: '#0a1628' }}
           >
-            <span style={{ display: 'block', fontSize: 12, fontWeight: 700 }}>Наступна частина →</span>
+            <span style={{ display: 'block', fontSize: 13, fontWeight: 700 }}>Наступна частина →</span>
             <span style={{ display: 'block', fontSize: 15, fontWeight: 800 }}>{next.title}</span>
           </Link>
         )}
@@ -80,7 +80,7 @@ export default function SeriesNav({ name, parts, index }: { name: string; parts:
             rel="prev"
             style={{ ...btn, order: 1, border: '1px solid rgba(239,159,39,0.45)', color: '#f5f0e8' }}
           >
-            <span style={{ display: 'block', fontSize: 12, fontWeight: 700, color: '#c8d4e8' }}>← Попередня частина</span>
+            <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#c8d4e8' }}>← Попередня частина</span>
             <span style={{ display: 'block', fontSize: 15, fontWeight: 700 }}>{prev.title}</span>
           </Link>
         )}

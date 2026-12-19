@@ -198,10 +198,10 @@ export default function NardePage() {
     const discs = Math.min(cnt, 5);
     return (
       <div onClick={onTap} className={isDest ? 'bb-dest' : isSel ? 'bb-srcsel' : isSrc ? 'bb-srcavail' : undefined} style={{ flex: '1 1 0', minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: top ? 'flex-start' : 'flex-end', gap: 2, padding: '4px 0', cursor: (isSrc || isDest) ? 'pointer' : 'default', background: isSel ? 'rgba(239,159,39,0.28)' : isDest ? 'rgba(127,209,139,0.18)' : isSrc ? 'rgba(239,159,39,0.14)' : 'transparent', borderRadius: 6, position: 'relative', border: isDest ? `1.5px dashed #7FD18B` : isSrc ? `1.5px solid rgba(239,159,39,0.8)` : '1.5px solid transparent' }}>
-        <span style={{ position: 'absolute', [top ? 'bottom' : 'top']: 1, fontSize: 8, color: 'rgba(207,227,250,0.4)' } as React.CSSProperties}>{p}</span>
+        <span style={{ position: 'absolute', [top ? 'bottom' : 'top']: 1, fontSize: 13, color: 'rgba(207,227,250,0.4)' } as React.CSSProperties}>{p}</span>
         {color && Array.from({ length: discs }).map((_, k) => (
           <div key={k} className={isSrc && k === discs - 1 ? 'bb-topglow' : undefined} style={{ width: 'min(6.2vw,22px)', height: 'min(6.2vw,22px)', borderRadius: '50%', background: color, border: wc > 0 ? `1.5px solid #cdb68a` : `1.5px solid ${GOLD}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>
-            {k === discs - 1 && cnt > 5 && <span style={{ fontSize: 10, fontWeight: 700, color: wc > 0 ? NAVY : GOLD_LIGHT }}>{cnt}</span>}
+            {k === discs - 1 && cnt > 5 && <span style={{ fontSize: 13, fontWeight: 700, color: wc > 0 ? NAVY : GOLD_LIGHT }}>{cnt}</span>}
           </div>
         ))}
         {isDest && <div style={{ width: 'min(6vw,20px)', height: 'min(6vw,20px)', borderRadius: '50%', border: `2.5px solid #7FD18B`, background: 'rgba(127,209,139,0.3)', flex: '0 0 auto' }} />}

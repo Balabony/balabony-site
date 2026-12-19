@@ -44,7 +44,7 @@ export default function FreeBanner() {
         <div
           style={{
             fontFamily: FONT,
-            fontSize: 11,
+            fontSize: 13,
             fontWeight: 700,
             letterSpacing: 1.2,
             color: GOLD,

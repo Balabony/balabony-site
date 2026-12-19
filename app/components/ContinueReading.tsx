@@ -132,7 +132,7 @@ export default function ContinueReading() {
                 <div
                   style={{
                     fontFamily: "'Montserrat', sans-serif",
-                    fontSize: 12,
+                    fontSize: 13,
                     color: '#C08A2E',
                   }}
                 >

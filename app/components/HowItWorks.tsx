@@ -158,7 +158,7 @@ export default function HowItWorks() {
           color: var(--accent-gold);
           padding: 8px 22px;
           border-radius: 100px;
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 700;
           letter-spacing: 0.12em;
           border: 1px solid var(--accent-gold);
@@ -181,7 +181,7 @@ export default function HowItWorks() {
           color: #1a1f2e;
           padding: 6px 18px;
           border-radius: 100px;
-          font-size: 12px;
+          font-size: 13px;
           font-weight: 800;
           margin-bottom: 16px;
           letter-spacing: 0.08em;

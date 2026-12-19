@@ -149,7 +149,7 @@ export default function Header() {
         <a href="/free"
           className="header-free-cta baly-eye-hide-mobile"
           style={{
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 700,
             letterSpacing: '0.04em',
             textTransform: 'uppercase',
@@ -175,7 +175,7 @@ export default function Header() {
             href="/"
             title="Українська · головна"
             style={{
-              fontSize: 11, fontWeight: 700, padding: '5px 8px',
+              fontSize: 13, fontWeight: 700, padding: '5px 8px',
               border: '1px solid var(--border)', borderRadius: 6,
               background: 'var(--dark)', color: '#fff',
               textDecoration: 'none', fontFamily: "'Montserrat', sans-serif",
@@ -186,7 +186,7 @@ export default function Header() {
             href="/support?lang=en"
             title="English — Donate page"
             style={{
-              fontSize: 11, fontWeight: 700, padding: '5px 8px',
+              fontSize: 13, fontWeight: 700, padding: '5px 8px',
               border: '1px solid var(--border)', borderRadius: 6,
               background: 'transparent', color: 'var(--muted)',
               textDecoration: 'none', fontFamily: "'Montserrat', sans-serif",
@@ -197,7 +197,7 @@ export default function Header() {
             href="/support?lang=de"
             title="Deutsch — Spendenseite"
             style={{
-              fontSize: 11, fontWeight: 700, padding: '5px 8px',
+              fontSize: 13, fontWeight: 700, padding: '5px 8px',
               border: '1px solid var(--border)', borderRadius: 6,
               background: 'transparent', color: 'var(--muted)',
               textDecoration: 'none', fontFamily: "'Montserrat', sans-serif",
@@ -217,9 +217,10 @@ export default function Header() {
         <button
           className="baly-eye baly-eye-hide-mobile"
           onClick={() => setEyeCare(e => !e)}
+          aria-pressed={eyeCare}
           title="Режим захисту зору"
           style={{
-            fontSize: 11, fontWeight: 600,
+            fontSize: 13, fontWeight: 600,
             background: eyeCare ? '#c8860a' : 'rgba(200,134,10,0.12)',
             border: `1px solid ${eyeCare ? '#c8860a' : 'rgba(200,134,10,0.3)'}`,
             color: eyeCare ? '#fff' : '#c8860a',
@@ -238,6 +239,8 @@ export default function Header() {
         {/* Day/Night toggle */}
         <button
           onClick={toggleNight}
+          aria-label="Нічний режим"
+          aria-pressed={isNight}
           title={isNight ? 'Денний режим' : 'Нічний режим'}
           style={{
             width: 54, height: 28, borderRadius: 14, position: 'relative',
@@ -252,7 +255,7 @@ export default function Header() {
             width: 20, height: 20, borderRadius: '50%',
             background: 'var(--accent-gold)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 11, lineHeight: 1,
+            fontSize: 13, lineHeight: 1,
             transition: 'left 0.28s cubic-bezier(.4,0,.2,1)',
             boxShadow: '0 1px 4px rgba(0,0,0,0.35)',
           }}>

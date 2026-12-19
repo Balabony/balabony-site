@@ -90,7 +90,7 @@ export default function KonkursyBanner() {
       <div style={{ border: '1px solid rgba(239,159,39,0.45)', borderRadius: 14, background: NAVY_CARD, padding: '18px 20px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
           <div>
-            <div style={{ fontFamily: FONT, fontSize: 11, fontWeight: 700, letterSpacing: 1.2, color: GOLD, marginBottom: 4 }}>ЛІТЕРАТУРНІ КОНКУРСИ</div>
+            <div style={{ fontFamily: FONT, fontSize: 13, fontWeight: 700, letterSpacing: 1.2, color: GOLD, marginBottom: 4 }}>ЛІТЕРАТУРНІ КОНКУРСИ</div>
             <div style={{ fontFamily: SERIF, fontSize: 20, fontWeight: 500, color: CREAM }}>Приймаємо заявки зараз</div>
           </div>
           <Link href="/konkursy" style={{ fontFamily: FONT, fontSize: 13, fontWeight: 700, color: '#0E1A2B', background: GOLD, padding: '9px 18px', borderRadius: 20, textDecoration: 'none', whiteSpace: 'nowrap' }}>
@@ -107,14 +107,14 @@ export default function KonkursyBanner() {
                 background: k.kids ? 'radial-gradient(120% 100% at 100% 0%, rgba(239,159,39,0.22) 0%, rgba(0,0,0,0) 65%)' : 'transparent',
               }}>
               <span style={{
-                display: 'inline-block', fontFamily: FONT, fontSize: 10.5, fontWeight: 800, letterSpacing: 0.8, textTransform: 'uppercase',
+                display: 'inline-block', fontFamily: FONT, fontSize: 13, fontWeight: 800, letterSpacing: 0.8, textTransform: 'uppercase',
                 color: k.kids ? '#0E1A2B' : GOLD, background: k.kids ? GOLD : 'transparent', border: `1px solid ${GOLD}`,
                 borderRadius: 6, padding: '2px 7px', marginBottom: 8,
               }}>{k.tag}</span>
               <div style={{ fontFamily: FONT, fontSize: 15, fontWeight: 700, color: CREAM, marginBottom: 5 }}>{k.nazva}</div>
               <div style={{ fontFamily: FONT, fontSize: 17, fontWeight: 700, color: GOLD_SOFT, marginBottom: 6 }}>{k.pryz}</div>
               <div style={{ fontFamily: FONT, fontSize: 13, color: '#B5C6DA', marginBottom: 8 }}>{k.umova}</div>
-              <div style={{ fontFamily: FONT, fontSize: 12, fontWeight: 600, color: GOLD }}>{k.deadline}</div>
+              <div style={{ fontFamily: FONT, fontSize: 13, fontWeight: 600, color: GOLD }}>{k.deadline}</div>
             </Link>
           ))}
         </div>

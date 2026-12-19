@@ -91,7 +91,7 @@ export default function SeriesStrip({ series }: { series: SeriesCard[] }) {
 
                   {/* Info */}
                   <div className="ss-info">
-                    <div style={{ fontSize: 10, color: GOLD, fontWeight: 600, fontFamily: FONT }}>
+                    <div style={{ fontSize: 13, color: GOLD, fontWeight: 600, fontFamily: FONT }}>
                       {label || `Сезон ${s.season} · Серія ${s.number}`}
                     </div>
                     <div
@@ -106,11 +106,11 @@ export default function SeriesStrip({ series }: { series: SeriesCard[] }) {
                     )}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 'auto' }}>
                       <AudioBadge hasAudio={s.hasAudio} size={14} />
-                      <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
+                      <span style={{ fontSize: 13, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
                         Сільська комедія
                       </span>
                       {s.durationMinutes ? (
-                        <span style={{ fontSize: 10, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
+                        <span style={{ fontSize: 13, fontWeight: 600, color: GOLD, fontFamily: FONT, border: `1px solid ${GOLD}`, padding: '2px 8px', borderRadius: 20 }}>
                           {s.durationMinutes} хв
                         </span>
                       ) : null}
@@ -126,7 +126,7 @@ export default function SeriesStrip({ series }: { series: SeriesCard[] }) {
                           display: 'inline-flex', alignItems: 'center', gap: 6,
                           background: GOLD, color: '#081420',
                           padding: '6px 14px', borderRadius: 20,
-                          fontSize: 12, fontWeight: 700, fontFamily: FONT,
+                          fontSize: 13, fontWeight: 700, fontFamily: FONT,
                           textDecoration: 'none', whiteSpace: 'nowrap',
                         }}
                       >
@@ -153,7 +153,7 @@ export default function SeriesStrip({ series }: { series: SeriesCard[] }) {
                     </div>
                     {/* Season/episode label */}
                     {label && (
-                      <div style={{ fontSize: 11, color: 'var(--on-dark-muted)', fontFamily: FONT, letterSpacing: 0.5, marginBottom: 10 }}>
+                      <div style={{ fontSize: 13, color: 'var(--on-dark-muted)', fontFamily: FONT, letterSpacing: 0.5, marginBottom: 10 }}>
                         {label}
                       </div>
                     )}

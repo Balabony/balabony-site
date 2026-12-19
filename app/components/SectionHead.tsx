@@ -56,7 +56,7 @@ export default function SectionHead({
           <div
             style={{
               fontFamily: FONT,
-              fontSize: 10.5,
+              fontSize: 13,
               fontWeight: 700,
               letterSpacing: 1.4,
               color: GOLD,
@@ -70,7 +70,7 @@ export default function SectionHead({
                 style={{
                   background: '#9B1B1E',
                   color: '#fff',
-                  fontSize: 9,
+                  fontSize: 13,
                   padding: '1px 5px',
                   borderRadius: 3,
                   marginLeft: 6,
@@ -91,7 +91,7 @@ export default function SectionHead({
           <div
             style={{
               fontFamily: FONT,
-              fontSize: 12.5,
+              fontSize: 13,
               fontStyle: 'italic',
               color: subColor,
               lineHeight: 1.35,

@@ -149,7 +149,7 @@ export default function AuthorSection() {
           will-change: transform;
         }
         .as-eyebrow {
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 800;
           color: #FFFFFF;
           letter-spacing: 2.5px;
@@ -211,7 +211,7 @@ export default function AuthorSection() {
           transform: translateX(-50%);
           background: linear-gradient(135deg, ${GOLD} 0%, ${GOLD_LIGHT} 100%);
           color: #0E1A2B;
-          font-size: 10px;
+          font-size: 13px;
           font-weight: 800;
           letter-spacing: 1.5px;
           padding: 5px 12px;

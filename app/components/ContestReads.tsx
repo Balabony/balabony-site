@@ -144,7 +144,7 @@ export default function ContestReads({
             </span>
             <span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
               <strong style={{ fontSize: 19, fontWeight: 800, color: colors.line }}>{r.counted}</strong>
-              <span style={{ display: 'block', fontSize: 11.5, color: colors.body, opacity: 0.75 }}>
+              <span style={{ display: 'block', fontSize: 13, color: colors.body, opacity: 0.75 }}>
                 {passed ? 'поріг подолано' : `до порога ${threshold - r.counted}`}
               </span>
             </span>

@@ -139,7 +139,7 @@ export default function ReaderPulse({ contentId }: { contentId?: string | null }
   // під найвужчий реальний екран — на iPhone SE всередині блока близько
   // 287px, трійка вміщується з полями з обох боків.
   const chipTight: React.CSSProperties = {
-    ...chip, padding: '7px 12px', fontSize: 12.5, whiteSpace: 'nowrap',
+    ...chip, padding: '7px 12px', fontSize: 13, whiteSpace: 'nowrap',
     flex: '0 1 auto', minWidth: 0, borderWidth: 1,
   }
 

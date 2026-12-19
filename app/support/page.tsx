@@ -401,7 +401,7 @@ Verwendungszweck: ${PURPOSE_EN}`,
           background: var(--sup-surface-2);
         }
         .sup-tb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .sup-tb-reset { padding: 5px 11px; font-size: 12px; font-weight: 600; }
+        .sup-tb-reset { padding: 5px 11px; font-size: 13px; font-weight: 600; }
         .sup-tb-btn.is-active {
           background: var(--sup-accent);
           color: var(--sup-accent-text);
@@ -871,7 +871,7 @@ Verwendungszweck: ${PURPOSE_EN}`,
           font-family: 'Montserrat', sans-serif;
           color: var(--sup-text-muted);
           font-weight: 600;
-          font-size: 12px;
+          font-size: 13px;
           text-transform: uppercase;
           letter-spacing: 0.05em;
           display: inline-block;

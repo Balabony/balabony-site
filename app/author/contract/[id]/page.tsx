@@ -157,7 +157,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
 
         <div style={{
           marginTop: 30, paddingTop: 14, borderTop: '1px solid #d8dee8',
-          fontSize: 12, color: '#5a6b85', fontFamily: 'Arial, sans-serif', lineHeight: 1.7,
+          fontSize: 13, color: '#5a6b85', fontFamily: 'Arial, sans-serif', lineHeight: 1.7,
         }}>
           {isPreview ? (
             <div>

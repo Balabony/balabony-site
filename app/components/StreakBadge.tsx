@@ -54,7 +54,7 @@ export default function StreakBadge() {
             : 'Прочитай серію сьогодні — і вогник засвітиться.'}
         </div>
         {active && data.freezes > 0 && (
-          <div style={{ fontSize: 12, color: GOLD, fontFamily: FONT, marginTop: 6, fontWeight: 700 }}>
+          <div style={{ fontSize: 13, color: GOLD, fontFamily: FONT, marginTop: 6, fontWeight: 700 }}>
             Заморозок про запас: {data.freezes} (пропуск дня не згубить стрік)
           </div>
         )}

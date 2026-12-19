@@ -231,7 +231,7 @@ export default async function WolneLekturyPage() {
                 >
                   {a.note}
                 </div>
-                <div style={{ fontSize: 12, color: LIGHTBLUE }}>
+                <div style={{ fontSize: 13, color: LIGHTBLUE }}>
                   творів: {own.length}
                   {audio > 0 && ` · з аудіо: ${audio}`}
                 </div>
@@ -251,7 +251,7 @@ export default async function WolneLekturyPage() {
         >
           <div
             style={{
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: 700,
               letterSpacing: 1.5,
               textTransform: 'uppercase',
@@ -357,7 +357,7 @@ export default async function WolneLekturyPage() {
             borderTop: '1px solid rgba(255,248,238,0.12)',
             paddingTop: 20,
             color: 'rgba(255,248,238,0.45)',
-            fontSize: 12,
+            fontSize: 13,
             lineHeight: 1.7,
           }}
         >

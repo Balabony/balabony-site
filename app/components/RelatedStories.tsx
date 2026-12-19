@@ -85,7 +85,7 @@ function Card({ item }: { item: Item }) {
       <span style={{ display: 'block', fontSize: 16, fontWeight: 600, lineHeight: 1.3, marginBottom: 6 }}>
         {item.title}
       </span>
-      <span style={{ fontSize: 12, color: 'var(--on-dark-muted, #8899bb)', fontFamily: FONT }}>
+      <span style={{ fontSize: 13, color: 'var(--on-dark-muted, #8899bb)', fontFamily: FONT }}>
         {[item.author_name, shortGenre(item.genre)].filter(Boolean).join(' · ')}
       </span>
     </a>
