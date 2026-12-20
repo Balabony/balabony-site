@@ -1,9 +1,6 @@
 import React from 'react'
 
-export const metadata = {
-  title: 'Ігри для мозку — Balabony',
-  description: 'Безкоштовні вправи для пам’яті, уваги та мислення. Для будь-якого віку.',
-}
+
 
 /* ───────────────────────── Кольори бренду ───────────────────────── */
 const NAVY = '#0E1A2B'
@@ -53,25 +50,34 @@ function Icon({ kind }: { kind: string }) {
 
 interface Game { href: string; kind: string; title: string; desc: string }
 
-const EVIDENCE: Game[] = [
-  { href: '/games/flash', kind: 'flash', title: 'Що промайнуло?', desc: 'Вправа на швидкість сприйняття — за мотивами завдань із дослідження ACTIVE (США).' },
-  { href: '/games/attention', kind: 'attention', title: 'Подвійна увага', desc: 'Утримуйте увагу на двох речах одразу — вправа на розділену увагу за мотивами дослідження ACTIVE.' },
-]
-const USEFUL: Game[] = [
-  { href: '/games/slovo', kind: 'slovo', title: 'Гра «Слово»', desc: 'Вгадайте приховане слово з 5, 6 чи 7 літер — українська гра в слова, як Wordle. Тренує словниковий запас, увагу й логіку. Зручна й з екранним читачем.' },
-  { href: '/games/maze', kind: 'maze', title: 'Лабіринт', desc: 'Знайдіть вихід із лабіринту — вправа на просторове мислення й уявну «карту» місцевості.' },
+// 20.12.2026: ігри згруповано за тим, що вони тренують (погодив Назар).
+interface Group { id: string; title: string; lead: string; games: Game[] }
+const GROUPS: Group[] = [
+  { id: 'pamiat', title: 'Памʼять', lead: 'Вправи, у яких треба запамʼятати й повторити.', games: [
+  { href: '/games/pairs', kind: 'pairs', title: 'Знайди пару', desc: 'Тренує зорову пам’ять. Приємно грати разом із дітьми чи онуками.' },
   { href: '/games/memory-order', kind: 'order', title: 'Запам’ятай порядок', desc: 'Запам’ятайте, в якому порядку засвічуються клітинки, і повторіть — вправа на робочу пам’ять.' },
   { href: '/games/digits', kind: 'digits', title: 'Цифри навпаки', desc: 'Запамʼятайте ряд цифр і введіть його у зворотному порядку — вправа за зразком цифрового ряду зі шкал Векслера.' },
-  { href: '/games/fluency', kind: 'fluency', title: 'Назви якнайбільше', desc: 'Називайте вголос якнайбільше слів на тему чи літеру за хвилину. Весела вправа на словниковий запас — добре грати й у компанії.' },
-  { href: '/games/rhythm', kind: 'rhythm', title: 'Ритм і вибір', desc: 'Тримайте ритм і тисніть у бік, протилежний до стрілки (на «стоп» — стримайтесь). Подвійна задача тренує увагу й самоконтроль.' },
+  ] },
+  { id: 'uvaha', title: 'Увага й реакція', lead: 'Вправи на швидкість, зосередженість і самоконтроль. Дві перші — за мотивами дослідження ACTIVE.', games: [
+  { href: '/games/flash', kind: 'flash', title: 'Що промайнуло?', desc: 'Вправа на швидкість сприйняття — за мотивами завдань із дослідження ACTIVE (США).' },
+  { href: '/games/attention', kind: 'attention', title: 'Подвійна увага', desc: 'Утримуйте увагу на двох речах одразу — вправа на розділену увагу за мотивами дослідження ACTIVE.' },
   { href: '/games/colors', kind: 'colors', title: 'Який колір?', desc: 'Тренує самоконтроль і увагу: назви колір літер, а не читай слово. Спокійна вправа на зосередженість.' },
-  { href: '/games/pairs', kind: 'pairs', title: 'Знайди пару', desc: 'Тренує зорову пам’ять. Приємно грати разом із дітьми чи онуками.' },
+  { href: '/games/rhythm', kind: 'rhythm', title: 'Ритм і вибір', desc: 'Тримайте ритм і тисніть у бік, протилежний до стрілки (на «стоп» — стримайтесь). Подвійна задача тренує увагу й самоконтроль.' },
+  ] },
+  { id: 'lohika', title: 'Логіка й планування', lead: 'Класичні ігри, у яких треба думати на кілька ходів наперед.', games: [
   { href: '/games/chess', kind: 'chess', title: 'Шахи', desc: 'Класичні шахи — проти машини (три рівні) або вдвох. Тренують планування й передбачення ходів.' },
   { href: '/games/checkers', kind: 'checkers', title: 'Шашки', desc: 'Класичні шашки — проти комп’ютера (три рівні) або вдвох. Тренують планування й передбачення ходів.' },
+  { href: '/games/narde', kind: 'narde', title: 'Довгі нарди', desc: 'Класичні довгі нарди проти комп’ютера — три рівні. Проведіть 15 шашок додому й винесіть першими. Підрахунок ходів і планування.' },
   { href: '/games/domino', kind: 'domino', title: 'Доміно', desc: 'Класичне «центрове» доміно проти комп’ютера — три рівні. Підрахунок очок і планування ходів; приємна гра для будь-якого віку.' },
   { href: '/games/sudoku', kind: 'sudoku', title: 'Судоку', desc: 'Класична логічна головоломка з цифрами — три рівні, у кожної єдиний розвʼязок. Мова не потрібна. Тренує логіку й зосередженість.' },
-  { href: '/games/narde', kind: 'narde', title: 'Довгі нарди', desc: 'Класичні довгі нарди проти комп’ютера — три рівні. Проведіть 15 шашок додому й винесіть першими. Підрахунок ходів і планування.' },
+  { href: '/games/maze', kind: 'maze', title: 'Лабіринт', desc: 'Знайдіть вихід із лабіринту — вправа на просторове мислення й уявну «карту» місцевості.' },
+  ] },
+  { id: 'slova', title: 'Слова', lead: 'Ігри для словникового запасу українською.', games: [
+  { href: '/games/slovo', kind: 'slovo', title: 'Гра «Слово»', desc: 'Вгадайте приховане слово з 5, 6 чи 7 літер — українська гра в слова, як Wordle. Тренує словниковий запас, увагу й логіку. Зручна й з екранним читачем.' },
+  { href: '/games/fluency', kind: 'fluency', title: 'Назви якнайбільше', desc: 'Називайте вголос якнайбільше слів на тему чи літеру за хвилину. Весела вправа на словниковий запас — добре грати й у компанії.' },
+  ] },
 ]
+const EVIDENCE_HREFS = ['/games/flash', '/games/attention']
 
 function GameCard({ game, evidence }: { game: Game; evidence: boolean }) {
   return (
@@ -106,8 +112,7 @@ export default function GamesPage() {
           Ігри для мозку
         </h1>
         <p style={{ fontSize: 16.5, lineHeight: 1.6, color: TEXT_SOFT, margin: '0 0 26px' }}>
-          Безкоштовні вправи для пам’яті, уваги та мислення. Для будь-якого віку —
-          грайте у своєму темпі, без поспіху й таймера.
+          Безкоштовні ігри українською, які тренують памʼять, увагу й логіку. Грайте у своєму темпі, без реєстрації.
         </p>
 
         {/* 11.11.2026: перелінковка на гру для школярів «Моя Україна на мапі». */}
@@ -117,17 +122,15 @@ export default function GamesPage() {
           <div style={{ fontSize: 15.5, color: TEXT_SOFT, lineHeight: 1.5, marginTop: 4 }}>Нова гра для школярів: понад 100 запитань про міста, історію й памʼять України, «Знайди місто на мапі» і рейтинг шкіл →</div>
         </a>
 
-        <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: GOLD_LIGHT, margin: '0 0 12px 2px', textShadow: '0 0 12px rgba(239,159,39,0.4)' }}>
-          З наукових досліджень
-        </div>
-        {EVIDENCE.map((g) => <GameCard key={g.href} game={g} evidence />)}
+        {GROUPS.map((g, gi) => (
+          <section key={g.id} aria-labelledby={`games-${g.id}`} style={{ marginTop: gi === 0 ? 0 : 26 }}>
+            <h2 id={`games-${g.id}`} style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: GOLD_LIGHT, margin: '0 0 6px 2px', textShadow: '0 0 12px rgba(239,159,39,0.4)' }}>{g.title}</h2>
+            <p style={{ fontSize: 15, lineHeight: 1.5, color: TEXT_SOFT, margin: '0 0 12px 2px' }}>{g.lead}</p>
+            {g.games.map((game) => <GameCard key={game.href} game={game} evidence={EVIDENCE_HREFS.includes(game.href)} />)}
+          </section>
+        ))}
 
-        <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: GOLD_LIGHT, margin: '20px 0 12px 2px', textShadow: '0 0 12px rgba(239,159,39,0.4)' }}>
-          Корисні вправи
-        </div>
-        {USEFUL.map((g) => <GameCard key={g.href} game={g} evidence={false} />)}
-
-        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', marginTop: 22, lineHeight: 1.5 }}>
+        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', marginTop: 22, lineHeight: 1.5 }}>
           Матеріал має інформаційний характер і не є медичною консультацією. За потреби звертайтеся до лікаря.
         </p>
       </div>
