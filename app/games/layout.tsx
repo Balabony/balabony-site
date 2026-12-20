@@ -11,6 +11,7 @@
 // 20.12.2026: «ігри для мозку» шукають ~20 разів на місяць, «ігри» — 246 000
 // (Планувальник ключових слів). Назву перебудовано навколо «ігри онлайн безкоштовно» (погодив Назар).
 import type { Metadata } from 'next'
+import GamesMoreLinks from '../components/GamesMoreLinks'
 
 export const metadata: Metadata = {
   title: 'Ігри онлайн безкоштовно українською: шахи, судоку, нарди, «Слово» · Balabony',
@@ -34,6 +35,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* 01.11.2026: розмітка schema.org для Google і ШІ-пошуку */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Головна', item: 'https://balabony.com/' }, { '@type': 'ListItem', position: 2, name: 'Ігри', item: 'https://balabony.com/games' }] }]) }} />
       {children}
+      {/* 20.12.2026: перелінковка внизу всіх сторінок ігор (погодив Назар) */}
+      <GamesMoreLinks />
     </>
   )
 }
