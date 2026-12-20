@@ -3,8 +3,9 @@
 // FILE: app/games/slovo/page.tsx
 // 20.12.2026: гра «Слово» — українська гра в слова на зразок Wordle.
 // Правила й налаштування перенесено зі storriss.com/game (5, 6 чи 7 літер,
-// стільки ж спроб, два рівні, одна підказка на вибрану клітинку, «Здатися»,
-// без обмеження часу). Код і словник зроблено заново.
+// стільки ж спроб, одна підказка на вибрану клітинку, «Здатися», без
+// обмеження часу). Код і словник зроблено заново. 20.12.2026: за проханням
+// Назара лише прості слова (близько 1000) і без «складного» рівня.
 // Доступність: гру можна пройти лише з клавіатури та екранного читача —
 // поле для слова, оголошення результату кожної спроби текстом, стан літер
 // на клавішах у підписах, а клітинки різняться не тільки кольором, а й
@@ -20,7 +21,6 @@ const MISS_BG = '#22303F', MISS_TEXT = '#8796A8';
 
 /* ===================== ЛОГІКА ===================== */
 type Len = 5 | 6 | 7;
-type Level = 'easy' | 'hard';
 type Mark = 'hit' | 'near' | 'miss';
 type Phase = 'idle' | 'play' | 'won' | 'lost';
 
@@ -56,8 +56,8 @@ function evaluate(guess: string[], secret: string[]): Mark[] {
 }
 const RANK: Record<Mark, number> = { miss: 0, near: 1, hit: 2 };
 
-function pickSecret(level: Level, len: Len): string {
-  const list = SECRET_WORDS[level][len] || SECRET_WORDS.easy[len];
+function pickSecret(len: Len): string {
+  const list = SECRET_WORDS[len];
   let recent: string[] = [];
   try { recent = JSON.parse(localStorage.getItem('bb-slovo-recent') || '[]'); } catch { /* немає сховища */ }
   const fresh = list.filter((w) => !recent.includes(w));
@@ -72,7 +72,6 @@ let dictCache: Record<string, Set<string>> | null = null;
 /* ===================== СТОРІНКА ===================== */
 export default function SlovoPage() {
   const [len, setLen] = useState<Len>(5);
-  const [level, setLevel] = useState<Level>('easy');
   const [phase, setPhase] = useState<Phase>('idle');
   const [secret, setSecret] = useState('');
   const [guesses, setGuesses] = useState<string[]>([]);
@@ -113,14 +112,14 @@ export default function SlovoPage() {
 
   const speak = (text: string) => { setAnnounce(''); setTimeout(() => setAnnounce(text), 30); };
 
-  const start = useCallback((lv: Level = level, ln: Len = len) => {
-    const w = pickSecret(lv, ln);
+  const start = useCallback((ln: Len = len) => {
+    const w = pickSecret(ln);
     setSecret(w); setGuesses([]); setCurrent(''); setMessage('');
     setHintUsed(false); setHintPicking(false); setHintPos(null);
     setPhase('play');
     speak(`Нова гра. Загадано слово з ${ln} літер, у вас ${ln} спроб. Наберіть слово й натисніть Enter.`);
     setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 50);
-  }, [level, len]);
+  }, [len]);
 
   const submit = useCallback(() => {
     if (phase !== 'play') return;
@@ -179,8 +178,7 @@ export default function SlovoPage() {
     setPhase('lost'); speak(`Ви здалися. Загадане слово — «${wordShow(secret)}».`);
     setTimeout(() => endRef.current?.focus(), 80);
   };
-  const changeLen = (n: Len) => { setLen(n); if (phase !== 'idle') start(level, n); };
-  const changeLevel = (lv: Level) => { setLevel(lv); if (phase !== 'idle') start(lv, len); };
+  const changeLen = (n: Len) => { setLen(n); if (phase !== 'idle') start(n); };
 
   /* ---- стилі ---- */
   const wrap: React.CSSProperties = { background: `linear-gradient(180deg, ${NAVY} 0%, ${NAVY2} 50%, ${NAVY} 100%)`, color: TEXT_DESC, padding: '28px 4% calc(96px + env(safe-area-inset-bottom, 0px))', fontFamily: 'Montserrat, sans-serif', display: 'flex', flexDirection: 'column', alignItems: 'center', minHeight: '100vh' };
@@ -246,12 +244,6 @@ export default function SlovoPage() {
         </p>
 
         {/* налаштування */}
-        <div style={label} id="slovo-level">Рівень</div>
-        <div style={ROW} role="group" aria-labelledby="slovo-level">
-          {(['easy', 'hard'] as Level[]).map((lv) => (
-            <button key={lv} className="bb-btn" style={plaque(level === lv)} aria-pressed={level === lv} onClick={() => changeLevel(lv)}>{lv === 'easy' ? 'Легко' : 'Складно'}</button>
-          ))}
-        </div>
         <div style={label} id="slovo-len">Літер у слові</div>
         <div style={ROW} role="group" aria-labelledby="slovo-len">
           {([5, 6, 7] as Len[]).map((n) => (
@@ -270,7 +262,7 @@ export default function SlovoPage() {
           <section aria-label="Гра" style={{ marginTop: 8 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, color: TEXT_SOFT, margin: '4px 0 10px' }}>
               <span>Спроба {Math.min(guesses.length + (phase === 'play' ? 1 : 0), len)} з {len}</span>
-              <span>{level === 'easy' ? 'Легко' : 'Складно'} · {len} літер</span>
+              <span>{len} літер</span>
             </div>
 
             {hintPos !== null && (
@@ -390,7 +382,6 @@ export default function SlovoPage() {
           <div style={detailsBody}>
             <p><b>Що треба зробити.</b><br />Вгадати приховане слово. Це завжди іменник у називному відмінку, наприклад «книга» чи «сонце».</p>
             <p><b>Скільки літер і спроб.</b><br />Оберіть слово з пʼяти, шести або семи літер. Спроб стільки ж, скільки літер: для слова з пʼяти літер — пʼять спроб, із шести — шість, із семи — сім.</p>
-            <p><b>Рівні.</b><br />«Легко» — щоденні слова, «Складно» — рідші, але знайомі слова. Спочатку стоїть легкий рівень.</p>
             <p><b>Як вводити.</b><br />Набирайте слово на клавіатурі під полем гри або на своїй, тоді натисніть Enter чи «Перевірити». Апостроф, як у слові «мʼята», — це окрема клітинка.</p>
             <p><b>Що показують клітинки.</b><br />Золота клітинка з рискою — літера є в слові й стоїть на своєму місці. Клітинка з пунктирною рамкою й крапкою — літера є, але в іншому місці. Темна — такої літери в слові немає. Ті самі позначки зʼявляються й на клавішах.</p>
             <p><b>Підказка.</b><br />Одну літеру можна відкрити: натисніть «Підказка» й оберіть, яку саме за номером.</p>
