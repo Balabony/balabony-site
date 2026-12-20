@@ -357,7 +357,9 @@ async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, im
   fd.append('visible', 'on')
   fd.append('published_at', when)
   fd.append('show_date', 'on')
-  fd.append('excerpt', n.excerpt)
+  // 20.12.2026 (Богдан: «відділи заголовок і зачин»): у списку рубрики заголовок — рядковий <a>, тож його
+  // відступ знизу не діє. Зачин сайт виводить як HTML, тому відбивку даємо порожнім блоком на початку.
+  fd.append('excerpt', `<span style="display:block;padding-top:10px"></span>${esc(n.excerpt)}`)
   fd.append('slug', slug)
   fd.append('content', contentHtml(n, item, kyivNow().day))
   fd.append('video_link', '')
