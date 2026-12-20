@@ -98,6 +98,11 @@ function kyivDay(offsetDays = 0): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d)
 }
 
+/** Список постів від найпізнішої дати розміщення: заплановані «Долі» завжди на перших сторінках, хоч скільки новин виходить щодня. */
+function listUrl(page: number): string {
+  return `${BASE}/posts?order_by=published_at&sort_order=desc&page=${page}`
+}
+
 async function makeVisible(jar: Jar, id: number): Promise<void> {
   const page = await vGet(jar, `${BASE}/posts/${id}/edit`)
   if (page.status !== 200) throw new Error(`форма поста ${id}: ${page.status} (чи є в ролі право Edit Posts?)`)
@@ -121,11 +126,12 @@ export async function openScheduledDoli(opts: { dry?: boolean } = {}): Promise<O
   const jar = await login()
   const rows: ListRow[] = []
   for (let p = 1; p <= MAX_PAGES; p++) {
-    const page = await vGet(jar, `${BASE}/posts?page=${p}`)
+    const page = await vGet(jar, listUrl(p))
     if (page.status !== 200) throw new Error(`список постів: ${page.status}`)
     const part = parseAdminList(page.html)
     if (!part.length) break
     rows.push(...part)
+    if (part.every((r) => r.date < from)) break
   }
   const candidates = rows
     .filter((r) => r.hidden && r.categories.toUpperCase().includes(RUBRIC) && r.date >= from && r.date <= today)
@@ -149,10 +155,11 @@ export async function upcomingDoli(days = 40): Promise<{ scanned: number; rows: 
   const to = new Date(Date.now() + days * 86400_000).toISOString().slice(0, 10)
   const rows: ListRow[] = []
   for (let p = 1; p <= MAX_PAGES; p++) {
-    const page = await vGet(jar, `${BASE}/posts?page=${p}`)
+    const page = await vGet(jar, listUrl(p))
     const part = parseAdminList(page.html)
     if (!part.length) break
     rows.push(...part)
+    if (part.every((r) => r.date < kyivDay())) break
   }
   return { scanned: rows.length, rows: rows.filter((r) => r.hidden && r.categories.toUpperCase().includes(RUBRIC) && r.date <= to).sort((a, b) => a.date.localeCompare(b.date)) }
 }
