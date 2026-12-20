@@ -195,7 +195,8 @@ async function write(item: Item, article: string): Promise<ShowbizNews | null> {
       '— літературна українська: без русизмів, кальок і канцеляриту; перевір відмінки й узгодження;',
       '— без оцінок і клікбейту («шок», «ви не повірите»), без емодзі;',
       '— обсяг тексту 150–250 слів;',
-      '— lead: вступ, 1–2 речення з головним фактом (буде виділений жирним);',
+      '— lead: вступ, 1–2 речення з головним фактом (буде виділений окремим блоком);',
+      '— в абзацах {"type":"p"} виділи **подвійними зірочками** 2–4 ключові факти або імена (не цілі речення, не більше одного виділення на абзац);',
       '— blocks: далі по порядку: абзаци {"type":"p"} по 2–3 речення; якщо в матеріалі є пряма мова, одна цитата окремим блоком {"type":"quote"} у лапках «» з указанням, хто сказав, після тире; якщо абзаців 4 і більше, один короткий підзаголовок {"type":"h"} (до 60 знаків, без крапки) перед другою частиною;',
       '— title: заголовок новини до 100 знаків, звичайне речення, з ім’ям зірки;',
       '— h1: інше формулювання того самого заголовка, до 100 знаків;',
@@ -239,12 +240,21 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // Стилі вбудовані в теги: у шаблоні Storriss абзаци йдуть без відступів, а <style> ламає сторінку.
 const ST = {
   p: 'margin:0 0 16px;line-height:1.7',
-  lead: 'margin:0 0 18px;line-height:1.6;font-size:1.1em;font-weight:700',
-  h: 'margin:28px 0 12px;font-size:1.3em;font-weight:700;line-height:1.3',
+  // Вступ окремим блоком: шаблон сайту сам ставить над текстом підпис «Життєві історії», тож відсуваємо від нього.
+  lead: 'margin:22px 0 22px;padding:16px 20px;background:#F3F5F8;border-left:4px solid #14253B;line-height:1.6;font-size:1.1em;font-weight:700',
+  h: 'margin:30px 0 12px;font-size:1.35em;font-weight:700;line-height:1.3',
   quote: 'margin:24px 0;padding:16px 22px;border-left:4px solid #EF9F27;background:#FBF4E6;font-style:italic;font-size:1.05em;line-height:1.6',
   src: 'margin:26px 0 12px;padding-top:14px;border-top:1px solid #e2e2e2;font-size:0.95em;color:#555',
   also: 'margin:0 0 16px;padding:14px 18px;background:#14253B;color:#F7F1E6;border-radius:8px;line-height:1.6',
   alsoLink: 'color:#EF9F27;font-weight:700;text-decoration:underline',
+}
+
+export function sourceHome(link: string): string {
+  try {
+    return new URL(link).origin + '/'
+  } catch {
+    return link
+  }
 }
 
 const MONTHS = ['sichen', 'lutuy', 'berezen', 'kviten', 'traven', 'cherven', 'lupen', 'serpen', 'veresen', 'jovten', 'lustopad', 'gruden']
@@ -255,15 +265,19 @@ export function holidaysUrl(day: string): string {
   return `https://storriss.com/calendar/${MONTHS[m - 1]}/${y}`
 }
 
+/** **так** у тексті моделі → <strong> (після екранування). */
+const rich = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*\*/g, '')
+
 export function contentHtml(n: ShowbizNews, item: Item, day: string): string {
-  const parts = [`<p style="${ST.lead}">${esc(n.lead)}</p>`]
+  const parts = [`<p style="${ST.lead}">${esc(n.lead.replace(/\*\*/g, ''))}</p>`]
   for (const b of n.blocks) {
-    if (b.type === 'h') parts.push(`<h3 style="${ST.h}">${esc(b.text)}</h3>`)
-    else if (b.type === 'quote') parts.push(`<blockquote style="${ST.quote}">${esc(b.text)}</blockquote>`)
-    else parts.push(`<p style="${ST.p}">${esc(b.text)}</p>`)
+    if (b.type === 'h') parts.push(`<h2 style="${ST.h}">${esc(b.text.replace(/\*\*/g, ''))}</h2>`)
+    else if (b.type === 'quote') parts.push(`<blockquote style="${ST.quote}">${esc(b.text.replace(/\*\*/g, ''))}</blockquote>`)
+    else parts.push(`<p style="${ST.p}">${rich(b.text)}</p>`)
   }
   // Погоджено 20.12.2026: джерело один раз, гарним посиланням; далі рядок про свята й гороскоп.
-  parts.push(`<p style="${ST.src}">Оригінал англійською: <a href="${esc(item.link)}" target="_blank" rel="nofollow noopener">${esc(item.source)}</a></p>`)
+  // 20.12.2026 (Богдан): лише посилання на головну сайту джерела, не на саму статтю.
+  parts.push(`<p style="${ST.src}">Джерело: <a href="${esc(sourceHome(item.link))}" target="_blank" rel="nofollow noopener">${esc(item.source)}</a></p>`)
   parts.push(
     `<p style="${ST.also}">Також на Storriss: <a href="${holidaysUrl(day)}" style="${ST.alsoLink}">яке сьогодні свято</a> і <a href="https://storriss.com/horoscope/tomorrow" style="${ST.alsoLink}">гороскоп на завтра</a>.</p>`,
   )
@@ -335,7 +349,8 @@ async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, im
   fd.append('slug', slug)
   fd.append('content', contentHtml(n, item, kyivNow().day))
   fd.append('video_link', '')
-  fd.append('source', item.source)
+  // Порожньо: інакше шаблон показує «Джерело» ще й угорі. Джерело — один раз, у кінці тексту.
+  fd.append('source', '')
   // Порожньо: шаблон показує це поле внизу сирою адресою. Посилання стоїть у тексті.
   fd.append('source_link', '')
   fd.append('other_posts', otherPosts)
