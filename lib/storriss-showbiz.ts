@@ -175,7 +175,8 @@ async function pick(items: Item[], recent: string[]): Promise<Item | null> {
   return r && Number.isInteger(r.index) && r.index >= 0 && r.index < items.length ? items[r.index] : null
 }
 
-export type ShowbizNews = { skip?: string; title: string; h1: string; excerpt: string; paragraphs: string[]; meta_description: string; img_desc: string }
+export type Block = { type: 'p' | 'h' | 'quote'; text: string }
+export type ShowbizNews = { skip?: string; title: string; h1: string; excerpt: string; lead: string; blocks: Block[]; meta_description: string; img_desc: string }
 
 async function write(item: Item, article: string): Promise<ShowbizNews | null> {
   const raw = await ask(
@@ -193,14 +194,16 @@ async function write(item: Item, article: string): Promise<ShowbizNews | null> {
       '— назви фільмів і шоу: офіційна українська назва, якщо вона відома, інакше оригінальна назва в лапках «»;',
       '— літературна українська: без русизмів, кальок і канцеляриту; перевір відмінки й узгодження;',
       '— без оцінок і клікбейту («шок», «ви не повірите»), без емодзі;',
-      '— обсяг тексту 120–220 слів, 3–4 абзаци;',
+      '— обсяг тексту 150–250 слів;',
+      '— lead: вступ, 1–2 речення з головним фактом (буде виділений жирним);',
+      '— blocks: далі по порядку: абзаци {"type":"p"} по 2–3 речення; якщо в матеріалі є пряма мова, одна цитата окремим блоком {"type":"quote"} у лапках «» з указанням, хто сказав, після тире; якщо абзаців 4 і більше, один короткий підзаголовок {"type":"h"} (до 60 знаків, без крапки) перед другою частиною;',
       '— title: заголовок новини до 100 знаків, звичайне речення, з ім’ям зірки;',
       '— h1: інше формулювання того самого заголовка, до 100 знаків;',
       '— excerpt: 1–2 речення, до 220 знаків, суть новини;',
       '— meta_description: до 160 знаків;',
       '— img_desc: до 80 знаків, про що новина (для підпису картинки).',
       '',
-      'Поверни лише JSON: {"title": "...", "h1": "...", "excerpt": "...", "paragraphs": ["...", "..."], "meta_description": "...", "img_desc": "..."}',
+      'Поверни лише JSON: {"title": "...", "h1": "...", "excerpt": "...", "lead": "...", "blocks": [{"type": "p", "text": "..."}], "meta_description": "...", "img_desc": "..."}',
       '',
       `Видання: ${item.source}`,
       `Заголовок оригіналу: ${item.title}`,
@@ -214,13 +217,17 @@ async function write(item: Item, article: string): Promise<ShowbizNews | null> {
   const r = json<ShowbizNews>(raw)
   if (!r) return null
   if (r.skip) return r
-  if (!r.title || !Array.isArray(r.paragraphs) || !r.paragraphs.length) return null
+  if (!r.title || !r.lead || !Array.isArray(r.blocks) || !r.blocks.length) return null
   const clip = (s: string, n: number) => (s ?? '').replace(/\s+/g, ' ').trim().slice(0, n)
   return {
     title: clip(r.title, 110),
     h1: clip(r.h1 || r.title, 110),
     excerpt: clip(r.excerpt, 260),
-    paragraphs: r.paragraphs.map((p) => clip(p, 1500)).filter(Boolean),
+    lead: clip(r.lead, 500),
+    blocks: r.blocks
+      .filter((b) => b && (b.type === 'p' || b.type === 'h' || b.type === 'quote') && typeof b.text === 'string')
+      .map((b) => ({ type: b.type, text: clip(b.text, b.type === 'h' ? 80 : 1500) }))
+      .filter((b) => b.text),
     meta_description: clip(r.meta_description || r.excerpt, 170),
     img_desc: clip(r.img_desc || r.title, 100),
   }
@@ -228,9 +235,39 @@ async function write(item: Item, article: string): Promise<ShowbizNews | null> {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-export function contentHtml(n: ShowbizNews, item: Item): string {
-  const ps = n.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n')
-  return `${ps}\n<p>Джерело: <a href="${esc(item.link)}" target="_blank" rel="nofollow noopener">${esc(item.source)}</a></p>`
+// Оформлення новини (20.12.2026, Богдан: «оформи красиво, структуруй, виділяй»).
+// Стилі вбудовані в теги: у шаблоні Storriss абзаци йдуть без відступів, а <style> ламає сторінку.
+const ST = {
+  p: 'margin:0 0 16px;line-height:1.7',
+  lead: 'margin:0 0 18px;line-height:1.6;font-size:1.1em;font-weight:700',
+  h: 'margin:28px 0 12px;font-size:1.3em;font-weight:700;line-height:1.3',
+  quote: 'margin:24px 0;padding:16px 22px;border-left:4px solid #EF9F27;background:#FBF4E6;font-style:italic;font-size:1.05em;line-height:1.6',
+  src: 'margin:26px 0 12px;padding-top:14px;border-top:1px solid #e2e2e2;font-size:0.95em;color:#555',
+  also: 'margin:0 0 16px;padding:14px 18px;background:#14253B;color:#F7F1E6;border-radius:8px;line-height:1.6',
+  alsoLink: 'color:#EF9F27;font-weight:700;text-decoration:underline',
+}
+
+const MONTHS = ['sichen', 'lutuy', 'berezen', 'kviten', 'traven', 'cherven', 'lupen', 'serpen', 'veresen', 'jovten', 'lustopad', 'gruden']
+
+/** Сторінка «Яке сьогодні свято?» на Storriss для місяця, коли вийшла новина. */
+export function holidaysUrl(day: string): string {
+  const [y, m] = day.split('-').map(Number)
+  return `https://storriss.com/calendar/${MONTHS[m - 1]}/${y}`
+}
+
+export function contentHtml(n: ShowbizNews, item: Item, day: string): string {
+  const parts = [`<p style="${ST.lead}">${esc(n.lead)}</p>`]
+  for (const b of n.blocks) {
+    if (b.type === 'h') parts.push(`<h3 style="${ST.h}">${esc(b.text)}</h3>`)
+    else if (b.type === 'quote') parts.push(`<blockquote style="${ST.quote}">${esc(b.text)}</blockquote>`)
+    else parts.push(`<p style="${ST.p}">${esc(b.text)}</p>`)
+  }
+  // Погоджено 20.12.2026: джерело один раз, гарним посиланням; далі рядок про свята й гороскоп.
+  parts.push(`<p style="${ST.src}">Оригінал англійською: <a href="${esc(item.link)}" target="_blank" rel="nofollow noopener">${esc(item.source)}</a></p>`)
+  parts.push(
+    `<p style="${ST.also}">Також на Storriss: <a href="${holidaysUrl(day)}" style="${ST.alsoLink}">яке сьогодні свято</a> і <a href="https://storriss.com/horoscope/tomorrow" style="${ST.alsoLink}">гороскоп на завтра</a>.</p>`,
+  )
+  return parts.join('\n')
 }
 
 // ---------- Voyager ----------
@@ -296,10 +333,11 @@ async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, im
   fd.append('show_date', 'on')
   fd.append('excerpt', n.excerpt)
   fd.append('slug', slug)
-  fd.append('content', contentHtml(n, item))
+  fd.append('content', contentHtml(n, item, kyivNow().day))
   fd.append('video_link', '')
   fd.append('source', item.source)
-  fd.append('source_link', item.link)
+  // Порожньо: шаблон показує це поле внизу сирою адресою. Посилання стоїть у тексті.
+  fd.append('source_link', '')
   fd.append('other_posts', otherPosts)
   for (const id of CATEGORY_IDS) fd.append('post_belongstomany_category_relationship[]', id)
   fd.append('plushka', 'Новини зірок')
@@ -402,7 +440,7 @@ export async function runShowbiz(opts: { count?: number; dry?: boolean; budgetMs
 
     if (opts.dry) {
       report.preview = report.preview ?? []
-      report.preview.push({ title: n.title, html: contentHtml(n, item) })
+      report.preview.push({ title: n.title, html: contentHtml(n, item, day) })
       continue
     }
 
