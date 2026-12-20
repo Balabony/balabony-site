@@ -15,6 +15,8 @@ const HOOK_LH = 70
 export const DARK = '#17130e'
 export const GOLD = '#EF9F27'
 export const BEIGE = '#f6ecd9'
+// 20.12.2026: рамка картки біла — чорна виглядала траурно (прохання Назара).
+export const FRAME = '#ffffff'
 
 const reEsc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
@@ -116,8 +118,8 @@ export type CardProps = {
 
 export function CardView(p: CardProps): ReactElement {
   return (
-    <div style={{ width: '100%', height: '100%', display: 'flex', background: DARK, padding: 24, fontFamily: 'Lora', boxSizing: 'border-box' }}>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: `2px solid ${GOLD}`, borderRadius: 14, padding: '20px 34px 0', background: DARK, boxSizing: 'border-box' }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', background: FRAME, padding: 24, fontFamily: 'Lora', boxSizing: 'border-box' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: `2px solid ${GOLD}`, borderRadius: 14, padding: '20px 34px 0', background: FRAME, boxSizing: 'border-box' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 14 }}>
           <div style={{ display: 'flex', color: GOLD, fontSize: 60, letterSpacing: 6, fontWeight: 600 }}>balabony.com</div>
         </div>
