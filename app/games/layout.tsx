@@ -8,15 +8,17 @@
 // файлу сторінка успадковувала заголовок і опис головної, і в Google
 // вони дублювалися на десятках адрес.
 // 20.12.2026: назву й опис переписано під пошукові запити (погодив Назар).
+// 20.12.2026: «ігри для мозку» шукають ~20 разів на місяць, «ігри» — 246 000
+// (Планувальник ключових слів). Назву перебудовано навколо «ігри онлайн безкоштовно» (погодив Назар).
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Ігри для мозку онлайн безкоштовно: памʼять, увага, логіка · Balabony',
+  title: 'Ігри онлайн безкоштовно українською: шахи, судоку, нарди, «Слово» · Balabony',
   description:
     '15 безкоштовних ігор і вправ українською: «Слово», шахи, судоку, нарди, доміно, вправи на памʼять і увагу. Без реєстрації, просто в браузері.',
   alternates: { canonical: 'https://balabony.com/games' },
   openGraph: {
-    title: 'Ігри для мозку онлайн безкоштовно: памʼять, увага, логіка · Balabony',
+    title: 'Ігри онлайн безкоштовно українською: шахи, судоку, нарди, «Слово» · Balabony',
     description: '15 безкоштовних ігор і вправ українською: «Слово», шахи, судоку, нарди, доміно, вправи на памʼять і увагу. Без реєстрації, просто в браузері.',
     url: 'https://balabony.com/games',
     siteName: 'Balabony',
@@ -30,7 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       {/* 01.11.2026: розмітка schema.org для Google і ШІ-пошуку */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Головна', item: 'https://balabony.com/' }, { '@type': 'ListItem', position: 2, name: 'Ігри для мозку', item: 'https://balabony.com/games' }] }]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Головна', item: 'https://balabony.com/' }, { '@type': 'ListItem', position: 2, name: 'Ігри', item: 'https://balabony.com/games' }] }]) }} />
       {children}
     </>
   )

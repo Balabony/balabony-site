@@ -29,7 +29,7 @@ const LD = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Головна', item: 'https://balabony.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Ігри для мозку', item: 'https://balabony.com/games' },
+      { '@type': 'ListItem', position: 2, name: 'Ігри', item: 'https://balabony.com/games' },
       { '@type': 'ListItem', position: 3, name: 'Гра «Слово»', item: 'https://balabony.com/games/slovo' },
     ],
   },

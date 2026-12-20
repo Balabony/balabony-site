@@ -269,7 +269,7 @@ export default function SlovoPage() {
           @media (prefers-reduced-motion: reduce) { .bb-shake { animation: none; } .bb-cell, .bb-key { transition: none; } }
         `}</style>
 
-        <nav style={{ marginBottom: 14, fontSize: 13 }}><a href="/games" style={{ color: GOLD, textDecoration: 'none' }}>← Ігри для мозку</a></nav>
+        <nav style={{ marginBottom: 14, fontSize: 13 }}><a href="/games" style={{ color: GOLD, textDecoration: 'none' }}>← Ігри</a></nav>
         <h1 style={{ fontFamily: 'Lora, serif', fontSize: 'clamp(28px,6vw,40px)', fontWeight: 600, color: GOLD_LIGHT, margin: '0 0 8px', lineHeight: 1.15, textShadow: '0 0 22px rgba(239,159,39,0.45)' }}>Гра «Слово»: вгадай слово українською</h1>
         <p style={{ fontSize: 15.5, lineHeight: 1.55, color: TEXT_SOFT, margin: '0 0 18px' }}>
           Українська гра в слова, схожа на Wordle (вордл). Відгадайте приховане слово за кілька спроб: підказки покажуть, які літери є в слові і де вони стоять.
