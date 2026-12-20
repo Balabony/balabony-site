@@ -156,3 +156,15 @@ export async function upcomingDoli(days = 40): Promise<{ scanned: number; rows: 
   }
   return { scanned: rows.length, rows: rows.filter((r) => r.hidden && r.categories.toUpperCase().includes(RUBRIC) && r.date <= to).sort((a, b) => a.date.localeCompare(b.date)) }
 }
+
+/** Перевірка доступу без змін: бот відкриває форму першої історії з черги й читає її, нічого не зберігаючи. */
+export async function checkEditAccess(): Promise<{ id: number | null; status: number | null; formOk: boolean; fields: number }> {
+  const { rows } = await upcomingDoli(40)
+  if (!rows.length) return { id: null, status: null, formOk: false, fields: 0 }
+  const jar = await login()
+  const page = await vGet(jar, `${BASE}/posts/${rows[0].id}/edit`)
+  if (page.status !== 200) return { id: rows[0].id, status: page.status, formOk: false, fields: 0 }
+  const { fields } = serializeForm(page.html)
+  const formOk = fields.some(([k]) => k === '_token') && fields.some(([k]) => k === 'title')
+  return { id: rows[0].id, status: page.status, formOk, fields: fields.length }
+}
