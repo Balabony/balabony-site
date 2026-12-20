@@ -51,6 +51,11 @@ const STATIC_PATHS = [
   '/horoscope/today',
   '/horoscope/tomorrow',
   '/horoscope/week',
+  '/pages/znaki-zodiaku',
+  '/pages/yake-sogodni-svyato',
+  '/pages/cerkovni-svyata',
+  '/pages/kalendar-2026',
+  '/pages/slova',
 ]
 
 function esc(s: string): string {
