@@ -31,6 +31,7 @@ const ROWS: string[][] = [
   ['ENTER', 'ґ', 'я', 'ч', 'с', 'м', 'и', 'т', 'ь', 'б', 'ю', 'BACK'],
 ];
 const LEN_WORDS: Record<Len, string> = { 5: 'пʼять', 6: 'шість', 7: 'сім' };
+const LEN_GEN: Record<Len, string> = { 5: 'пʼяти', 6: 'шести', 7: 'семи' };
 const MARK_TEXT: Record<Mark, string> = {
   hit: 'є, на своєму місці',
   near: 'є в слові, але в іншому місці',
@@ -253,7 +254,7 @@ export default function SlovoPage() {
 
         {phase === 'idle' && (
           <div style={{ background: CARD, borderRadius: 16, border: '1.5px solid rgba(250,199,117,0.25)', padding: '24px 18px', textAlign: 'center', marginTop: 8 }}>
-            <p style={{ fontSize: 16, color: TEXT_SOFT, margin: '0 0 16px', lineHeight: 1.5 }}>Відгадайте слово з {LEN_WORDS[len]} літер за {LEN_WORDS[len]} спроб.</p>
+            <p style={{ fontSize: 16, color: TEXT_SOFT, margin: '0 0 16px', lineHeight: 1.5 }}>Відгадайте слово з {LEN_GEN[len]} літер за {LEN_WORDS[len]} спроб.</p>
             <button className="bb-btn" style={bigBtn} onClick={() => start()}>Розпочати</button>
           </div>
         )}
@@ -295,9 +296,9 @@ export default function SlovoPage() {
 
             {/* легенда: значення клітинок словами */}
             <ul style={{ listStyle: 'none', padding: 0, margin: '12px auto 0', display: 'flex', flexWrap: 'wrap', gap: '6px 14px', justifyContent: 'center', fontSize: 13, color: TEXT_SOFT }} aria-label="Що означають клітинки">
-              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-hit" style={{ width: 22, fontSize: 12 }}>а</span>на своєму місці</li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-near" style={{ width: 22, fontSize: 12 }}>а</span>є, але деінде</li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-miss" style={{ width: 22, fontSize: 12 }}>а</span>немає в слові</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-hit" style={{ width: 28, fontSize: 14, borderRadius: 6 }}>а</span>на своєму місці</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-near" style={{ width: 28, fontSize: 14, borderRadius: 6 }}>а</span>є, але деінде</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-miss" style={{ width: 28, fontSize: 14, borderRadius: 6 }}>а</span>немає в слові</li>
             </ul>
 
             {phase === 'play' && (
