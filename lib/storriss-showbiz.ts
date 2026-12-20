@@ -52,6 +52,18 @@ function decode(s: string): string {
 const plain = (s: string) => decode(decode(s).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
 const tag = (xml: string, name: string) => xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i'))?.[1] ?? ''
 
+/** Без міток відстеження (?cmpid=…, utm_…): посилання на джерело має бути чистим. */
+export function cleanLink(u: string): string {
+  try {
+    const url = new URL(u)
+    for (const k of [...url.searchParams.keys()]) if (/^(utm_|cmpid$|ref$|src$|CMP$|at_)/i.test(k)) url.searchParams.delete(k)
+    url.hash = ''
+    return url.toString()
+  } catch {
+    return u
+  }
+}
+
 export function parseFeed(xml: string, source: string): Item[] {
   const blocks = xml.split(/<item[\s>]|<entry[\s>]/i).slice(1)
   const out: Item[] = []
@@ -61,7 +73,7 @@ export function parseFeed(xml: string, source: string): Item[] {
     if (!link) link = b.match(/<link[^>]*href="([^"]+)"/i)?.[1] ?? ''
     const date = Date.parse(plain(tag(b, 'pubDate') || tag(b, 'published') || tag(b, 'updated') || tag(b, 'dc:date')))
     const summary = plain(tag(b, 'description') || tag(b, 'summary')).slice(0, 400)
-    if (title && /^https:\/\//.test(link)) out.push({ source, title, link: link.trim(), date: Number.isFinite(date) ? date : 0, summary })
+    if (title && /^https:\/\//.test(link)) out.push({ source, title, link: cleanLink(link.trim()), date: Number.isFinite(date) ? date : 0, summary })
   }
   return out
 }
@@ -172,7 +184,8 @@ async function write(item: Item, article: string): Promise<ShowbizNews | null> {
       RULES_TOPIC,
       'Якщо матеріал не про зірку або порушує ці правила, поверни {"skip": "коротка причина"}.',
       '— пиши своїми словами, це переказ, а не дослівний переклад; не копіюй структуру речень оригіналу;',
-      '— лише факти з матеріалу; нічого не додавай від себе: ні віку, ні дат, ні фільмів, ні подробиць, яких немає в тексті;',
+      '— лише факти з матеріалу; нічого не додавай від себе чи з власних знань: ні віку, ні дат, ні ролей і фільмів («зірка фільму …»), ні подробиць, яких немає в тексті;',
+      '— кожне ім’я пиши однаково в усьому тексті й у заголовку;',
       '— якщо в тексті є пряма мова, можна передати одну коротку цитату в перекладі, в лапках «»;',
       '— імена передавай так, як їх пишуть українські медіа (Тімоті Шаламе, Дженніфер Лопес, Тейлор Свіфт);',
       '— назви фільмів і шоу: офіційна українська назва, якщо вона відома, інакше оригінальна назва в лапках «»;',
