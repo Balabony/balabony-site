@@ -22,8 +22,8 @@ export async function GET(req: NextRequest) {
   if (!authorized(req)) return NextResponse.json({ error: 'forbidden' }, { status: 403 })
   try {
     if (req.nextUrl.searchParams.get('queue') === '1') {
-      const rows = await upcomingDoli(40)
-      return NextResponse.json({ ok: true, queue: rows.map((r) => ({ id: r.id, date: r.date, title: r.title })) })
+      const { scanned, rows } = await upcomingDoli(40)
+      return NextResponse.json({ ok: true, scanned, queue: rows.map((r) => ({ id: r.id, date: r.date, title: r.title })) })
     }
     const report = await openScheduledDoli({ dry: req.nextUrl.searchParams.get('dry') === '1' })
     console.log('[cron storriss-doli-open]', JSON.stringify(report))
