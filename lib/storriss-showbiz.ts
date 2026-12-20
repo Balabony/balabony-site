@@ -30,7 +30,27 @@ const UA = 'Mozilla/5.0 (compatible; Storriss-news/1.0; +https://storriss.com)'
 const MODEL = 'claude-sonnet-4-6'
 export const DAILY_LIMIT = 5
 const PLACEHOLDER_URL = 'https://balabony.com/storriss/vip-zahlushka-novyny-zirok.jpg'
-const CATEGORY_IDS = ['42', '29'] // Факти, Люди
+// 20.12.2026 (Богдан): «люди і долі — це різні рубрики… новини не повинні дублюватись, готуй окремі новини».
+// Кожна новина йде лише в ОДНУ рубрику, і для кожної рубрики окремий відбір. У «Долі» новини зірок не йдуть.
+export type Rubric = 'fakty' | 'lyudi'
+export const RUBRICS: Record<Rubric, { id: string; name: string; take: string; skip: string }> = {
+  fakty: {
+    id: '42',
+    name: 'Факти',
+    take: 'новини про роботу зірок: нові фільми й серіали, ролі, зйомки, прем’єри, трейлери, музичні релізи, концерти й тури, нагороди, телешоу',
+    skip: 'особисте життя, сім’ю, стосунки, спогади (це для рубрики «Люди»)',
+  },
+  lyudi: {
+    id: '29',
+    name: 'Люди',
+    take: 'людські історії зірок: особисте життя, сім’я, діти, стосунки, весілля, зізнання, спогади й думки в інтерв’ю',
+    skip: 'анонси фільмів, релізів, прем’єр і нагород без особистої історії (це для рубрики «Факти»)',
+  },
+}
+/** Cron о 05, 11, 17 UTC ставить «Факти», о 08 і 14 UTC — «Люди»: 3 + 2 = 5 новин на день. */
+export function rubricForNow(d = new Date()): Rubric {
+  return [8, 14].includes(d.getUTCHours()) ? 'lyudi' : 'fakty'
+}
 
 export const FEEDS: { name: string; url: string }[] = [
   { name: 'Just Jared', url: 'https://www.justjared.com/feed/' },
@@ -110,6 +130,7 @@ async function ensureTable() {
     kyiv_day date not null,
     created_at timestamptz not null default now()
   )`)
+  await dbQuery(`alter table storriss_showbiz add column if not exists rubric text`)
 }
 
 function kyivNow() {
@@ -151,12 +172,13 @@ const RULES_TOPIC = [
   'Не беремо смерть чи хворобу дитини, відверто сексуальні теми, чутки без джерела.',
 ].join('\n')
 
-async function pick(items: Item[], recent: string[]): Promise<Item | null> {
+async function pick(items: Item[], recent: string[], rubric: Rubric): Promise<Item | null> {
   const list = items.map((it, i) => `${i}. [${it.source}] ${it.title} — ${it.summary.slice(0, 200)}`).join('\n')
   const raw = await ask(
     [
       'Ти редактор розділу новин шоу-бізнесу українського сайту для широкої аудиторії (переважно жінки 35+).',
-      'З переліку свіжих новин іноземних видань обери ОДНУ найцікавішу для такого читача.',
+      `З переліку свіжих новин іноземних видань обери ОДНУ найцікавішу для такого читача для рубрики «${RUBRICS[rubric].name}».`,
+      `Ця рубрика бере ${RUBRICS[rubric].take}. Не бере ${RUBRICS[rubric].skip}.`,
       RULES_TOPIC,
       'Не обирай новину про людину чи подію, про яку вже писали останніми днями (перелік нижче).',
       'Перевага: відомі в Україні імена, світлі або людські історії (весілля, діти, нові ролі, нагороди, прем’єри, зізнання в інтерв’ю).',
@@ -178,10 +200,10 @@ async function pick(items: Item[], recent: string[]): Promise<Item | null> {
 export type Block = { type: 'p' | 'h' | 'quote'; text: string }
 export type ShowbizNews = { skip?: string; title: string; h1: string; excerpt: string; lead: string; blocks: Block[]; meta_description: string; img_desc: string }
 
-async function write(item: Item, article: string): Promise<ShowbizNews | null> {
+async function write(item: Item, article: string, rubric: Rubric): Promise<ShowbizNews | null> {
   const raw = await ask(
     [
-      'Напиши новину українською мовою для рубрики «Факти і люди» сайту Storriss за матеріалом іноземного видання.',
+      `Напиши новину українською мовою для рубрики «${RUBRICS[rubric].name}» сайту Storriss за матеріалом іноземного видання. Рубрика про ${RUBRICS[rubric].take}.`,
       '',
       'Правила:',
       RULES_TOPIC,
@@ -340,7 +362,7 @@ async function placeholder(): Promise<ArrayBuffer> {
   return r.arrayBuffer()
 }
 
-async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, img: ArrayBuffer): Promise<void> {
+async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, img: ArrayBuffer, rubric: Rubric): Promise<void> {
   const page = await vGet(jar, `${BASE}/posts/create`)
   if (page.status !== 200) throw new Error(`форма нового поста: ${page.status} (чи є в ролі право Add Posts?)`)
   const token = page.html.match(/name="_token"\s+value="([^"]+)"/)?.[1]
@@ -368,7 +390,7 @@ async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, im
   // Порожньо: шаблон показує це поле внизу сирою адресою. Посилання стоїть у тексті.
   fd.append('source_link', '')
   fd.append('other_posts', otherPosts)
-  for (const id of CATEGORY_IDS) fd.append('post_belongstomany_category_relationship[]', id)
+  fd.append('post_belongstomany_category_relationship[]', RUBRICS[rubric].id)
   fd.append('plushka', 'Новини зірок')
   fd.append('meta_title', n.title)
   fd.append('meta_description', n.meta_description)
@@ -391,6 +413,7 @@ async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, im
 
 export type ShowbizReport = {
   day: string
+  rubric: string
   postedToday: number
   feeds: { name: string; url: string; items: number; error?: string }[]
   posted: { title: string; slug: string; source: string }[]
@@ -399,14 +422,15 @@ export type ShowbizReport = {
   stoppedBecause?: string
 }
 
-export async function runShowbiz(opts: { count?: number; dry?: boolean; budgetMs?: number } = {}): Promise<ShowbizReport> {
+export async function runShowbiz(opts: { count?: number; dry?: boolean; budgetMs?: number; rubric?: Rubric } = {}): Promise<ShowbizReport> {
+  const rubric = opts.rubric ?? rubricForNow()
   const started = Date.now()
   const budget = opts.budgetMs ?? 240_000
   await ensureTable()
   const { day } = kyivNow()
   const todayRes = await dbQuery(`select count(*)::int as n from storriss_showbiz where kyiv_day = $1 and result = 'posted'`, [day])
   const postedToday = (todayRes.rows[0] as { n: number }).n
-  const report: ShowbizReport = { day, postedToday, feeds: [], posted: [], skipped: [] }
+  const report: ShowbizReport = { day, rubric: RUBRICS[rubric].name, postedToday, feeds: [], posted: [], skipped: [] }
   let want = Math.max(0, Math.min(opts.count ?? 1, DAILY_LIMIT - postedToday))
   if (opts.dry) want = Math.max(1, Math.min(opts.count ?? 1, 3))
   if (!want) {
@@ -450,13 +474,13 @@ export async function runShowbiz(opts: { count?: number; dry?: boolean; budgetMs
   while (report.posted.length + (report.preview?.length ?? 0) < want && pool.length && attempts < 6) {
     if (Date.now() - started > budget) { report.stoppedBecause = 'вичерпано час'; break }
     attempts++
-    const item = await pick(pool, recent)
+    const item = await pick(pool, recent, rubric)
     if (!item) { report.stoppedBecause = 'серед свіжих новин немає підхожих'; break }
     pool = pool.filter((x) => x.link !== item.link)
 
     let article = ''
     try { article = articleText(await fetchText(item.link)) } catch { /* пишемо з опису */ }
-    const n = await write(item, article)
+    const n = await write(item, article, rubric)
     if (!n || n.skip) {
       const reason = n?.skip ?? 'не вдалося написати'
       report.skipped.push({ source: item.source, title: item.title, reason })
@@ -477,15 +501,15 @@ export async function runShowbiz(opts: { count?: number; dry?: boolean; budgetMs
     const img = await placeholder()
     jar = jar ?? (await login())
     try {
-      await createPost(jar, n, item, slug, img)
+      await createPost(jar, n, item, slug, img, rubric)
     } catch (e) {
       await dbQuery(`insert into storriss_showbiz (link, source, source_title, title, slug, result, kyiv_day) values ($1,$2,$3,$4,$5,'failed',$6) on conflict (link) do nothing`, [item.link, item.source, item.title, n.title, slug, day])
       throw e
     }
     await dbQuery(
-      `insert into storriss_showbiz (link, source, source_title, title, slug, result, kyiv_day) values ($1,$2,$3,$4,$5,'posted',$6)
-       on conflict (link) do update set result = 'posted', title = excluded.title, slug = excluded.slug`,
-      [item.link, item.source, item.title, n.title, slug, day],
+      `insert into storriss_showbiz (link, source, source_title, title, slug, result, kyiv_day, rubric) values ($1,$2,$3,$4,$5,'posted',$6,$7)
+       on conflict (link) do update set result = 'posted', title = excluded.title, slug = excluded.slug, rubric = excluded.rubric`,
+      [item.link, item.source, item.title, n.title, slug, day, rubric],
     )
     report.posted.push({ title: n.title, slug, source: item.source })
   }
