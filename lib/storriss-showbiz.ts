@@ -277,7 +277,8 @@ export function contentHtml(n: ShowbizNews, item: Item, day: string): string {
   }
   // Погоджено 20.12.2026: джерело один раз, гарним посиланням; далі рядок про свята й гороскоп.
   // 20.12.2026 (Богдан): лише посилання на головну сайту джерела, не на саму статтю.
-  parts.push(`<p style="${ST.src}">Джерело: <a href="${esc(sourceHome(item.link))}" target="_blank" rel="nofollow noopener">${esc(item.source)}</a></p>`)
+  // Назву джерела шаблон показує вгорі («Джерело: …», поле source, лише текст), тут — посилання на сайт.
+  parts.push(`<p style="${ST.src}">Сайт видання: <a href="${esc(sourceHome(item.link))}" target="_blank" rel="nofollow noopener">${esc(item.source)}</a></p>`)
   parts.push(
     `<p style="${ST.also}">Також на Storriss: <a href="${holidaysUrl(day)}" style="${ST.alsoLink}">яке сьогодні свято</a> і <a href="https://storriss.com/horoscope/tomorrow" style="${ST.alsoLink}">гороскоп на завтра</a>.</p>`,
   )
@@ -349,8 +350,8 @@ async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, im
   fd.append('slug', slug)
   fd.append('content', contentHtml(n, item, kyivNow().day))
   fd.append('video_link', '')
-  // Порожньо: інакше шаблон показує «Джерело» ще й угорі. Джерело — один раз, у кінці тексту.
-  fd.append('source', '')
+  // Шаблон показує це поле вгорі як «Джерело: …» (лише текст, HTML екранується; порожнє дає голе «Джерело:»).
+  fd.append('source', item.source)
   // Порожньо: шаблон показує це поле внизу сирою адресою. Посилання стоїть у тексті.
   fd.append('source_link', '')
   fd.append('other_posts', otherPosts)
