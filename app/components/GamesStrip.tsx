@@ -14,6 +14,7 @@ const SERIF = "'Lora', Georgia, serif"
 const SANS = "'Montserrat', Arial, sans-serif"
 
 const GAMES = [
+  { href: '/games/slovo', title: 'Гра «Слово»' },
   { href: '/games/checkers', title: 'Шашки' },
   { href: '/games/chess', title: 'Шахи' },
   { href: '/games/narde', title: 'Довгі нарди' },
