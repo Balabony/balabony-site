@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { openScheduledDoli, upcomingDoli } from '@/lib/storriss-scheduled-open'
+import { checkEditAccess, openScheduledDoli, upcomingDoli } from '@/lib/storriss-scheduled-open'
 
 /**
  * Щоденне відкриття запланованих історій «Долі» на Storriss (див. lib/storriss-scheduled-open.ts, з 20.12.2026).
  * Cron — щодня о 04:00 UTC (06:00 за Києвом взимку). Вручну з адмін-cookie:
- * ?dry=1 — показати, що відкрилося б сьогодні, нічого не змінюючи; ?queue=1 — черга прихованих на 40 днів.
+ * ?dry=1 — показати, що відкрилося б сьогодні, нічого не змінюючи; ?queue=1 — черга прихованих на 40 днів; ?check=1 — чи може бот відкрити форму редагування (без збереження).
  */
 
 export const dynamic = 'force-dynamic'
@@ -24,6 +24,9 @@ export async function GET(req: NextRequest) {
     if (req.nextUrl.searchParams.get('queue') === '1') {
       const { scanned, rows } = await upcomingDoli(40)
       return NextResponse.json({ ok: true, scanned, queue: rows.map((r) => ({ id: r.id, date: r.date, title: r.title })) })
+    }
+    if (req.nextUrl.searchParams.get('check') === '1') {
+      return NextResponse.json({ ok: true, ...(await checkEditAccess()) })
     }
     const report = await openScheduledDoli({ dry: req.nextUrl.searchParams.get('dry') === '1' })
     console.log('[cron storriss-doli-open]', JSON.stringify(report))
