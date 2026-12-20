@@ -272,7 +272,8 @@ const rich = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong
 // тож у самій новині ховаємо його й ставимо малу картинку VIP з обтіканням (на телефоні — на всю ширину).
 // Головне фото поста лишається: з нього сайт робить мініатюру в списку рубрики.
 const PAGE_STYLE =
-  '<style>.post-page__image,.post-img-description{display:none!important}' +
+  // .author-source — верхній рядок «Джерело: …» шаблону; Богдан: лишити тільки нижнє «Сайт видання» (20.12.2026).
+  '<style>.post-page__image,.post-img-description,.author-source{display:none!important}' +
   '.vip-float{float:left;width:300px;height:auto;margin:4px 26px 14px 0;border-radius:10px;box-shadow:0 6px 18px rgba(20,37,59,.25)}' +
   '.post-page__content blockquote{overflow:hidden}' +
   '@media (max-width:640px){.vip-float{float:none;width:100%;margin:0 0 16px}}</style>'
