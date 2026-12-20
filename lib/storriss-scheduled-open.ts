@@ -31,14 +31,26 @@ const cell = (s: string) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, '
 
 /** Рядки зі списку постів адмінки: id, назва, чи прихований, дата розміщення, рубрики. */
 export function parseAdminList(html: string): ListRow[] {
+  // Стовпці шукаємо за заголовками: у ролі без права видаляти немає першого стовпця з галочками,
+  // тож номери стовпців у користувача «Балабони» інші, ніж в адміністратора.
+  const head = html.slice(html.indexOf('<thead'), html.indexOf('</thead>'))
+  const names = [...head.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => cell(m[1]))
+  const col = (re: RegExp, fallback: number) => {
+    const i = names.findIndex((n) => re.test(n))
+    return i >= 0 ? i : fallback
+  }
+  const cId = col(/^Id$/i, 1)
+  const cTitle = col(/^Назва$/i, 3)
+  const cVisible = col(/^Опублікован/i, 4)
+  const cCats = col(/^Категорії$/i, 9)
   const out: ListRow[] = []
   const body = html.slice(html.indexOf('<tbody'))
   for (const tr of body.split(/<tr[\s>]/i).slice(1)) {
     const tds = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => cell(m[1]))
-    const id = Number(tds[1])
+    const id = Number(tds[cId])
     const date = tr.match(/(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}/)?.[1]
     if (!id || !date) continue
-    out.push({ id, title: tds[3] ?? '', hidden: /Не відображається/.test(tds[4] ?? ''), date, categories: tds[9] ?? '' })
+    out.push({ id, title: tds[cTitle] ?? '', hidden: /Не відображається/.test(tds[cVisible] ?? ''), date, categories: tds[cCats] ?? '' })
   }
   return out
 }
@@ -132,7 +144,7 @@ export async function openScheduledDoli(opts: { dry?: boolean } = {}): Promise<O
 }
 
 /** Для перевірки: які заплановані приховані «Долі» стоять у черзі на найближчі дні (нічого не змінює). */
-export async function upcomingDoli(days = 40): Promise<ListRow[]> {
+export async function upcomingDoli(days = 40): Promise<{ scanned: number; rows: ListRow[] }> {
   const jar = await login()
   const to = new Date(Date.now() + days * 86400_000).toISOString().slice(0, 10)
   const rows: ListRow[] = []
@@ -142,5 +154,5 @@ export async function upcomingDoli(days = 40): Promise<ListRow[]> {
     if (!part.length) break
     rows.push(...part)
   }
-  return rows.filter((r) => r.hidden && r.categories.toUpperCase().includes(RUBRIC) && r.date <= to).sort((a, b) => a.date.localeCompare(b.date))
+  return { scanned: rows.length, rows: rows.filter((r) => r.hidden && r.categories.toUpperCase().includes(RUBRIC) && r.date <= to).sort((a, b) => a.date.localeCompare(b.date)) }
 }
