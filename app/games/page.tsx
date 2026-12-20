@@ -115,12 +115,6 @@ export default function GamesPage() {
           Безкоштовні ігри українською, які тренують памʼять, увагу й логіку. Грайте у своєму темпі, без реєстрації.
         </p>
 
-        {/* 11.11.2026: перелінковка на гру для школярів «Моя Україна на мапі». */}
-        <a href="/moia-ukraina" style={{ display: 'block', textDecoration: 'none', margin: '0 0 24px', padding: '16px 18px', borderRadius: 16, border: '2px solid #FFD700', background: 'linear-gradient(135deg, rgba(0,87,183,.45), rgba(255,215,0,.12))' }}>
-          <div style={{ height: 6, borderRadius: 3, background: 'linear-gradient(90deg,#0057B7 0 50%,#FFD700 50% 100%)', width: 56, marginBottom: 10 }} />
-          <div style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 600, color: '#fff' }}>Моя Україна на мапі</div>
-          <div style={{ fontSize: 15.5, color: TEXT_SOFT, lineHeight: 1.5, marginTop: 4 }}>Нова гра для школярів: понад 100 запитань про міста, історію й памʼять України, «Знайди місто на мапі» і рейтинг шкіл →</div>
-        </a>
 
         {GROUPS.map((g, gi) => (
           <section key={g.id} aria-labelledby={`games-${g.id}`} style={{ marginTop: gi === 0 ? 0 : 26 }}>
@@ -129,6 +123,14 @@ export default function GamesPage() {
             {g.games.map((game) => <GameCard key={game.href} game={game} evidence={EVIDENCE_HREFS.includes(game.href)} />)}
           </section>
         ))}
+
+        {/* 11.11.2026: перелінковка на гру для школярів «Моя Україна на мапі».
+            20.12.2026: перенесено вниз, щоб першими йшли ігри для мозку (просив Назар). */}
+        <a href="/moia-ukraina" style={{ display: 'block', textDecoration: 'none', margin: '30px 0 0', padding: '16px 18px', borderRadius: 16, border: '2px solid #FFD700', background: 'linear-gradient(135deg, rgba(0,87,183,.45), rgba(255,215,0,.12))' }}>
+          <div style={{ height: 6, borderRadius: 3, background: 'linear-gradient(90deg,#0057B7 0 50%,#FFD700 50% 100%)', width: 56, marginBottom: 10 }} />
+          <div style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 600, color: '#fff' }}>Моя Україна на мапі</div>
+          <div style={{ fontSize: 15.5, color: TEXT_SOFT, lineHeight: 1.5, marginTop: 4 }}>Нова гра для школярів: понад 100 запитань про міста, історію й памʼять України, «Знайди місто на мапі» і рейтинг шкіл →</div>
+        </a>
 
         <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', marginTop: 22, lineHeight: 1.5 }}>
           Матеріал має інформаційний характер і не є медичною консультацією. За потреби звертайтеся до лікаря.
