@@ -89,7 +89,7 @@ export default function SlovoPage() {
   const [dict, setDict] = useState<Record<string, Set<string>> | null>(dictCache);
   const [shake, setShake] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const gameRef = useRef<HTMLDivElement>(null);
+  const gameRef = useRef<HTMLElement>(null);
   const endRef = useRef<HTMLHeadingElement>(null);
 
   const secretArr = useMemo(() => Array.from(secret), [secret]);
@@ -102,6 +102,13 @@ export default function SlovoPage() {
     }));
     return st;
   }, [guesses, marks]);
+
+  // підказка-повідомлення над полем зникає сама за кілька секунд
+  useEffect(() => {
+    if (!message) return;
+    const t = setTimeout(() => setMessage(''), 2800);
+    return () => clearTimeout(t);
+  }, [message]);
 
   // словник завантажуємо один раз
   useEffect(() => {
@@ -128,8 +135,8 @@ export default function SlovoPage() {
       // 20.12.2026: на ноутбуці вся гра має вміщатися в екран без гортання
       const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       gameRef.current?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
-      inputRef.current?.focus({ preventScroll: true });
-    }, 50);
+      if (window.matchMedia?.('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true });
+    }, 80);
   }, [len]);
 
   const submit = useCallback(() => {
@@ -183,7 +190,7 @@ export default function SlovoPage() {
   const openHint = (pos: number) => {
     setHintPos(pos); setHintUsed(true); setHintPicking(false);
     speak(`Підказка: літера № ${pos + 1} — ${say(secretArr[pos])}.`);
-    setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 50);
+    setTimeout(() => { if (window.matchMedia?.('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true }); }, 50);
   };
   const giveUp = () => {
     setPhase('lost'); speak(`Ви здалися. Загадане слово — «${wordShow(secret)}».`);
@@ -243,6 +250,15 @@ export default function SlovoPage() {
           .bb-key.bb-wide { flex: 1 1 0; font-size: 16px; text-transform: none; }
           .bb-key:focus-visible, .bb-btn:focus-visible, .bb-input:focus-visible, summary:focus-visible { outline: 3px solid ${CREAM}; outline-offset: 2px; }
           .bb-grid { width: min(92vw, var(--gw)); }
+          .bb-toast { position: absolute; z-index: 2; left: 50%; top: 38%; transform: translate(-50%, -50%); margin: 0; width: max-content; max-width: 90%; text-align: center; background: ${CREAM}; color: ${NAVY}; font-weight: 700; font-size: 15.5px; line-height: 1.35; padding: 10px 16px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
+          @media (max-width: 899px) {
+            .bb-grid { width: min(92vw, var(--gw), calc(100vh - 380px)); min-width: 210px; }
+            @supports (height: 100svh) { .bb-grid { width: min(92vw, var(--gw), calc(100svh - 380px)); } }
+            .bb-form { position: absolute !important; width: 1px !important; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0 !important; }
+            .bb-legend { font-size: 12px !important; gap: 4px 8px !important; }
+            .bb-legend-used { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+            .bb-key { height: 46px; }
+          }
           @media (min-width: 900px) {
             .bb-game { display: grid; grid-template-columns: auto minmax(0, 480px); gap: 36px; align-items: start; justify-content: center; width: min(1040px, 94vw); position: relative; left: 50%; transform: translateX(-50%); }
             .bb-grid { width: min(var(--gw), calc(100vh - 250px)); min-width: 260px; }
@@ -260,7 +276,7 @@ export default function SlovoPage() {
         </p>
 
         {/* налаштування */}
-        <div ref={gameRef} style={{ scrollMarginTop: 12 }}>
+        <div>
         <div style={label} id="slovo-len">Літер у слові</div>
         <div style={ROW} role="group" aria-labelledby="slovo-len">
           {([5, 6, 7] as Len[]).map((n) => (
@@ -276,7 +292,7 @@ export default function SlovoPage() {
         )}
 
         {phase !== 'idle' && (
-          <section aria-label="Гра" className="bb-game" style={{ marginTop: 8 }}>
+          <section ref={gameRef} aria-label="Гра" className="bb-game" style={{ marginTop: 8, scrollMarginTop: 8 }}>
             <div className="bb-game-left">
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, color: TEXT_SOFT, margin: '4px 0 10px' }}>
               <span>Спроба {Math.min(guesses.length + (phase === 'play' ? 1 : 0), len)} з {len}</span>
@@ -289,6 +305,10 @@ export default function SlovoPage() {
               </p>
             )}
 
+            <div style={{ position: 'relative' }}>
+            {message && (
+              <p id="slovo-msg" className="bb-toast">{message}</p>
+            )}
             <ol aria-label="Поле гри" className="bb-grid" style={{ listStyle: 'none', padding: 0, margin: '0 auto', display: 'grid', gap: 7, ['--gw' as string]: `${len * 62}px` } as React.CSSProperties}>
               {Array.from({ length: len }, (_, r) => {
                 const isCur = r === guesses.length && phase === 'play';
@@ -311,19 +331,20 @@ export default function SlovoPage() {
                 );
               })}
             </ol>
+            </div>
 
             {/* легенда: значення клітинок словами */}
-            <ul style={{ listStyle: 'none', padding: 0, margin: '12px auto 0', display: 'flex', flexWrap: 'wrap', gap: '6px 14px', justifyContent: 'center', fontSize: 13, color: TEXT_SOFT }} aria-label="Що означають клітинки">
-              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-hit" style={{ width: 28, fontSize: 14, borderRadius: 6 }}>а</span>на своєму місці</li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-near" style={{ width: 28, fontSize: 14, borderRadius: 6 }}>а</span>є, але деінде</li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-miss" style={{ width: 28, fontSize: 14, borderRadius: 6 }}>а</span>немає в слові</li>
+            <ul className={'bb-legend' + (guesses.length ? ' bb-legend-used' : '')} style={{ listStyle: 'none', padding: 0, margin: '10px auto 0', display: 'flex', flexWrap: 'wrap', gap: '4px 12px', justifyContent: 'center', fontSize: 13, color: TEXT_SOFT }} aria-label="Що означають клітинки">
+              <li style={{ display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}><span aria-hidden="true" className="bb-cell bb-hit" style={{ width: 24, fontSize: 13, borderRadius: 6 }}>а</span>на своєму місці</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}><span aria-hidden="true" className="bb-cell bb-near" style={{ width: 24, fontSize: 13, borderRadius: 6 }}>а</span>є, але деінде</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}><span aria-hidden="true" className="bb-cell bb-miss" style={{ width: 24, fontSize: 13, borderRadius: 6 }}>а</span>немає в слові</li>
             </ul>
             </div>
 
             <div className="bb-game-right">
             {phase === 'play' && (
               <>
-                <form onSubmit={(e) => { e.preventDefault(); submit(); }} style={{ display: 'flex', gap: 8, margin: '16px auto 0', width: '100%', maxWidth: 420 }}>
+                <form className="bb-form" onSubmit={(e) => { e.preventDefault(); submit(); }} style={{ display: 'flex', gap: 8, margin: '16px auto 0', width: '100%', maxWidth: 420 }}>
                   <label htmlFor="slovo-input" className="bb-sr">Ваше слово з {len} літер</label>
                   <input id="slovo-input" ref={inputRef} className="bb-input" value={wordShow(current)} onChange={(e) => { setCurrent(normalize(e.target.value, len)); setMessage(''); }}
                     autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} lang="uk" inputMode="text" placeholder={`Слово з ${len} літер`}
@@ -331,10 +352,9 @@ export default function SlovoPage() {
                     style={{ flex: 1, minWidth: 0, fontSize: 18, padding: '11px 14px', borderRadius: 10, border: '1.5px solid rgba(250,199,117,0.5)', background: NAVY, color: CREAM, fontFamily: 'Montserrat, sans-serif', letterSpacing: 2 }} />
                   <button type="submit" className="bb-btn" style={{ ...bigBtn, fontSize: 16, padding: '10px 16px' }}>Перевірити</button>
                 </form>
-                <p id="slovo-msg" style={{ minHeight: 22, textAlign: 'center', margin: '8px 0 0', fontSize: 15, color: '#FFB4A8', fontWeight: 600 }}>{message}</p>
 
                 {/* екранна клавіатура */}
-                <div role="group" aria-label="Клавіатура" style={{ marginTop: 6, display: 'grid', gap: 6 }}>
+                <div role="group" aria-label="Клавіатура" style={{ marginTop: 12, display: 'grid', gap: 6 }}>
                   {ROWS.map((row, ri) => (
                     <div key={ri} style={{ display: 'flex', gap: ri === 3 ? 8 : 3 }}>
                       {row.map((k) => {
