@@ -28,6 +28,9 @@ const BASE = 'https://storriss.com/st0r1s5ecret'
 const UA = 'Mozilla/5.0 (compatible; Storriss-news/1.0; +https://storriss.com)'
 const MODEL = 'claude-sonnet-4-6'
 export const DAILY_LIMIT = 5
+// 20.12.2026: Богдану не сподобалася картка з заголовком. Поки він обирає заглушку VIP,
+// автоматичні новини на паузі (ручний ?dry=1 працює). Після вибору — false.
+const PAUSED_UNTIL_NEW_IMAGE = true
 const CATEGORY_IDS = ['42', '29'] // Факти, Люди
 
 export const FEEDS: { name: string; url: string }[] = [
@@ -334,6 +337,10 @@ export async function runShowbiz(opts: { count?: number; dry?: boolean; budgetMs
   const report: ShowbizReport = { day, postedToday, feeds: [], posted: [], skipped: [] }
   let want = Math.max(0, Math.min(opts.count ?? 1, DAILY_LIMIT - postedToday))
   if (opts.dry) want = Math.max(1, Math.min(opts.count ?? 1, 3))
+  if (PAUSED_UNTIL_NEW_IMAGE && !opts.dry) {
+    report.stoppedBecause = 'пауза: чекаємо нову заглушку'
+    return report
+  }
   if (!want) {
     report.stoppedBecause = `сьогодні вже ${postedToday} з ${DAILY_LIMIT}`
     return report
