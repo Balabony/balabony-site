@@ -17,7 +17,7 @@ import { SECRET_WORDS } from '@/lib/games/slovo-secret-words';
 /* ===================== БРЕНД ===================== */
 const NAVY = '#0E1A2B', NAVY2 = '#14253B', GOLD = '#EF9F27', CREAM = '#FFF8EE';
 const CARD = '#193049', GOLD_LIGHT = '#FAC775', TEXT_SOFT = '#CFE3FA', TEXT_DESC = '#E3EFFB';
-const MISS_BG = '#22303F', MISS_TEXT = '#8796A8';
+const MISS_BG = '#22303F', MISS_TEXT = '#A3B1C2';
 
 /* ===================== ЛОГІКА ===================== */
 type Len = 5 | 6 | 7;
@@ -25,10 +25,14 @@ type Mark = 'hit' | 'near' | 'miss';
 type Phase = 'idle' | 'play' | 'won' | 'lost';
 
 const LETTERS = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'";
+// 20.12.2026: «Enter» і «Стерти» винесено в окремий ряд великих кнопок,
+// а апостроф — у третій ряд, щоб на телефоні кожна клавіша була не менша
+// за 24 пікселі (вимога WCAG 2.2 до розміру цілі).
 const ROWS: string[][] = [
-  ["'", 'й', 'ц', 'у', 'к', 'е', 'н', 'г', 'ш', 'щ', 'з', 'х', 'ї'],
+  ['й', 'ц', 'у', 'к', 'е', 'н', 'г', 'ш', 'щ', 'з', 'х', 'ї'],
   ['ф', 'і', 'в', 'а', 'п', 'р', 'о', 'л', 'д', 'ж', 'є'],
-  ['ENTER', 'ґ', 'я', 'ч', 'с', 'м', 'и', 'т', 'ь', 'б', 'ю', 'BACK'],
+  ['ґ', 'я', 'ч', 'с', 'м', 'и', 'т', 'ь', 'б', 'ю', "'"],
+  ['BACK', 'ENTER'],
 ];
 const LEN_WORDS: Record<Len, string> = { 5: 'пʼять', 6: 'шість', 7: 'сім' };
 const LEN_GEN: Record<Len, string> = { 5: 'пʼяти', 6: 'шести', 7: 'семи' };
@@ -85,6 +89,7 @@ export default function SlovoPage() {
   const [dict, setDict] = useState<Record<string, Set<string>> | null>(dictCache);
   const [shake, setShake] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const gameRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLHeadingElement>(null);
 
   const secretArr = useMemo(() => Array.from(secret), [secret]);
@@ -119,7 +124,12 @@ export default function SlovoPage() {
     setHintUsed(false); setHintPicking(false); setHintPos(null);
     setPhase('play');
     speak(`Нова гра. Загадано слово з ${ln} літер, у вас ${ln} спроб. Наберіть слово й натисніть Enter.`);
-    setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 50);
+    setTimeout(() => {
+      // 20.12.2026: на ноутбуці вся гра має вміщатися в екран без гортання
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      gameRef.current?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      inputRef.current?.focus({ preventScroll: true });
+    }, 50);
   }, [len]);
 
   const submit = useCallback(() => {
@@ -193,7 +203,6 @@ export default function SlovoPage() {
   const summaryStyle: React.CSSProperties = { cursor: 'pointer', padding: '16px 20px', fontSize: 17, fontWeight: 700, color: GOLD, lineHeight: 1.3 };
   const detailsBody: React.CSSProperties = { padding: '0 20px 18px', fontSize: 15.5, lineHeight: 1.65, color: TEXT_SOFT };
   const navArrow: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 8, color: GOLD, fontWeight: 700, fontSize: 15, textDecoration: 'none' };
-  const gridW = `min(92vw, ${len * 62}px)`;
 
   const cellClass = (m?: Mark) => 'bb-cell' + (m ? ` bb-${m}` : '');
 
@@ -218,7 +227,7 @@ export default function SlovoPage() {
           .bb-cream-note { background: #FFF3DF; border-radius: 12px; padding: 14px 16px; color: ${NAVY}; }
           .bb-cream-note b { color: #B5710C !important; }
           .bb-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-          .bb-cell { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1/1; border-radius: 8px; background: ${NAVY2}; border: 2px solid rgba(250,199,117,0.22); font-family: 'Lora', serif; font-weight: 700; font-size: clamp(20px, 6vw, 30px); color: ${CREAM}; text-transform: uppercase; transition: background .2s, border-color .2s; }
+          .bb-cell { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1/1; border-radius: 8px; background: ${NAVY2}; border: 2px solid rgba(250,199,117,0.5); font-family: 'Lora', serif; font-weight: 700; font-size: clamp(20px, 6vw, 30px); color: ${CREAM}; text-transform: uppercase; transition: background .2s, border-color .2s; }
           .bb-cell.bb-typed { border-color: rgba(250,199,117,0.75); }
           .bb-cell.bb-hit { background: ${GOLD}; border: 2px solid ${GOLD}; color: ${NAVY}; }
           .bb-cell.bb-hit::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 3px; border-radius: 2px; background: ${NAVY}; opacity: .55; }
@@ -226,13 +235,19 @@ export default function SlovoPage() {
           .bb-cell.bb-near::after { content: ''; position: absolute; top: 9%; right: 9%; width: 7px; height: 7px; border-radius: 50%; background: ${GOLD_LIGHT}; }
           .bb-cell.bb-miss { background: ${MISS_BG}; border: 2px solid ${MISS_BG}; color: ${MISS_TEXT}; }
           .bb-cell.bb-hint { border: 2px dashed rgba(250,199,117,0.8); color: ${GOLD_LIGHT}; }
-          .bb-key { flex: 1 1 0; min-width: 0; height: 52px; border-radius: 8px; border: 1.5px solid rgba(250,199,117,0.32); background: ${CARD}; color: ${CREAM}; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(14px, 4vw, 18px); cursor: pointer; padding: 0; text-transform: uppercase; position: relative; transition: transform .08s, background .12s; }
+          .bb-key { flex: 1 1 0; min-width: 0; height: 52px; border-radius: 8px; border: 1.5px solid rgba(250,199,117,0.5); background: ${CARD}; color: ${CREAM}; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(14px, 4vw, 18px); cursor: pointer; padding: 0; text-transform: uppercase; position: relative; transition: transform .08s, background .12s; }
           .bb-key:active { transform: scale(0.93); }
           .bb-key.bb-hit { background: ${GOLD}; color: ${NAVY}; border-color: ${GOLD}; }
           .bb-key.bb-near { background: #1E3A5C; color: ${GOLD_LIGHT}; border: 2px dashed ${GOLD_LIGHT}; }
           .bb-key.bb-miss { background: ${MISS_BG}; color: ${MISS_TEXT}; border-color: ${MISS_BG}; }
-          .bb-key.bb-wide { flex: 1.7 1 0; font-size: 12.5px; }
+          .bb-key.bb-wide { flex: 1 1 0; font-size: 16px; text-transform: none; }
           .bb-key:focus-visible, .bb-btn:focus-visible, .bb-input:focus-visible, summary:focus-visible { outline: 3px solid ${CREAM}; outline-offset: 2px; }
+          .bb-grid { width: min(92vw, var(--gw)); }
+          @media (min-width: 900px) {
+            .bb-game { display: grid; grid-template-columns: auto minmax(0, 480px); gap: 36px; align-items: start; justify-content: center; width: min(1040px, 94vw); position: relative; left: 50%; transform: translateX(-50%); }
+            .bb-grid { width: min(var(--gw), calc(100vh - 250px)); min-width: 260px; }
+            .bb-game-right { padding-top: 26px; }
+          }
           @keyframes bbShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
           .bb-shake { animation: bbShake .35s; }
           @media (prefers-reduced-motion: reduce) { .bb-shake { animation: none; } .bb-cell, .bb-key { transition: none; } }
@@ -245,6 +260,7 @@ export default function SlovoPage() {
         </p>
 
         {/* налаштування */}
+        <div ref={gameRef} style={{ scrollMarginTop: 12 }}>
         <div style={label} id="slovo-len">Літер у слові</div>
         <div style={ROW} role="group" aria-labelledby="slovo-len">
           {([5, 6, 7] as Len[]).map((n) => (
@@ -260,7 +276,8 @@ export default function SlovoPage() {
         )}
 
         {phase !== 'idle' && (
-          <section aria-label="Гра" style={{ marginTop: 8 }}>
+          <section aria-label="Гра" className="bb-game" style={{ marginTop: 8 }}>
+            <div className="bb-game-left">
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, color: TEXT_SOFT, margin: '4px 0 10px' }}>
               <span>Спроба {Math.min(guesses.length + (phase === 'play' ? 1 : 0), len)} з {len}</span>
               <span>{len} літер</span>
@@ -272,13 +289,14 @@ export default function SlovoPage() {
               </p>
             )}
 
-            <ol aria-label="Поле гри" style={{ listStyle: 'none', padding: 0, margin: '0 auto', width: gridW, display: 'grid', gap: 7 }}>
+            <ol aria-label="Поле гри" className="bb-grid" style={{ listStyle: 'none', padding: 0, margin: '0 auto', display: 'grid', gap: 7, ['--gw' as string]: `${len * 62}px` } as React.CSSProperties}>
               {Array.from({ length: len }, (_, r) => {
                 const isCur = r === guesses.length && phase === 'play';
                 const letters = r < guesses.length ? Array.from(guesses[r]) : isCur ? Array.from(current) : [];
                 return (
-                  <li key={isCur ? `${r}-${shake}` : r} aria-label={rowLabel(r)} className={isCur && shake ? 'bb-shake' : undefined}
+                  <li key={isCur ? `${r}-${shake}` : r} className={isCur && shake ? 'bb-shake' : undefined}
                     style={{ display: 'grid', gridTemplateColumns: `repeat(${len}, 1fr)`, gap: 7 }}>
+                    <span className="bb-sr">{rowLabel(r)}</span>
                     {Array.from({ length: len }, (_, c) => {
                       const ch = letters[c];
                       const m = r < guesses.length ? marks[r][c] : undefined;
@@ -300,10 +318,12 @@ export default function SlovoPage() {
               <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-near" style={{ width: 28, fontSize: 14, borderRadius: 6 }}>а</span>є, але деінде</li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}><span aria-hidden="true" className="bb-cell bb-miss" style={{ width: 28, fontSize: 14, borderRadius: 6 }}>а</span>немає в слові</li>
             </ul>
+            </div>
 
+            <div className="bb-game-right">
             {phase === 'play' && (
               <>
-                <form onSubmit={(e) => { e.preventDefault(); submit(); }} style={{ display: 'flex', gap: 8, margin: '16px auto 0', width: gridW, minWidth: 'min(92vw, 320px)' }}>
+                <form onSubmit={(e) => { e.preventDefault(); submit(); }} style={{ display: 'flex', gap: 8, margin: '16px auto 0', width: '100%', maxWidth: 420 }}>
                   <label htmlFor="slovo-input" className="bb-sr">Ваше слово з {len} літер</label>
                   <input id="slovo-input" ref={inputRef} className="bb-input" value={wordShow(current)} onChange={(e) => { setCurrent(normalize(e.target.value, len)); setMessage(''); }}
                     autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} lang="uk" inputMode="text" placeholder={`Слово з ${len} літер`}
@@ -311,14 +331,14 @@ export default function SlovoPage() {
                     style={{ flex: 1, minWidth: 0, fontSize: 18, padding: '11px 14px', borderRadius: 10, border: '1.5px solid rgba(250,199,117,0.5)', background: NAVY, color: CREAM, fontFamily: 'Montserrat, sans-serif', letterSpacing: 2 }} />
                   <button type="submit" className="bb-btn" style={{ ...bigBtn, fontSize: 16, padding: '10px 16px' }}>Перевірити</button>
                 </form>
-                <p id="slovo-msg" role="status" style={{ minHeight: 22, textAlign: 'center', margin: '8px 0 0', fontSize: 15, color: '#FFB4A8', fontWeight: 600 }}>{message}</p>
+                <p id="slovo-msg" style={{ minHeight: 22, textAlign: 'center', margin: '8px 0 0', fontSize: 15, color: '#FFB4A8', fontWeight: 600 }}>{message}</p>
 
                 {/* екранна клавіатура */}
                 <div role="group" aria-label="Клавіатура" style={{ marginTop: 6, display: 'grid', gap: 6 }}>
                   {ROWS.map((row, ri) => (
-                    <div key={ri} style={{ display: 'flex', gap: 4 }}>
+                    <div key={ri} style={{ display: 'flex', gap: ri === 3 ? 8 : 3 }}>
                       {row.map((k) => {
-                        if (k === 'ENTER') return <button key={k} type="button" className="bb-key bb-wide" onClick={() => typeKey('ENTER')} aria-label="Перевірити слово">Enter</button>;
+                        if (k === 'ENTER') return <button key={k} type="button" className="bb-key bb-wide" onClick={() => typeKey('ENTER')} aria-label="Перевірити слово">Перевірити</button>;
                         if (k === 'BACK') return (
                           <button key={k} type="button" className="bb-key bb-wide" onClick={() => typeKey('BACK')} aria-label="Стерти літеру">
                             <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style={{ display: 'block', margin: '0 auto' }}><path d="M8 1 H24 a1 1 0 0 1 1 1 V16 a1 1 0 0 1 -1 1 H8 L1 9 Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M12 5.5 L19 12.5 M19 5.5 L12 12.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
@@ -365,18 +385,14 @@ export default function SlovoPage() {
                 <button className="bb-btn" style={bigBtn} onClick={() => start()}>Нова гра</button>
               </div>
             )}
+            </div>
           </section>
         )}
+        </div>
 
         {/* оголошення для екранного читача */}
         <div className="bb-sr" aria-live="polite" aria-atomic="true">{announce}</div>
 
-        {/* історія спроб текстом — для екранного читача */}
-        {guesses.length > 0 && (
-          <section className="bb-sr" aria-label="Ваші спроби текстом">
-            <ol>{guesses.map((_, i) => <li key={i}>{rowLabel(i)}</li>)}</ol>
-          </section>
-        )}
 
         <details style={detailsBox} className="bb-details" open>
           <summary style={summaryStyle}>Правила гри «Слово»</summary>
@@ -406,7 +422,7 @@ export default function SlovoPage() {
           </div>
         </details>
 
-        <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.45)', marginTop: 18, lineHeight: 1.5 }}>
+        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', marginTop: 18, lineHeight: 1.5 }}>
           Слова перевіряються за Великим електронним словником української мови (ВЕСУМ), ліцензія CC BY-NC-SA 4.0.
         </p>
 
