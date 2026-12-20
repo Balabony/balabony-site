@@ -15,7 +15,7 @@ import { type Jar, cookieHeader, login, remember, vGet } from '@/lib/storriss-sh
 
 const BASE = 'https://storriss.com/st0r1s5ecret'
 const RUBRIC = 'ДОЛІ'
-const MAX_PAGES = 15
+const MAX_PAGES = 40
 const CATCH_UP_DAYS = 2
 
 export type ListRow = { id: number; title: string; hidden: boolean; date: string; categories: string }
