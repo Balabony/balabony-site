@@ -109,7 +109,7 @@ export default function GamesPage() {
         </nav>
 
         <h1 style={{ fontFamily: "'Lora', serif", fontSize: 36, fontWeight: 600, color: GOLD_LIGHT, lineHeight: 1.12, margin: '0 0 10px', textShadow: '0 0 22px rgba(239,159,39,0.45)' }}>
-          Ігри для мозку
+          Ігри онлайн — грати безкоштовно українською
         </h1>
         <p style={{ fontSize: 16.5, lineHeight: 1.6, color: TEXT_SOFT, margin: '0 0 26px' }}>
           Безкоштовні ігри українською, які тренують памʼять, увагу й логіку. Грайте у своєму темпі, без реєстрації.
@@ -125,7 +125,7 @@ export default function GamesPage() {
         ))}
 
         {/* 11.11.2026: перелінковка на гру для школярів «Моя Україна на мапі».
-            20.12.2026: перенесено вниз, щоб першими йшли ігри для мозку (просив Назар). */}
+            20.12.2026: перенесено вниз, щоб першими йшли ігри на памʼять, увагу й логіку (просив Назар). */}
         <a href="/moia-ukraina" style={{ display: 'block', textDecoration: 'none', margin: '30px 0 0', padding: '16px 18px', borderRadius: 16, border: '2px solid #FFD700', background: 'linear-gradient(135deg, rgba(0,87,183,.45), rgba(255,215,0,.12))' }}>
           <div style={{ height: 6, borderRadius: 3, background: 'linear-gradient(90deg,#0057B7 0 50%,#FFD700 50% 100%)', width: 56, marginBottom: 10 }} />
           <div style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 600, color: '#fff' }}>Моя Україна на мапі</div>

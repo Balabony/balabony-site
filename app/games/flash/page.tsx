@@ -464,7 +464,7 @@ export default function FlashGamePage() {
         <nav style={{ marginBottom: 18, fontSize: 13, letterSpacing: 0.5 }}>
           <a href="/" style={{ color: GOLD, textDecoration: 'none' }}>Головна</a>
           <span style={{ color: 'rgba(255,255,255,0.35)', margin: '0 8px' }}>·</span>
-          <span style={{ color: TEXT_SOFT }}>Ігри для мозку</span>
+          <span style={{ color: TEXT_SOFT }}>Ігри</span>
         </nav>
 
         <h1 style={{ fontFamily: "'Lora', serif", fontWeight: 600, fontSize: 'clamp(30px, 6vw, 44px)', margin: '0 0 10px', lineHeight: 1.15, color: GOLD }}>
