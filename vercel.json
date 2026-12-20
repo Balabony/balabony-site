@@ -59,6 +59,10 @@
     {
       "path": "/api/cron/storriss-showbiz",
       "schedule": "0 5,8,11,14,17 * * *"
+    },
+    {
+      "path": "/api/cron/storriss-doli-open",
+      "schedule": "0 4 * * *"
     }
   ]
 }

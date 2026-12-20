@@ -320,8 +320,8 @@ export function contentHtml(n: ShowbizNews, item: Item, day: string): string {
 
 // ---------- Voyager ----------
 
-type Jar = Map<string, string>
-function remember(jar: Jar, res: Response) {
+export type Jar = Map<string, string>
+export function remember(jar: Jar, res: Response) {
   const list = typeof res.headers.getSetCookie === 'function' ? res.headers.getSetCookie() : []
   for (const c of list) {
     const pair = c.split(';')[0]
@@ -329,15 +329,15 @@ function remember(jar: Jar, res: Response) {
     if (i > 0) jar.set(pair.slice(0, i).trim(), pair.slice(i + 1).trim())
   }
 }
-const cookieHeader = (jar: Jar) => [...jar.entries()].map(([k, v]) => `${k}=${v}`).join('; ')
+export const cookieHeader = (jar: Jar) => [...jar.entries()].map(([k, v]) => `${k}=${v}`).join('; ')
 
-async function vGet(jar: Jar, url: string) {
+export async function vGet(jar: Jar, url: string) {
   const res = await fetch(url, { headers: { cookie: cookieHeader(jar), 'user-agent': 'Balabony storriss-showbiz' }, redirect: 'manual' })
   remember(jar, res)
   return { status: res.status, html: await res.text(), location: res.headers.get('location') }
 }
 
-async function login(): Promise<Jar> {
+export async function login(): Promise<Jar> {
   const email = process.env.STORRISS_ADMIN_EMAIL
   const password = process.env.STORRISS_ADMIN_PASSWORD
   if (!email || !password) throw new Error('немає STORRISS_ADMIN_EMAIL або STORRISS_ADMIN_PASSWORD у Vercel')
