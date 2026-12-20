@@ -1,7 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { dbQuery } from '@/lib/db'
 import { slugify } from '@/lib/slugify'
-import { showbizCardPng } from '@/lib/storriss-showbiz-card'
 
 /**
  * Новини шоу-бізнесу в рубрики «Факти» (42) і «Люди» (29) на Storriss.
@@ -17,7 +16,9 @@ import { showbizCardPng } from '@/lib/storriss-showbiz-card'
  *     війни й російських артистів, і не про тих, про кого вже писали за три дні.
  *  3. Читаємо саму статтю, Claude пише новину українською своїми словами,
  *     лише з фактів джерела, з посиланням на джерело.
- *  4. Робимо власну картинку-картку (фото з джерел не беремо: авторські права).
+ *  4. Картинка — одна заглушка VIP (ар-деко, золото на темно-синьому), обрана Богданом 20.12.2026:
+ *     public/storriss/vip-zahlushka-novyny-zirok.jpg. Фото з джерел не беремо: авторські права.
+ *     Напис по центру, тож він цілий і в квадратній мініатюрі списку рубрики.
  *  5. Ставимо пост в адмінці Voyager тим самим користувачем, що й щотижневе
  *     перенесення історій (STORRISS_ADMIN_EMAIL / STORRISS_ADMIN_PASSWORD).
  *     Ролі «Балабони» для цього потрібне право Add Posts.
@@ -28,9 +29,7 @@ const BASE = 'https://storriss.com/st0r1s5ecret'
 const UA = 'Mozilla/5.0 (compatible; Storriss-news/1.0; +https://storriss.com)'
 const MODEL = 'claude-sonnet-4-6'
 export const DAILY_LIMIT = 5
-// 20.12.2026: Богдану не сподобалася картка з заголовком. Поки він обирає заглушку VIP,
-// автоматичні новини на паузі (ручний ?dry=1 працює). Після вибору — false.
-const PAUSED_UNTIL_NEW_IMAGE = true
+const PLACEHOLDER_URL = 'https://balabony.com/storriss/vip-zahlushka-novyny-zirok.jpg'
 const CATEGORY_IDS = ['42', '29'] // Факти, Люди
 
 export const FEEDS: { name: string; url: string }[] = [
@@ -272,7 +271,13 @@ async function login(): Promise<Jar> {
   return jar
 }
 
-async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, png: ArrayBuffer): Promise<void> {
+async function placeholder(): Promise<ArrayBuffer> {
+  const r = await fetch(PLACEHOLDER_URL)
+  if (!r.ok) throw new Error(`немає заглушки VIP: ${r.status}`)
+  return r.arrayBuffer()
+}
+
+async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, img: ArrayBuffer): Promise<void> {
   const page = await vGet(jar, `${BASE}/posts/create`)
   if (page.status !== 200) throw new Error(`форма нового поста: ${page.status} (чи є в ролі право Add Posts?)`)
   const token = page.html.match(/name="_token"\s+value="([^"]+)"/)?.[1]
@@ -282,7 +287,7 @@ async function createPost(jar: Jar, n: ShowbizNews, item: Item, slug: string, pn
 
   const fd = new FormData()
   fd.append('_token', token)
-  fd.append('image', new Blob([png], { type: 'image/png' }), `${slug}.png`)
+  fd.append('image', new Blob([img], { type: 'image/jpeg' }), `${slug}.jpg`)
   fd.append('img_desc', n.img_desc)
   fd.append('title', n.title)
   fd.append('h1', n.h1)
@@ -337,10 +342,6 @@ export async function runShowbiz(opts: { count?: number; dry?: boolean; budgetMs
   const report: ShowbizReport = { day, postedToday, feeds: [], posted: [], skipped: [] }
   let want = Math.max(0, Math.min(opts.count ?? 1, DAILY_LIMIT - postedToday))
   if (opts.dry) want = Math.max(1, Math.min(opts.count ?? 1, 3))
-  if (PAUSED_UNTIL_NEW_IMAGE && !opts.dry) {
-    report.stoppedBecause = 'пауза: чекаємо нову заглушку'
-    return report
-  }
   if (!want) {
     report.stoppedBecause = `сьогодні вже ${postedToday} з ${DAILY_LIMIT}`
     return report
@@ -406,10 +407,10 @@ export async function runShowbiz(opts: { count?: number; dry?: boolean; budgetMs
     }
 
     const slug = `${slugify(n.title).slice(0, 70)}-${day.replace(/-/g, '')}`
-    const png = await showbizCardPng(n.title, item.source)
+    const img = await placeholder()
     jar = jar ?? (await login())
     try {
-      await createPost(jar, n, item, slug, png)
+      await createPost(jar, n, item, slug, img)
     } catch (e) {
       await dbQuery(`insert into storriss_showbiz (link, source, source_title, title, slug, result, kyiv_day) values ($1,$2,$3,$4,$5,'failed',$6) on conflict (link) do nothing`, [item.link, item.source, item.title, n.title, slug, day])
       throw e
