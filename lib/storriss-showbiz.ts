@@ -241,7 +241,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const ST = {
   p: 'margin:0 0 16px;line-height:1.7',
   // Вступ окремим блоком: шаблон сайту сам ставить над текстом підпис «Життєві історії», тож відсуваємо від нього.
-  lead: 'margin:22px 0 22px;padding:16px 20px;background:#F3F5F8;border-left:4px solid #14253B;line-height:1.6;font-size:1.1em;font-weight:700',
+  lead: 'margin:14px 0 20px;padding:16px 20px;background:#F3F5F8;border-left:4px solid #14253B;line-height:1.6;font-size:1.1em;font-weight:700',
   h: 'margin:30px 0 12px;font-size:1.35em;font-weight:700;line-height:1.3',
   quote: 'margin:24px 0;padding:16px 22px;border-left:4px solid #EF9F27;background:#FBF4E6;font-style:italic;font-size:1.05em;line-height:1.6',
   src: 'margin:26px 0 12px;padding-top:14px;border-top:1px solid #e2e2e2;font-size:0.95em;color:#555',
@@ -268,8 +268,18 @@ export function holidaysUrl(day: string): string {
 /** **так** у тексті моделі → <strong> (після екранування). */
 const rich = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*\*/g, '')
 
+// 20.12.2026 (Богдан): велике фото на всю ширину завелике. Його розмір задає шаблон Storriss,
+// тож у самій новині ховаємо його й ставимо малу картинку VIP з обтіканням (на телефоні — на всю ширину).
+// Головне фото поста лишається: з нього сайт робить мініатюру в списку рубрики.
+const PAGE_STYLE =
+  '<style>.post-page__image,.post-img-description{display:none!important}' +
+  '.vip-float{float:left;width:300px;height:auto;margin:4px 26px 14px 0;border-radius:10px;box-shadow:0 6px 18px rgba(20,37,59,.25)}' +
+  '.post-page__content blockquote{overflow:hidden}' +
+  '@media (max-width:640px){.vip-float{float:none;width:100%;margin:0 0 16px}}</style>'
+const SMALL_IMG = `<img class="vip-float" src="${PLACEHOLDER_URL}" alt="Новини зірок на Storriss" width="300" height="169">`
+
 export function contentHtml(n: ShowbizNews, item: Item, day: string): string {
-  const parts = [`<p style="${ST.lead}">${esc(n.lead.replace(/\*\*/g, ''))}</p>`]
+  const parts = [PAGE_STYLE, `<p style="${ST.lead}">${esc(n.lead.replace(/\*\*/g, ''))}</p>`, SMALL_IMG]
   for (const b of n.blocks) {
     if (b.type === 'h') parts.push(`<h2 style="${ST.h}">${esc(b.text.replace(/\*\*/g, ''))}</h2>`)
     else if (b.type === 'quote') parts.push(`<blockquote style="${ST.quote}">${esc(b.text.replace(/\*\*/g, ''))}</blockquote>`)
