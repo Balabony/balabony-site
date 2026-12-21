@@ -335,6 +335,29 @@ export default function GuidePage() {
               ))}
             </ul>
           </section>
+
+          <div
+            style={{
+              marginTop: 40,
+              paddingTop: 22,
+              borderTop: '1px solid rgba(200,212,232,0.18)',
+              fontSize: 14,
+              lineHeight: 1.6,
+              color: '#8fa3c4',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/ucare-logo.png"
+                alt="uCare"
+                width={120}
+                height={48}
+                style={{ display: 'block', flexShrink: 0 }}
+              />
+              <span style={{ flex: '1 1 280px' }}>This project was implemented with the support of uCare within the Victory Hubs 2026 Rise programme.</span>
+            </div>
+          </div>
         </article>
       </main>
       <Footer />

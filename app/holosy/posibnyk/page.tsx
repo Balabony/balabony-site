@@ -314,6 +314,29 @@ export default function PosibnykPage() {
               ))}
             </ul>
           </section>
+
+          <div
+            style={{
+              marginTop: 40,
+              paddingTop: 22,
+              borderTop: '1px solid rgba(200,212,232,0.18)',
+              fontSize: 14,
+              lineHeight: 1.6,
+              color: '#8fa3c4',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/ucare-logo.png"
+                alt="uCare"
+                width={120}
+                height={48}
+                style={{ display: 'block', flexShrink: 0 }}
+              />
+              <span style={{ flex: '1 1 280px' }}>Цей проєкт реалізовано за підтримки uCare в межах програми Victory Hubs 2026 Rise.</span>
+            </div>
+          </div>
         </article>
       </main>
       <Footer />
