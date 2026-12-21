@@ -353,7 +353,7 @@ export default async function HolosyPage() {
                 style={{ display: 'block', flexShrink: 0 }}
               />
               <span style={{ flex: '1 1 280px' }}>
-                Цей проєкт реалізовано за підтримки uCare в межах програми Victory Hubs 2026 Rise.</span>
+                Цей проєкт реалізовано за підтримки uCare в межах програм uCare Empowerment та Victory Hubs 2026 Rise.</span>
             </div>
           </div>
 
