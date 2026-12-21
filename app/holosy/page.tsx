@@ -327,6 +327,12 @@ export default async function HolosyPage() {
             </Link>
           </div>
 
+          <p style={{ fontSize: 16, lineHeight: 1.65, color: '#dbe4f0', margin: '32px 0 0' }}>
+            <Link href="/holosy/posibnyk" style={{ color: GOLD, fontWeight: 700, textDecoration: 'underline' }}>
+              Як ми озвучували ці твори: методичний посібник для видавців і бібліотек
+            </Link>
+          </p>
+
           <div
             style={{
               marginTop: 40,
