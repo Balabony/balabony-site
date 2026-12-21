@@ -355,7 +355,7 @@ export default function GuidePage() {
                 height={48}
                 style={{ display: 'block', flexShrink: 0 }}
               />
-              <span style={{ flex: '1 1 280px' }}>This project was implemented with the support of uCare within the Victory Hubs 2026 Rise programme.</span>
+              <span style={{ flex: '1 1 280px' }}>This project is implemented with the support of uCare under the uCare Empowerment and Victory Hubs 2026 Rise programmes.</span>
             </div>
           </div>
         </article>
