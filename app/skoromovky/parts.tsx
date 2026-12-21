@@ -54,12 +54,13 @@ export function Tip({ children }: { children: ReactNode }) {
 }
 
 export function ContestCta() {
+  // 21.12.2026: конкурс завершено — блок веде до скоромовок переможців.
   return (
     <section style={{ background: `radial-gradient(120% 120% at 100% 0%, rgba(250,199,117,0.30) 0%, rgba(0,0,0,0) 60%), #14253B`, border: `2px solid ${C.GOLD}`, borderRadius: 22, padding: '24px 24px 26px', margin: '0 0 24px', color: '#f8fafc' }}>
-      <span style={{ display: 'inline-block', fontSize: 13, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: C.NAVY, background: C.GOLD, padding: '5px 12px', borderRadius: 8 }}>Конкурс для дітей · 1–11 клас</span>
-      <h2 style={{ fontFamily: SERIF, fontSize: 28, color: '#fff', margin: '12px 0 8px', lineHeight: 1.25 }}>Придумай власну скоромовку — і вигравай книжки</h2>
-      <p style={{ margin: '0 0 16px', color: '#dbe4f0' }}>Всеукраїнський конкурс {KIDS_CONTEST.title}: прийом робіт з {KIDS_CONTEST.startText} до {KIDS_CONTEST.endText}. Переможцям — книжки українських письменників і цифрові дипломи, усім — цифрові сертифікати. Обов’язкова реєстрація: зверніться до батьків або педагогів — вони допоможуть.</p>
-      <a href={KIDS_CONTEST.path} style={{ display: 'inline-block', background: C.GOLD, color: C.NAVY, fontWeight: 800, padding: '12px 22px', borderRadius: 999, textDecoration: 'none', fontSize: 18 }}>Умови конкурсу →</a>
+      <span style={{ display: 'inline-block', fontSize: 13, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: C.NAVY, background: C.GOLD, padding: '5px 12px', borderRadius: 8 }}>Конкурс для дітей · результати</span>
+      <h2 style={{ fontFamily: SERIF, fontSize: 28, color: '#fff', margin: '12px 0 8px', lineHeight: 1.25 }}>Скоромовки переможців конкурсу</h2>
+      <p style={{ margin: '0 0 16px', color: '#dbe4f0' }}>Ми оголосили переможців дитячого конкурсу {KIDS_CONTEST.title} 2026. Прочитайте скоромовки, які діти придумали самі, і спробуйте вимовити їх швидко.</p>
+      <a href={KIDS_CONTEST.path + '#peremozhtsi'} style={{ display: 'inline-block', background: C.GOLD, color: C.NAVY, fontWeight: 800, padding: '12px 22px', borderRadius: 999, textDecoration: 'none', fontSize: 18 }}>Переможці конкурсу →</a>
     </section>
   )
 }

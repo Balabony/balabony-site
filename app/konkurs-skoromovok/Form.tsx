@@ -54,7 +54,7 @@ export default function Form() {
   return (
     <div>
       {s.state === 'soon' && <p style={{ background: '#fff7e8', border: `2px dashed ${GOLD}`, borderRadius: 14, padding: '12px 16px', fontWeight: 700, color: NAVY }}>Прийом робіт почнеться {KIDS_CONTEST.startText}. Форму вже можна переглянути.</p>}
-      {s.state === 'closed' && <p style={{ fontWeight: 700, color: NAVY }}>Прийом робіт завершено. Голосування — {KIDS_CONTEST.voteText}, переможців оголосимо {KIDS_CONTEST.resultsText}.</p>}
+      {s.state === 'closed' && <p style={{ fontWeight: 700, color: NAVY }}>Прийом робіт завершено. Переможців уже оголошено — дивіться на початку сторінки.</p>}
       {s.state !== 'closed' && (
         <form onSubmit={submit}>
           <p style={{ margin: 0, color: MUTED, fontSize: 16 }}>Ви увійшли як {s.user.email}</p>
