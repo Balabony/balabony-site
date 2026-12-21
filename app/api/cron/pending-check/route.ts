@@ -10,6 +10,7 @@ import { featuredCandidates, featuredThisWeek, setFeatured } from '@/lib/feature
 import { revalidatePath } from 'next/cache'
 import { sendConsentReminders } from '@/lib/consent-reminder'
 import { routeStaleApplications } from '@/lib/application-review'
+import { routeStaleContent } from '@/lib/content-review'
 
 /**
  * Щоденна перевірка «що зависло» (14.10.2026), 10:00 за Києвом.
@@ -52,6 +53,12 @@ export async function GET(req: NextRequest) {
       lines.push(...routed.lines)
       appReport = routed.report
     } catch (err) { console.error('[route stale applications]', (err as Error)?.message) }
+    // 21.12.2026: затримані твори — нагадування редакторам і те, що нікому не дійшло (lib/content-review.ts).
+    try {
+      const rc = await routeStaleContent()
+      lines.push(...rc.lines)
+      appReport.push(...rc.report)
+    } catch (err) { console.error('[route stale content]', (err as Error)?.message) }
     for (const e of entries.rows as { id: string; title: string; contest: string }[]) {
       lines.push(`Конкурсна робота #${e.id} «${e.title}» без номера або редактора — https://balabony.com/admin/ocinky-konkursiv`)
     }
@@ -137,7 +144,7 @@ export async function GET(req: NextRequest) {
       })
     }
     if (appReport.length) {
-      await sendProblemAlert({ kind: 'report', where: 'заявки авторів — віддано редакторам', error: `${appReport.length} дій`, extra: appReport.join(' • ') })
+      await sendProblemAlert({ kind: 'report', where: 'заявки авторів і твори — редакторам', error: `${appReport.length} дій`, extra: appReport.join(' • ') })
     }
     if (lines.length) {
       await sendProblemAlert({
