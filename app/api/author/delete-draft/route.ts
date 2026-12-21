@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabase-ssr'
 import { dbQuery } from '@/lib/db'
+import { removeContestEpisodeByContent } from '@/lib/contest-episode-remove'
 import { Resend } from 'resend'
 
 /**
@@ -122,6 +123,9 @@ export async function POST(req: NextRequest) {
     await dbQuery(`delete from contract_works where content_id = $1`, [contentId]).catch(() => {})
     await dbQuery(`delete from voice_votes where content_id = $1`, [contentId]).catch(() => {})
     await dbQuery(`delete from content_likes where content_id = $1`, [contentId]).catch(() => {})
+    // 21.12.2026: якщо чернетка — конкурсна серія, прибираємо її і з заявки, інакше вона далі
+    // рахується в «Прийнято N із 10» і зсуває номери наступних серій (випадок «Чорного лиса»).
+    await removeContestEpisodeByContent(contentId)
 
     await dbQuery(`delete from content where id = $1 and status::text = 'draft'`, [contentId])
 
