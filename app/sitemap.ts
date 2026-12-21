@@ -97,6 +97,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/cherga`,                lastModified: now, changeFrequency: 'daily',   priority: 0.7 },
     { url: `${BASE_URL}/holosy`,                lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/holosy/posibnyk`,       lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
+    { url: `${BASE_URL}/holosy/guide`,          lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${BASE_URL}/afisha`,                lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/wolne-lektury`,         lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/become-author`,         lastModified: now, changeFrequency: 'monthly', priority: 0.6 },

@@ -19,7 +19,10 @@ export const metadata: Metadata = {
   title: 'Як створити доступне українське аудіо — методичний посібник | Балабони',
   description:
     'Практичний посібник для видавців, бібліотек і громадських організацій: як озвучити українську прозу для незрячих і слабозорих. Відбір творів, наголоси, голоси, темп, гучність, чекліст.',
-  alternates: { canonical: '/holosy/posibnyk' },
+  alternates: {
+    canonical: '/holosy/posibnyk',
+    languages: { uk: '/holosy/posibnyk', en: '/holosy/guide' },
+  },
   openGraph: {
     title: 'Як створити доступне українське аудіо',
     description: 'Методичний посібник за результатами проєкту «Голоси, які вони можуть почути» (грант uCare № 4809).',
@@ -80,6 +83,7 @@ const CONTENTS: { id: string; title: string }[] = [
 
 const RELATED: { href: string; title: string; note: string }[] = [
   { href: '/holosy', title: 'Українські аудіоісторії', note: 'Твори, озвучені за цим посібником' },
+  { href: '/holosy/guide', title: 'English version', note: 'Цей посібник англійською' },
   { href: '/cherga', title: 'Черга на озвучення', note: 'Голосуйте, що озвучити далі' },
   { href: '/accessibility', title: 'Доступність Балабонів', note: 'Як сайт працює з екранним читанням' },
   { href: '/inclusivevoice', title: 'Інклюзивний голос', note: 'Публікація для авторів з інвалідністю' },
@@ -93,12 +97,17 @@ export default function PosibnykPage() {
       <Header />
       <main style={{ background: NAVY_DEEP, padding: '48px 20px 72px', fontFamily: FONT }}>
         <article style={{ maxWidth: 760, margin: '0 auto' }}>
-          <nav aria-label="Навігаційний ланцюжок" style={{ fontSize: 14, color: MUTED, marginBottom: 18 }}>
-            <Link href="/holosy" style={{ color: MUTED, textDecoration: 'underline' }}>
-              Аудіоісторії
-            </Link>{' '}
-            <span aria-hidden="true">›</span> Посібник
-          </nav>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 18 }}>
+            <nav aria-label="Навігаційний ланцюжок" style={{ fontSize: 14, color: MUTED }}>
+              <Link href="/holosy" style={{ color: MUTED, textDecoration: 'underline' }}>
+                Аудіоісторії
+              </Link>{' '}
+              <span aria-hidden="true">›</span> Посібник
+            </nav>
+            <Link href="/holosy/guide" hrefLang="en" lang="en" style={{ ...linkStyle, fontSize: 15 }}>
+              English version
+            </Link>
+          </div>
 
           <h1 style={{ fontSize: 32, fontWeight: 800, color: HEAD, lineHeight: 1.22, margin: '0 0 14px' }}>
             Як створити доступне українське аудіо
