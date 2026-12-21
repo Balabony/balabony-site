@@ -35,3 +35,23 @@ export function contestState(now = Date.now()): 'soon' | 'open' | 'closed' {
 export function groupLabel(id: string): string {
   return AGE_GROUPS.find((g) => g.id === id)?.label ?? id
 }
+
+// 21.12.2026: переможці конкурсу, погоджено Назаром («Погоджую все», «став»).
+// Публікуємо лише ім'я, вік і місто дитини. Група 8–11 — після підтвердження класу.
+export type Winner = { group: string; name: string; age: number; city: string; title?: string; text: string }
+
+export const WINNERS: Winner[] = [
+  { group: '1–4 клас', name: 'Микита', age: 9, city: 'Жовті Води',
+    text: 'Рвався Микита в реактивну ракету, ревіли реактори, рвалися в небо.\nКрутив регулятор, розганяв зореліт, перестрибнув Микита метеоритний дріт.' },
+  { group: '5–7 клас', name: 'Анастасія', age: 12, city: 'село Сосонка',
+    text: 'Сонні соми поставали,\nВ сурми дружно всі заграли.\nНе сурміть соми самі:\nВи ж бо рибоньки німі.' },
+]
+
+export const HONORS: { name: string; age: number; city: string; start: string }[] = [
+  { name: 'Андрій', age: 10, city: 'Борова', start: 'Розказав Роман Руслану…' },
+  { name: 'Марія', age: 10, city: 'Якушинці', start: 'Котик Костик клубок котив…' },
+]
+
+export const LIBRARY_PRIZE = 'КЗЗСО гімназія №8 Жовтоводської міської ради'
+
+export const RESULTS_PUBLISHED = true
