@@ -209,3 +209,76 @@ export async function assignCheckedContent(): Promise<string[]> {
   }
   return out
 }
+
+/**
+ * 21.12.2026 (Богдан: «перевір, твори автоматом надходять редакторам чи ні?»).
+ * Щоденно (cron pending-check), як для заявок авторів (routeStaleApplications):
+ *  — твір призначено редакторові, рішення немає понад 2 дні → цьому редакторові один лист-нагадування зі списком;
+ *  — твір на перевірці понад 2 дні й нікому не призначений (крім тих, що за правилами чекають засновника:
+ *    блок модерації або обидві системи ШІ ≥ AI_DOUBT) → рядок Богданові з причиною, щоб твір не загубився.
+ * Раніше для затриманих творів не було ні нагадувань, ні перевірки «що зависло».
+ */
+export async function routeStaleContent(): Promise<{ lines: string[]; report: string[] }> {
+  await ensureContentReviewTable()
+  const lines: string[] = [], report: string[] = []
+
+  const pending = await dbQuery(
+    `select ed.email, ed.name, c.id::text as id, coalesce(c.title, 'Без назви') as title,
+            floor(extract(epoch from now() - r.assigned_at) / 86400)::int as days
+       from content_reviews r
+       join content c on c.id = r.content_id
+       join editors ed on ed.id = r.editor_id
+      where r.decision is null and c.status::text = 'review'
+        and r.assigned_at < now() - interval '2 days'
+      order by r.assigned_at`,
+  )
+  const byEditor = new Map<string, { name: string; items: { id: string; title: string; days: number }[] }>()
+  for (const x of pending.rows as { email: string; name: string; id: string; title: string; days: number }[]) {
+    const w = byEditor.get(x.email) ?? { name: x.name, items: [] }
+    w.items.push({ id: x.id, title: x.title, days: x.days })
+    byEditor.set(x.email, w)
+  }
+  for (const [email, w] of byEditor) {
+    const list = w.items.map((i) => `<li><a href="${SITE}/editor/tvir/${esc(i.id)}" style="color:#ef9f27">«${esc(i.title)}»</a> — чекає ${i.days} дн.</li>`).join('')
+    const ok = await mail(email, `[Балабони] Твори чекають Вашого рішення: ${w.items.length}`, wrap(`
+      <p style="color:#c8d4e8;line-height:1.7;">Вітаємо, <strong style="color:#f5f0e8;">${esc(w.name)}</strong>!</p>
+      <p style="color:#c8d4e8;line-height:1.7;">Ці твори чекають Вашого рішення (опублікувати чи повернути автору з коментарем):</p>
+      <ul style="color:#c8d4e8;line-height:1.9;">${list}</ul>
+      <p style="font-size:13px;color:#8899bb;line-height:1.6;margin:0;">Автор чекає на відповідь. Рішення ухвалюєте Ви — автору одразу піде лист.</p>`))
+    report.push(`нагадування ${w.name}: ${w.items.length} твір(ів)${ok ? '' : ' (лист не пішов)'}`)
+  }
+
+  const stuck = await dbQuery(
+    `with cl as (
+       select distinct on (source_id) source_id, (result->>'index')::int as idx
+         from ai_style_checks where source = 'content' order by source_id, created_at desc),
+     ge as (
+       select distinct on (source_id) source_id, (result->>'index')::int as idx
+         from ai_style_checks_gemini where source = 'content' order by source_id, created_at desc)
+     select c.id::text as id, coalesce(c.title, 'Без назви') as title, coalesce(c.author_name, '') as author,
+            m.content_id is not null as has_mod, m.verdict, m.outcome, cl.idx as claude, ge.idx as gemini,
+            floor(extract(epoch from now() - coalesce(m.checked_at, c.updated_at, c.created_at)) / 86400)::int as days
+       from content c
+       left join content_moderation m on m.content_id = c.id
+       left join cl on cl.source_id = c.id::text
+       left join ge on ge.source_id = c.id::text
+      where c.status::text = 'review'
+        and coalesce(m.checked_at, c.updated_at, c.created_at) < now() - interval '2 days'
+        and not exists (select 1 from content_reviews r where r.content_id = c.id and r.decision is null)
+      order by coalesce(m.checked_at, c.updated_at, c.created_at)`,
+  )
+  type S = { id: string; title: string; author: string; has_mod: boolean; verdict: string | null; outcome: string | null; claude: number | null; gemini: number | null; days: number }
+  for (const s of stuck.rows as S[]) {
+    if (s.has_mod && s.verdict === 'block') continue                                   // рішення засновника, лист уже був
+    if (s.claude != null && s.gemini != null && s.claude >= AI_DOUBT && s.gemini >= AI_DOUBT) continue // підозра на ШІ, лист уже був
+    const why = !s.has_mod
+      ? 'немає запису модерації (серія на редактуру?), редакторам не йде'
+      : s.outcome !== 'review'
+        ? `модерація «${s.outcome}», а статус досі review`
+        : s.claude != null && s.claude >= AI_DOUBT && s.gemini == null
+          ? 'немає другої перевірки Gemini, тому не призначено'
+          : 'не призначено редакторові'
+    lines.push(`Твір «${s.title}» (${s.author || 'автор?'}) на перевірці ${s.days} дн. — ${why} — ${SITE}/admin/content/stories/${s.id}/edit`)
+  }
+  return { lines, report }
+}

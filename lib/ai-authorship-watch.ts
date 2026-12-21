@@ -205,6 +205,54 @@ async function assignCheckedApplications(): Promise<string[]> {
   return out
 }
 
+/** 21.12.2026: «друга думка» Gemini, якої бракує. Якщо Claude дав ≥ AI_DOUBT, а Gemini тоді впав
+ *  (помилка мережі/квоти) або результат Gemini лежав у кеші під іншим джерелом, — твір чи заявка
+ *  назавжди лишалися без Gemini: редакторам не призначались і лист засновнику не йшов. Тут добираємо. */
+async function fillMissingGemini(started: number, budgetMs: number): Promise<string[]> {
+  await ensureGeminiTable()
+  const done: string[] = []
+  const r = await dbQuery(
+    `with cl as (
+       select distinct on (source, source_id) source, source_id, (result->>'index')::int as idx
+         from ai_style_checks where source in ('content', 'application') order by source, source_id, created_at desc)
+     select 'content' as source, c.id::text as id, c.title, c.genre, c.text as body, null::jsonb as answers
+       from content c join cl on cl.source = 'content' and cl.source_id = c.id::text
+      where c.status::text = 'review' and cl.idx >= $1
+        and not exists (select 1 from ai_style_checks_gemini g where g.source = 'content' and g.source_id = c.id::text)
+     union all
+     select 'application', a.id::text, a.title, a.genre, a.body, a.answers
+       from author_applications a join cl on cl.source = 'application' and cl.source_id = a.id::text
+      where a.status = 'new' and cl.idx >= $1
+        and not exists (select 1 from ai_style_checks_gemini g where g.source = 'application' and g.source_id = a.id::text)
+      limit 3`,
+    [AI_DOUBT],
+  )
+  for (const w of r.rows as { source: 'content' | 'application'; id: string; title: string; genre: string | null; body: string; answers: Answers | null }[]) {
+    if (Date.now() - started > budgetMs - 150_000 && done.length > 0) break
+    try {
+      const answers = w.source === 'application' ? w.answers : null
+      const hash = textHash(w.body ?? '', answers)
+      const prev = await dbQuery(`select words, stats, result, model from ai_style_checks_gemini where text_hash = $1 order by created_at desc limit 1`, [hash])
+      let row: { words: number; stats: unknown; result: { index?: number }; model: string }
+      if (prev.rows[0]) {
+        row = prev.rows[0] as typeof row
+      } else {
+        const out = await runStyleCheckGemini({ title: w.title, genre: w.genre ?? '', text: w.body ?? '', answers })
+        row = { words: out.stats.words, stats: out.stats, result: out.result as { index?: number }, model: out.model }
+      }
+      await dbQuery(
+        `insert into ai_style_checks_gemini (source, source_id, title, text_hash, words, stats, result, model)
+         values ($1, $2, $3, $4, $5, $6, $7, $8)`,
+        [w.source, w.id, w.title, hash, row.words, JSON.stringify(row.stats), JSON.stringify(row.result), row.model],
+      )
+      done.push(`${w.source === 'application' ? 'заявка ' : ''}«${w.title}»: Gemini ${Number(row.result?.index ?? 0)}/100 (добрано)`)
+    } catch (err) {
+      console.error('[ai-watch gemini fill]', w.source, w.id, (err as Error)?.message)
+    }
+  }
+  return done
+}
+
 type Hit = { source: 'contest' | 'content' | 'application'; id: string; title: string; author: string; email: string; claude: number; gemini: number }
 
 /** Крок 3: твори, де обидві системи ≥ AI_DOUBT і лист ще не слали. */
@@ -343,6 +391,7 @@ export async function runAiAuthorshipWatch(budgetMs = 240_000): Promise<{ checke
   const started = Date.now()
   await ensureAlertsTable()
   const checked = [...(await checkApplications(started, budgetMs)), ...(await checkContent(started, budgetMs))]
+  checked.push(...(await fillMissingGemini(started, budgetMs)))
   // таблиця application_reviews створюється в ensureReviewTable (lib/application-review)
   await ensureReviewTable()
   checked.push(...(await assignCheckedApplications()))
