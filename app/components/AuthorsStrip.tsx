@@ -64,7 +64,7 @@ export default function AuthorsStrip({ limit = 8, initial }: { limit?: number; i
             Наші автори
           </h2>
           <p style={{ fontSize: 13, color: '#C08A2E', margin: '3px 0 0', lineHeight: 1.25 }}>
-            люди, які пишуть для Balabony
+            пишуть для нас
           </p>
         </div>
         <Link
@@ -158,7 +158,7 @@ export default function AuthorsStrip({ limit = 8, initial }: { limit?: number; i
                   lineHeight: 1.25,
                 }}
               >
-                Інші твори автора тут →
+                Усі твори&nbsp;→
               </span>
             </Link>
           </li>

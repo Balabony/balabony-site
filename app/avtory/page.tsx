@@ -619,7 +619,7 @@ export default async function AuthorsPage() {
                       color: GOLD,
                     }}
                   >
-                    Інші твори автора тут →
+                    Усі твори&nbsp;→
                   </span>
                 </span>
               </a>
