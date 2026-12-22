@@ -174,9 +174,21 @@ export function stripTitleEcho(text: string, title: string | null | undefined): 
   if (!title) return text
   const keys = headingKeys(title)
   let out = text.replace(/^\s+/, '')
-  for (let round = 0; round < 3; round++) {
+  const all = headKey(title)
+  // Рядок-заголовок: частина назви, або шматок назви ВЕЛИКИМИ (назву розбито на два рядки).
+  const isHead = (line: string) => {
+    const k = headKey(line)
+    return keys.has(k) || (k.length >= 8 && line === line.toUpperCase() && all.includes(k))
+  }
+  for (let round = 0; round < 5; round++) {
     const nl = out.indexOf('\n')
-    if (nl > 0 && keys.has(headKey(out.slice(0, nl)))) { out = out.slice(nl).replace(/^\s+/, ''); continue }
+    if (nl > 0) {
+      const line = out.slice(0, nl).trim()
+      const rest = out.slice(nl).replace(/^\s+/, '')
+      // Ім'я автора над назвою: «Проценко Оксана / РІШЕННЯ / Серія 1».
+      const byline = /^\p{Lu}[\p{Ll}’'ʼ-]+(?:[ \t]+\p{Lu}[\p{Ll}’'ʼ-]+){1,2}$/u.test(line) && isHead(rest.split('\n')[0].trim())
+      if (isHead(line) || byline) { out = rest; continue }
+    }
     // Заголовок ВЕЛИКИМИ, злитий з першим реченням в один рядок: «ПОБАЧЕННЯ Жиром обійшов…»
     const caps = out.match(/^(?:[\p{Lu}\p{N}][\p{Lu}\p{N}’'ʼ.,:!?…«»"()–—-]*[ \t]+){1,12}(?=\p{Lu}\p{Ll}|[«"–—-])/u)?.[0]
     if (caps && keys.has(headKey(caps))) { out = out.slice(caps.length); continue }
