@@ -17,7 +17,7 @@ import AgeGate from '@/app/components/AgeGate'
 import AudioPlayer from '@/app/components/AudioPlayer'
 import UcareNote from '@/app/components/UcareNote'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
-import { toPlainText, toExcerpt, stripLeadingTitle } from '@/lib/plain-text'
+import { toPlainText, toExcerpt, stripLeadingTitle, stripTitleEcho } from '@/lib/plain-text'
 import { countWords } from '@/lib/contests'
 import { shortGenre } from '@/lib/genre-short'
 import { newspaperFromNote } from '@/lib/storriss-newspaper'
@@ -153,7 +153,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     }
   }
 
-  const desc    = toExcerpt(story.text, 160)
+  const desc    = toExcerpt(story.text, 160, story.title)
   const url      = `/stories/${id}`
   // Fall back to the site OG image so shared links always show a preview card.
   const ogImage = story.cover_url ?? '/og-image.jpg'
@@ -723,7 +723,7 @@ function renderParaInner(p: string): string {
 // Якщо є ілюстрації (казки) — рівномірно розставляє їх між абзацами,
 // за хронологією: малюнок 1 ближче до початку, останній — ближче до кінця.
 function toStoryHtml(raw: string, images: string[] = [], title?: string, author?: string): string {
-  const source = toPlainText(raw)
+  const source = stripTitleEcho(toPlainText(raw), title)
   const paras = source
     .split(/\n+/)
     .map(p => p.trim())

@@ -148,9 +148,47 @@ export function stripLeadingTitle(text: string, title: string | null | undefined
   return text.slice(ends[best - 1]).replace(/^[\s.…!?:;,—–"«»“”-]+/, '')
 }
 
+/**
+ * Повтор ЧАСТИНИ назви на початку тексту: назва «Дідизна щелепатих. Нублади. 4. Побачення»,
+ * а текст починається рядком «ПОБАЧЕННЯ» (22.12.2026). Прибираємо лише те, що видно як
+ * заголовок: окремий рядок або слова ВЕЛИКИМИ літерами. Звичайне речення, яке починається
+ * тим самим словом («Побачення минуло добре»), лишається.
+ */
+const headKey = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+
+function headingKeys(title: string): Set<string> {
+  const parts = title.split(/(?<=[.!?…:|])\s+|\s+[–—-]\s+/).filter((x) => headKey(x))
+  const keys = new Set<string>()
+  for (let i = 0; i < parts.length; i++) {
+    for (let j = i + 1; j <= parts.length; j++) {
+      const run = parts.slice(i, j).join(' ')
+      for (const k of [headKey(run), headKey(run).replace(/^\d+/, '')]) {
+        if (k.length >= 4 && /\p{L}/u.test(k)) keys.add(k)
+      }
+    }
+  }
+  return keys
+}
+
+export function stripTitleEcho(text: string, title: string | null | undefined): string {
+  if (!title) return text
+  const keys = headingKeys(title)
+  let out = text.replace(/^\s+/, '')
+  for (let round = 0; round < 3; round++) {
+    const nl = out.indexOf('\n')
+    if (nl > 0 && keys.has(headKey(out.slice(0, nl)))) { out = out.slice(nl).replace(/^\s+/, ''); continue }
+    // Заголовок ВЕЛИКИМИ, злитий з першим реченням в один рядок: «ПОБАЧЕННЯ Жиром обійшов…»
+    const caps = out.match(/^(?:[\p{Lu}\p{N}][\p{Lu}\p{N}’'ʼ.,:!?…«»"()–—-]*[ \t]+){1,12}(?=\p{Lu}\p{Ll}|[«"–—-])/u)?.[0]
+    if (caps && keys.has(headKey(caps))) { out = out.slice(caps.length); continue }
+    break
+  }
+  return out || text
+}
+
 export function toExcerpt(raw: string | null | undefined, maxLength: number, title?: string | null): string {
   if (!raw) return ''
-  const text = stripLeadingTitle(toPlainText(raw).replace(/\s+/g, ' ').trim(), title)
+  const body = stripTitleEcho(toPlainText(raw), title)
+  const text = stripTitleEcho(stripLeadingTitle(body.replace(/\s+/g, ' ').trim(), title), title)
   // Зачин, що вміщається і закінчується розділовим знаком, лишаємо як є.
   if (text.length <= maxLength && /[.!?…»”"')]$/.test(text)) return text
   const part = text.slice(0, maxLength)
