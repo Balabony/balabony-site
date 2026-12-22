@@ -736,7 +736,7 @@ function toStoryHtml(raw: string, images: string[] = [], title?: string, author?
   const isEcho = (p: string) =>
     (!!title && stripLeadingTitle(p, title).trim() === '') ||
     (!!author && stripLeadingTitle(p, author).trim() === '')
-  for (let k = 0; k < 2 && paras.length > 1 && isEcho(paras[0]); k++) paras.shift()
+  for (let k = 0; k < 3 && paras.length > 1 && isEcho(paras[0]); k++) paras.shift()
 
   const imgs = (images ?? []).filter(u => typeof u === 'string' && u.length > 0)
 
