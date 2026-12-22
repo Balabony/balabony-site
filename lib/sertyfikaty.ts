@@ -101,6 +101,10 @@ export const SERTYFIKATY: Sertyfikat[] = [
   { num: 'СБ26-0087', kind: 'uchasnyk', name: 'Дмитро', info: '3 клас', date: '22.12.2026' },
   { num: 'СБ26-0088', kind: 'uchasnyk', name: 'Маргарита', info: '3 клас', date: '22.12.2026' },
   { num: 'СБ26-0089', kind: 'uchasnyk', name: 'Варвара', info: '3 клас', date: '22.12.2026' },
+  { num: 'СБ26-0090', kind: 'uchasnyk', name: 'Ануш', info: '3 клас', date: '22.12.2026' },
+  { num: 'СБ26-0091', kind: 'uchasnyk', name: 'Дмитро', info: '3 клас', date: '22.12.2026' },
+  { num: 'СБ26-0092', kind: 'uchasnyk', name: 'Каріна', info: '3 клас', date: '22.12.2026' },
+  { num: 'СБ26-0093', kind: 'uchasnyk', name: 'Ростік', info: '3 клас', date: '22.12.2026' },
 ]
 
 // «sb26 0001», «№ СБ26-0001», «SB26-V001» → «СБ26-0001» / «СБ26-В001»
