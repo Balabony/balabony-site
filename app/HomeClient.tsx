@@ -121,14 +121,14 @@ export default function HomeClient({
         </a>
       </nav>
 
-      {/* Місійна пропозиція з першого екрана (18.09.2026). Сам тариф нижче, у
-          PricingSection (#pricing) — тут лише один рядок-вказівник, щоб ВПО,
-          ветерани й люди з інвалідністю не гортали всю сторінку. */}
-      <p style={{ maxWidth: 1100, margin: '0 auto', padding: '4px 20px 18px', textAlign: 'center', fontSize: 15 }}>
-        <a href="#pricing" style={{ color: 'var(--accent-gold)', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>
-          Для ВПО, ветеранів і людей з інвалідністю — пільга 1&nbsp;₴ на рік після запуску передплати →
-        </a>
-      </p>
+      {/* 23.12.2026: замість рядка про пільгу — добровільна підтримка. */}
+      <section aria-label="Підтримайте Балабонів" style={{ maxWidth: 1100, margin: '0 auto', padding: '4px 20px 14px' }}>
+        <div style={{ border: '2px solid #ef9f27', borderRadius: 14, background: '#ffffff', padding: '16px 20px', textAlign: 'center', color: '#0f1e3a' }}>
+          <div style={{ fontSize: 19, fontWeight: 800 }}>Підтримайте Балабонів</div>
+          <p style={{ margin: '6px 0 12px', fontSize: 15, lineHeight: 1.55 }}>Ваш внесок допоможе озвучити твори наших письменників. Він добровільний і не є платою за доступ.</p>
+          <a href="/pidtrymaty" style={{ display: 'inline-block', background: '#ef9f27', color: '#0E1A2B', fontWeight: 800, padding: '11px 28px', borderRadius: 30, textDecoration: 'none' }}>Підтримати&nbsp;→</a>
+        </div>
+      </section>
 
       <FreeBanner />
 

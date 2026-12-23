@@ -20,12 +20,12 @@ import FAQ from '@/app/components/FAQ'
 export const metadata: Metadata = {
   title: 'Передплата — Балабони',
   description:
-    'Тарифи Балабонів: місячна і річна передплата, сімейний і пенсійний пакети, разова оплата, подарункова підписка. Пільговий доступ 1 ₴ на рік для ветеранів, ВПО та людей з інвалідністю.',
+    'Тарифи Балабонів: місячна і річна передплата, сімейний і пенсійний пакети, разова оплата, подарункова підписка.',
   alternates: { canonical: 'https://balabony.com/peredplata' },
   openGraph: { images: ['https://balabony.com/og-image-v6.jpg'],
     title: 'Передплата — Балабони',
     description:
-      'Тарифи Балабонів, подарункова підписка і пільговий доступ 1 ₴ на рік.',
+      'Тарифи Балабонів і подарункова підписка.',
     url: 'https://balabony.com/peredplata',
     type: 'website',
   },

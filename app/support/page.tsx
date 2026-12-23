@@ -1064,9 +1064,8 @@ function UkrainianContent({
         <p className="sup-hero-lead">
           {/* 15.10.2026 (Богдан): «Балабони» тут — інклюзивна платформа, а не серіал. */}
           «Балабони» — інклюзивна україномовна платформа історій і казок сучасних авторів
-          із <strong>пільговим доступом для учасників бойових дій (УБД), ВПО та людей
-          з інвалідністю</strong>. Ваш благодійний внесок на ЛОГО «Інститут громадянського
-          суспільства» допомагає підтримувати цей пільговий модуль і розвивати функції
+          доступна для учасників бойових дій (УБД), ВПО та людей з інвалідністю. Ваш благодійний внесок на ЛОГО «Інститут громадянського
+          суспільства» допомагає розвивати функції
           доступності платформи.
         </p>
       </section>
@@ -1078,7 +1077,6 @@ function UkrainianContent({
         <section className="sup-mission" aria-labelledby="mission-ua">
           <h2 id="mission-ua">На що підуть кошти</h2>
           <ul>
-            <li><strong>Пільговий доступ для УБД, ВПО та людей з інвалідністю</strong> — підтримка модуля «1 грн на рік», який дає повний доступ до платформи учасникам бойових дій, ВПО і людям з підтвердженою інвалідністю</li>
             <li><strong>Створення доступного контенту</strong> — тексти та аудіоозвучення за міжнародними стандартами доступності (WCAG 2.1)</li>
             <li><strong>Підтримка українських авторів і журналістів</strong> — гонорари за оригінальні історії та підтримка творчої молоді</li>
             <li><strong>Розширений модуль доступності</strong> — підтримка скрінрідерів (JAWS, NVDA, VoiceOver), голосове керування (у розробці), додаткові шрифти для дислексії</li>
@@ -1144,7 +1142,7 @@ function UkrainianContent({
             </div>
             <p className="sup-bank-actions-note">
               💡 Підказка: у банку оберіть «Переказ за реквізитами» або «Платіж за IBAN»,
-              вставте IBAN з буфера, введіть суму і призначення «Благодійний внесок».
+              вставте IBAN з буфера, введіть суму і призначення платежу з реквізитів вище.
               Якщо у вас Monobank або інший банк — просто скопіюйте IBAN із реквізитів вище
               і вставте у вашому банківському додатку.
             </p>
@@ -1167,7 +1165,7 @@ function UkrainianContent({
               </button>
               <button className={`sup-amount ${selectedAmount === 1500 ? 'is-selected' : ''}`}
                       onClick={() => handleAmountClick(1500)}>
-                1 500 ₴<span className="sup-amount-note">пільговий модуль</span>
+                1 500 ₴<span className="sup-amount-note">озвучення</span>
               </button>
               <button className={`sup-amount ${selectedAmount === 5000 ? 'is-selected' : ''}`}
                       onClick={() => handleAmountClick(5000)}>
@@ -1192,13 +1190,9 @@ function UkrainianContent({
 
           <div className="sup-faq-item">
             <h3>На кого спрямовані донати?</h3>
-            <p>Платформа balabony.com — україномовний портал для поширення історій, серій і казок сучасних українських авторів. Тут також є ігри для тренування памʼяті, уваги та логіки й функції доступності для читачів з особливими потребами. Контент доступний у двох режимах:</p>
-            <ol>
-              <li><strong>Звичайний доступ</strong> — для всіх користувачів за стандартним тарифом платформи</li>
-              <li><strong>Пільговий доступ за 1 грн/рік</strong> — для учасників бойових дій (УБД), ВПО та людей з підтвердженою інвалідністю</li>
-            </ol>
+            <p>Платформа balabony.com — україномовний портал для поширення історій, серій і казок сучасних українських авторів. Тут також є ігри для тренування памʼяті, уваги та логіки й функції доступності для читачів з особливими потребами. </p>
             <p>Зібрані благодійні внески на ЛОГО «Інститут громадянського суспільства» спрямовуються
-            на підтримку пільгового модуля для УБД, ВПО та людей з інвалідністю, а також на розвиток
+            на розвиток
             функцій доступності платформи (підтримка скрінрідерів, аудіодоступ; голосове керування — у розробці).</p>
           </div>
 
@@ -1272,9 +1266,6 @@ function EnglishAppeal({ activeAccount, copiedField, copyToClipboard, fullDetail
         <p>Reading should be possible for everyone. The site meets WCAG 2.1 level AA. The reader
         lets you change the typeface, text size, line width and line spacing, offers day and night
         themes, keeps your reading position across devices and works without a network connection.</p>
-        <p>A year of access costs 1 hryvnia — about two euro cents — for internally displaced
-        people, veterans and people with disabilities. Status is confirmed automatically through
-        the state application Diia, with no certificates and no paperwork.</p>
         <p>Audio versions of the texts are in development.</p>
 
         <h3>Who we work with</h3>
@@ -1305,7 +1296,6 @@ function EnglishAppeal({ activeAccount, copiedField, copyToClipboard, fullDetail
 
         <p>The project is currently in active development. All funds raised through international donations are directed exclusively to:</p>
         <ul>
-          <li><strong>Inclusion of users with disabilities and combat veterans (UBD)</strong> — supporting the platform's preferential-access module, which provides full content access for 1 UAH per year to people with confirmed disability status and military veterans of the Russian-Ukrainian war</li>
           <li><strong>Accessibility features development</strong> — screen-reader compatibility, high-contrast and dyslexia-friendly modes, audio narration of text content, subject to dedicated program funding</li>
           <li><strong>Platform engineering and infrastructure</strong> — programming, server hosting, domain maintenance, third-party SaaS services required for the technical operation of the planned inclusive audio module</li>
         </ul>
@@ -1323,8 +1313,7 @@ function EnglishAppeal({ activeAccount, copiedField, copyToClipboard, fullDetail
         <ul>
           <li><a href="https://causes.benevity.org/projects/735963" target="_blank" rel="noreferrer">
           <strong>Accessible Ukrainian Stories for Readers Who Are Blind or Have Low Vision</strong></a>
-          &nbsp;— goal $5,000. Funds original stories in accessible formats and keeps the social rate
-          of 1 hryvnia per year available to readers with disabilities, displaced persons and veterans.</li>
+          &nbsp;— goal $5,000. Funds original stories in accessible formats.</li>
           <li><a href="https://causes.benevity.org/projects/735972" target="_blank" rel="noreferrer">
           <strong>Reaching Ukrainian Readers with Disabilities: Outreach and Onboarding</strong></a>
           &nbsp;— goal $4,000. Funds outreach through disability organisations, veterans&rsquo;
@@ -1438,9 +1427,6 @@ function GermanAppeal({ activeAccount, copiedField, copyToClipboard, fullDetails
         lassen sich Schriftart, Schriftgröße, Zeilenbreite und Zeilenabstand ändern, es gibt einen
         Tag- und einen Nachtmodus, die Leseposition wird geräteübergreifend gespeichert, und das
         Lesen funktioniert auch ohne Netzverbindung.</p>
-        <p>Ein Jahr Zugang kostet 1 Hrywnja — etwa zwei Eurocent — für Binnenvertriebene, Veteranen
-        und Menschen mit Behinderung. Der Status wird automatisch über die staatliche App Dija
-        bestätigt, ohne Bescheinigungen und ohne Papierkram.</p>
         <p>Audiofassungen der Texte sind in Entwicklung.</p>
 
         <h3>Mit wem wir zusammenarbeiten</h3>
@@ -1474,7 +1460,6 @@ function GermanAppeal({ activeAccount, copiedField, copyToClipboard, fullDetails
 
         <p>Das Projekt befindet sich derzeit in aktiver Entwicklung. Alle durch internationale Spenden gesammelten Mittel werden ausschließlich verwendet für:</p>
         <ul>
-          <li><strong>Inklusion von Menschen mit Behinderungen und Kriegsveteranen (UBD)</strong> — Unterstützung des Vorzugszugangs-Moduls der Plattform, das Menschen mit anerkanntem Behindertenstatus sowie Veteranen des russisch-ukrainischen Krieges vollen Zugang zu Inhalten für 1 UAH pro Jahr ermöglicht</li>
           <li><strong>Entwicklung von Barrierefreiheitsfunktionen</strong> — Kompatibilität mit Bildschirmlesern, Modi mit hohem Kontrast und für Menschen mit Legasthenie, geplante Audionarration von Textinhalten</li>
           <li><strong>Plattform-Entwicklung und Infrastruktur</strong> — Programmierung, Server-Hosting, Domain-Pflege, Drittanbieter-SaaS-Dienste, die für den technischen Betrieb des geplanten inklusiven Audio-Moduls erforderlich sind</li>
         </ul>
@@ -1494,9 +1479,7 @@ function GermanAppeal({ activeAccount, copiedField, copyToClipboard, fullDetails
           <li><a href="https://causes.benevity.org/projects/735963" target="_blank" rel="noreferrer">
           <strong>Accessible Ukrainian Stories for Readers Who Are Blind or Have Low Vision</strong></a>
           &nbsp;— Ziel 5.000 $. Barrierefreie ukrainische Geschichten für blinde und sehbehinderte
-          Leserinnen und Leser: finanziert Originalgeschichten in barrierefreien Formaten und hält den
-          Sozialtarif von 1 Hrywnja pro Jahr für Menschen mit Behinderungen, Binnenvertriebene und
-          Veteranen offen.</li>
+          Leserinnen und Leser: finanziert Originalgeschichten in barrierefreien Formaten.</li>
           <li><a href="https://causes.benevity.org/projects/735972" target="_blank" rel="noreferrer">
           <strong>Reaching Ukrainian Readers with Disabilities: Outreach and Onboarding</strong></a>
           &nbsp;— Ziel 4.000 $. Leserinnen und Leser erreichen, die nichts von barrierefreien Angeboten
