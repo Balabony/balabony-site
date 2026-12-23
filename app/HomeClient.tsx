@@ -33,6 +33,7 @@ import MostFinished from './components/MostFinished'
 import FeaturedAuthor from './components/FeaturedAuthor'
 import type { FeaturedAuthor as FA } from '@/lib/featured-author'
 import type { FinishedItem } from '@/lib/most-finished'
+import SupportBlock from './SupportBlock'
 
 
 
@@ -122,13 +123,7 @@ export default function HomeClient({
       </nav>
 
       {/* 23.12.2026: замість рядка про пільгу — добровільна підтримка. */}
-      <section aria-label="Підтримайте Балабонів" style={{ maxWidth: 1100, margin: '0 auto', padding: '4px 20px 14px' }}>
-        <div style={{ border: '2px solid #ef9f27', borderRadius: 14, background: '#ffffff', padding: '16px 20px', textAlign: 'center', color: '#0f1e3a' }}>
-          <div style={{ fontSize: 19, fontWeight: 800 }}>Підтримайте Балабонів</div>
-          <p style={{ margin: '6px 0 12px', fontSize: 15, lineHeight: 1.55 }}>Ваш внесок допоможе озвучити твори наших письменників. Він добровільний і не є платою за доступ.</p>
-          <a href="/pidtrymaty" style={{ display: 'inline-block', background: '#ef9f27', color: '#0E1A2B', fontWeight: 800, padding: '11px 28px', borderRadius: 30, textDecoration: 'none' }}>Підтримати&nbsp;→</a>
-        </div>
-      </section>
+      <SupportBlock />
 
       <FreeBanner />
 
