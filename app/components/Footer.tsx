@@ -561,7 +561,8 @@ export default function Footer() {
               // підвалі не додає ваги, лише робить його довшим.
               { label: 'Безкоштовно', href: '/free'     },
               { label: 'Подарунок',   href: '/gift'     },
-              { label: 'Підтримати',  href: '/peredplata' },
+              { label: 'Тарифи',      href: '/peredplata' },
+              { label: 'Підтримати',  href: '/pidtrymaty' },
               { label: 'Часті питання', href: '/faq'    },
               { label: 'Календар 2027 роздрукувати', href: '/kalendar-2027' },
               { label: 'Бонусна програма', href: '/bonusy' },
