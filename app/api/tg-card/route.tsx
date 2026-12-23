@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 import sharp from 'sharp'
 import { dbQuery } from '@/lib/db'
 import { getSiteStats } from '@/lib/home-data'
-import { CardView, CARD_W, CARD_H, fit, cardTitle } from '@/lib/tg-card-layout'
+import { CardView, CARD_W, CARD_H, fit, cardTitle, COVER_W, COVER_H } from '@/lib/tg-card-layout'
 
 /**
  * Картка-картинка для анонсу історії в Telegram-каналі: /api/tg-card?slug=…
@@ -49,7 +49,11 @@ async function coverDataUri(url: string | null): Promise<string | null> {
   try {
     const r = await fetch(abs)
     if (!r.ok) return null
-    const buf = await sharp(Buffer.from(await r.arrayBuffer())).rotate().resize({ width: 1080, withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()
+    const src = await sharp(Buffer.from(await r.arrayBuffer())).rotate().toBuffer()
+    // 23.12.2026: картинка цілком, без обрізання; боки заповнюємо нею ж, розмитою.
+    const back = await sharp(src).resize(COVER_W, COVER_H, { fit: 'cover' }).blur(24).modulate({ brightness: 0.75 }).toBuffer()
+    const front = await sharp(src).resize(COVER_W, COVER_H, { fit: 'inside' }).png().toBuffer()
+    const buf = await sharp(back).composite([{ input: front, gravity: 'centre' }]).jpeg({ quality: 88 }).toBuffer()
     return `data:image/jpeg;base64,${buf.toString('base64')}`
   } catch {
     return null
