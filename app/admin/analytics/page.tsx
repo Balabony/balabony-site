@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { channelOf } from '@/lib/channel'
+import { shortGenre } from '@/lib/genre-short'
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer,
   PieChart, Pie, Cell, LineChart, Line, Legend,
@@ -275,9 +276,27 @@ function realGenres(events: StoryEvent[], genreById: Record<string, string>): { 
   events.filter(e => e.event_type === 'read' && e.story_id).forEach(e => {
     const g = genreById[e.story_id as string]
     if (!g) return
-    c[g] = (c[g] ?? 0) + 1
+    // У базі жанр — вільний текст із десятками написань; на графіку зводимо
+    // до стандартних назв, інакше підписи налазять один на одний.
+    const label = shortGenre(g) ?? 'Інші'
+    c[label] = (c[label] ?? 0) + 1
   })
-  return Object.entries(c).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value)
+  const rows = Object.entries(c).filter(([name]) => name !== 'Інші')
+    .map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value)
+  const rest = (c['Інші'] ?? 0) + rows.slice(8).reduce((s, r) => s + r.value, 0)
+  return rest ? [...rows.slice(0, 8), { name: 'Інші', value: rest }] : rows.slice(0, 8)
+}
+
+/** Найдавніша дата у вибірці, ДД.ММ. */
+function sinceDate(dates: (string | undefined)[]): string {
+  let min = ''
+  for (const d of dates) if (d && (!min || d < min)) min = d
+  return min ? new Date(min).toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit' }) : '—'
+}
+
+/** Довга адреса на осі: середину ховаємо, щоб видно було початок і кінець. */
+function shortPath(p: string): string {
+  return p.length > 28 ? `${p.slice(0, 13)}…${p.slice(-14)}` : p
 }
 
 /**
@@ -758,6 +777,12 @@ export default function AnalyticsPage() {
           Поведінка читачів
         </div>
 
+        {/* Сервер віддає не більше 20000 останніх записів — показуємо, з якої дати цифри. */}
+        <div style={{ color: '#94a3b8', fontSize: 12, marginBottom: 8 }}>
+          Читання: з {sinceDate(story_events.map(e => (e as unknown as { created_at?: string }).created_at))} ·
+          перегляди сторінок: з {sinceDate(page_views.map(v => v.timestamp))} (останні 20 000 записів)
+        </div>
+
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12, marginBottom: 16 }}>
           <StatCard label="Відкрито творів" value={depth.opens} />
           <StatCard label="Дочитано"        value={depth.reads} sub={`${depth.rate}% від відкритих`} />
@@ -774,7 +799,7 @@ export default function AnalyticsPage() {
                 <BarChart data={genresReal} layout="vertical" margin={{ left: 10 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                   <XAxis type="number" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                  <YAxis type="category" dataKey="name" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 11 }} width={110} />
+                  <YAxis type="category" dataKey="name" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 11 }} width={120} interval={0} />
                   <Tooltip content={<DarkTooltip />} />
                   <Bar dataKey="value" fill="#22c55e" radius={[0, 4, 4, 0]} />
                 </BarChart>
@@ -789,7 +814,7 @@ export default function AnalyticsPage() {
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={buckets}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                  <XAxis dataKey="name" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <XAxis dataKey="name" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 11 }} interval={0} />
                   <YAxis stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 11 }} />
                   <Tooltip content={<DarkTooltip />} />
                   <Bar dataKey="value" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
@@ -806,7 +831,7 @@ export default function AnalyticsPage() {
                 <BarChart data={flow.entries} layout="vertical" margin={{ left: 10 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                   <XAxis type="number" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                  <YAxis type="category" dataKey="name" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 10 }} width={150} />
+                  <YAxis type="category" dataKey="name" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 10 }} width={175} interval={0} tickFormatter={shortPath} />
                   <Tooltip content={<DarkTooltip />} />
                   <Bar dataKey="value" fill="#3b82f6" radius={[0, 4, 4, 0]} />
                 </BarChart>
@@ -822,7 +847,7 @@ export default function AnalyticsPage() {
                 <BarChart data={flow.exits} layout="vertical" margin={{ left: 10 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                   <XAxis type="number" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                  <YAxis type="category" dataKey="name" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 10 }} width={150} />
+                  <YAxis type="category" dataKey="name" stroke="#475569" tick={{ fill: '#94a3b8', fontSize: 10 }} width={175} interval={0} tickFormatter={shortPath} />
                   <Tooltip content={<DarkTooltip />} />
                   <Bar dataKey="value" fill="#ef4444" radius={[0, 4, 4, 0]} />
                 </BarChart>
