@@ -714,73 +714,11 @@ export default function PricingSection({ variant = 'full' }: { variant?: Pricing
         <h2 className="bb-pricing-title">
           Балабони <span style={{whiteSpace:'nowrap'}}>доступні <span className="bb-pricing-accent">кожному</span></span>
         </h2>
-        <p className="bb-pricing-subtitle">Безкоштовно, за соціальним тарифом або за передплатою</p>
+        <p className="bb-pricing-subtitle">Безкоштовно або за передплатою</p>
       </header>
 
       {/* FREE VIEW TIMER — приховано */}
       {/* <FreeViewTimer /> */}
-
-      {/* СОЦІАЛЬНА МІСІЯ — біла картка (інверсія), пільга 1₴, окремо від комерції */}
-      <button
-        type="button"
-        onClick={openPaymentForConcessional}
-        style={{
-          display: 'block',
-          width: '100%',
-          maxWidth: 720,
-          margin: '0 auto 18px',
-          background: '#ffffff',
-          border: '2px solid #ef9f27',
-          borderRadius: 14,
-          padding: '18px 20px',
-          cursor: 'pointer',
-          textAlign: 'left',
-          boxShadow: '0 4px 18px rgba(0,0,0,0.22)',
-          fontFamily: "'Montserrat', Arial, sans-serif",
-        }}
-      >
-        <span style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 13 }}>
-          <span style={{ fontSize: 17, lineHeight: 1, color: '#c42a30' }} aria-hidden="true">❤</span>
-          <span style={{
-            fontSize: 14,
-            fontWeight: 700,
-            color: '#c42a30',
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-            whiteSpace: 'nowrap',
-          }}>Соціальна місія</span>
-        </span>
-        <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: 14 }}>
-          <span style={{ flex: '1 1 180px', minWidth: 0 }}>
-            <span style={{ display: 'block', fontSize: 18, fontWeight: 700, color: '#0f1e3a', overflowWrap: 'normal', wordBreak: 'keep-all' }}>Пільговий доступ</span>
-            <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: '#fff', background: '#0f1e3a', padding: '9px 12px', borderRadius: 8, marginTop: 8, lineHeight: 1.45 }}>
-              Для ветеранів (УБД), ВПО та людей з інвалідністю
-            </span>
-            <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#a05f00', marginTop: 9, lineHeight: 1.45 }}>
-              Повний доступ і бонусні серії — як у річній передплаті
-            </span>
-            <span style={{
-              display: 'inline-block',
-              fontSize: 13,
-              fontWeight: 700,
-              color: '#a05f00',
-              marginTop: 9,
-              background: 'transparent',
-              border: '1.5px solid #ef9f27',
-              padding: '4px 9px',
-              borderRadius: 6,
-              overflowWrap: 'normal',
-              wordBreak: 'keep-all',
-            }}>Валідація через Дію</span>
-          </span>
-          <span style={{ whiteSpace: 'nowrap', textAlign: 'right', flexShrink: 0 }}>
-            <span style={{ fontSize: 30, fontWeight: 800, color: '#0f1e3a' }}>1 ₴</span>
-            {/* 0.6 давало контраст ≈3:1 — PageSpeed 09.09.2026 позначив як
-                    відхилений елемент. 0.85 дає ≈5.5:1. */}
-            <span style={{ display: 'block', fontSize: 13, color: 'rgba(15,30,58,0.85)' }}>на рік</span>
-          </span>
-        </span>
-      </button>
 
       {/* БЕЗКОШТОВНО — золота рамка, 0₴, веде на «Як це працює» (як Hero-банер) */}
       <a
@@ -969,8 +907,7 @@ export default function PricingSection({ variant = 'full' }: { variant?: Pricing
         fontFamily: "'Montserrat', Arial, sans-serif",
         borderTop: '1px solid rgba(255,255,255,0.1)',
       }}>
-        {!isFull && <>Передплата запрацює у 2027 році; до того все читання й слухання безкоштовне. Згодом вона підтримуватиме роботу платформи й винагороду авторам. Соціальний тариф 1&nbsp;₴/рік
-        (для УБД, ВПО та людей з інвалідністю) і благодійні внески — окремий некомерційний напрям
+        {!isFull && <>Передплата запрацює у 2027 році; до того все читання й слухання безкоштовне. Згодом вона підтримуватиме роботу платформи й винагороду авторам. Благодійні внески — окремий некомерційний напрям
         ЛОГО «Інститут громадянського суспільства». Повна назва партнера —
         Львівська обласна громадська організація «Інститут громадянського суспільства».{' '}
         <a href="/support" style={{ color: '#EF9F27', textDecoration: 'none', fontWeight: 600 }}>
@@ -991,11 +928,9 @@ export default function PricingSection({ variant = 'full' }: { variant?: Pricing
                 Куди йдуть кошти
               </strong>
               Передплата запрацює у 2027 році; до того все читання й слухання безкоштовне. Згодом вона покриватиме роботу платформи й винагороду авторам за прочитання.
-              Різниця між витратами й доходом іде на соціальний тариф: 1&nbsp;₴ на рік
-              для ветеранів, ВПО та людей з інвалідністю.
               <span style={{ display: 'block', height: 10 }} />
               Комерційний і соціальний напрями розділені юридично й у звітності.
-              Передплату приймає ФОП Хомин Ігор Іванович. Пільговий доступ, донати
+              Передплату приймає ФОП Хомин Ігор Іванович. Донати
               та грантові програми веде ЛОГО «Інститут громадянського суспільства»
               (Львів, з 2005 року) — громадська організація не продає передплат.
               <span style={{ display: 'block', height: 10 }} />

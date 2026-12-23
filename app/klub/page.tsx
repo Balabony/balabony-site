@@ -189,10 +189,6 @@ export default function KlubPage() {
             <strong style={{ color: GOLD, fontSize: '1.1rem' }}>Календар 2027 — PDF →</strong>
             <p style={{ margin: '.4rem 0 0', color: MUTED }}>Роздрукуйте український календар на 2027 рік безкоштовно.</p>
           </a>
-          <a href="/pilga" style={{ background: CARD, border: `1px solid ${LINE}`, borderRadius: 14, padding: '1.2rem', color: CREAM, textDecoration: 'none' }}>
-            <strong style={{ color: GOLD, fontSize: '1.1rem' }}>Пільга 1 ₴ на рік →</strong>
-            <p style={{ margin: '.4rem 0 0', color: MUTED }}>Для ВПО, ветеранів і людей з інвалідністю — повний доступ за 1 ₴.</p>
-          </a>
           <a href="/become-author" style={{ background: CARD, border: `1px solid ${LINE}`, borderRadius: 14, padding: '1.2rem', color: CREAM, textDecoration: 'none' }}>
             <strong style={{ color: GOLD, fontSize: '1.1rem' }}>Стати автором →</strong>
             <p style={{ margin: '.4rem 0 0', color: MUTED }}>Публікуйте свої історії й знаходьте читачів.</p>

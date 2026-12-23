@@ -400,7 +400,7 @@ export default async function TyshaEpisodePage({ params }: { params: Promise<{ s
             </p>
             <p style={{ fontSize: 14, color: 'rgba(245,240,232,0.7)', lineHeight: 1.6, margin: '0 0 20px' }}>
               {ep.is_premium && hasSub
-                ? 'Бонусні серії «Тиші» відкриті для річної передплати та пільгового доступу.'
+                ? 'Бонусні серії «Тиші» відкриті для річної передплати.'
                 : 'Перші дві серії «Тиші» — вільні. Щоб читати серіал далі, обери пакет.'}
             </p>
             <a href="/peredplata" style={{ display: 'inline-block', padding: '14px 28px', background: GOLD, color: NAVY_DEEP, borderRadius: 10, fontSize: 15, fontWeight: 700, textDecoration: 'none', fontFamily: FONT }}>
