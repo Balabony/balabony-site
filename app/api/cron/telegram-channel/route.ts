@@ -100,7 +100,7 @@ async function post(token: string, chat: string, r: Row): Promise<boolean> {
     `🟣 <a href="https://t.me/balabony">Підписатися на канал</a>`,
   ].join('\n')
   const markup = undefined
-  const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=11&t=${Date.now()}`
+  const card = `${SITE}/api/tg-card?slug=${encodeURIComponent(r.slug)}&v=12&t=${Date.now()}`
   const p = await call(token, 'sendPhoto', { chat_id: chat, photo: card, caption: text.slice(0, 1000), parse_mode: 'HTML', reply_markup: markup })
   if (p.ok) return true
   const coverAbs = r.cover_url?.startsWith('/') && !r.cover_url.startsWith('//') ? `${SITE}${r.cover_url}` : r.cover_url

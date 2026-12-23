@@ -3,12 +3,13 @@ import type { ReactElement } from 'react'
 /**
  * Розкладка картки-анонсу для Telegram-каналу (1080×1350, співвідношення 4:5).
  * Окремий файл без залежностей від Next і бази, щоб картку можна було відрендерити й оглянути локально.
- * Обкладинки творів квадратні (1:1), тому показуємо їх цілком, а не обрізаною смугою.
+ * Обкладинку показуємо цілком (боки — та сама картинка, розмита), щоб не обрізати голови.
  */
 
 export const CARD_W = 1080
 export const CARD_H = 1350
-const COVER_H = 440
+export const COVER_H = 600
+export const COVER_W = 1028
 const HOOK_FS = 54
 const HOOK_LH = 70
 
@@ -96,7 +97,7 @@ const titleLinesAt = (title: string, size: number) => {
 
 /** Підбирає кегль назви (не більше двох рядків) і зачин під місце, що лишилось на бежевій панелі. */
 export function fit(title: string, body: string | null, author: string | null) {
-  const BODY_BUDGET = 470
+  const BODY_BUDGET = 310
   const hookLinesFor = (sz: number) => Math.floor((BODY_BUDGET - Math.min(4, titleLinesAt(title, sz)) * sz * 1.08) / HOOK_LH)
   const SIZES = [84, 72, 62, 54, 48]
   const titleSize =
@@ -123,11 +124,11 @@ export function CardView(p: CardProps): ReactElement {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 14 }}>
           <div style={{ display: 'flex', color: GOLD, fontSize: 60, letterSpacing: 6, fontWeight: 600 }}>balabony.com</div>
         </div>
-        <div style={{ display: 'flex', width: 1028, margin: '0 -34px', flexShrink: 0 }}>
-          <div style={{ display: 'flex', width: 1028, height: COVER_H, background: GOLD, overflow: 'hidden' }}>
+        <div style={{ display: 'flex', width: COVER_W, margin: '0 -34px', flexShrink: 0 }}>
+          <div style={{ display: 'flex', width: COVER_W, height: COVER_H, background: GOLD, overflow: 'hidden' }}>
             {p.cover ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.cover} width={1028} height={COVER_H} style={{ objectFit: 'cover', width: 1028, height: COVER_H }} alt="" />
+              <img src={p.cover} width={COVER_W} height={COVER_H} style={{ width: COVER_W, height: COVER_H }} alt="" />
             ) : (
               <div style={{ display: 'flex', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', color: DARK, fontSize: 360, fontWeight: 600 }}>B</div>
             )}
