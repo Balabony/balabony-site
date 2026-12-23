@@ -52,8 +52,8 @@ const BANK_EN = 'JSC CB "PrivatBank", Ukraine';
 const BANK_CODE = '305299';
 const BRANCH_ADDR_EN = '25-Ye Hetman Mazepa St., Lviv 79059, Ukraine';
 const SWIFT = 'PBANUA2X';
-const PURPOSE_UA = 'Безповоротна фінансова допомога на здійснення статутної діяльності ГО, без ПДВ.';
-const PURPOSE_EN = 'Charitable contribution to support the statutory activities of Instytut Hromadyanskoho Suspilstva — accessibility and inclusion development.';
+const PURPOSE_UA = 'Цільова добровільна пожертва на здійснення статутної діяльності громадської організації';
+const PURPOSE_EN = 'Targeted voluntary donation for the statutory activities of the public organisation.';
 const CONTACT_EMAIL = 'nazar@balabony.com';
 
 // ============================================================================
