@@ -1,74 +1,55 @@
 import type { Metadata } from 'next'
+import PricingSection from '@/app/components/PricingSection'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
+import FAQ from '@/app/components/FAQ'
 
 /**
- * «Підтримайте Балабонів». 23.12.2026: замість тарифів — добровільна пожертва
- * на статутну діяльність ГО. Доступ до текстів від неї не залежить.
- * Адреса /peredplata лишена, щоб не ламати посилання.
+ * Сторінка передплати.
+ *
+ * Чому вона існує. До 13.09.2026 усі пакети стояли блоком на головній.
+ * Перші три місяці мета — трафік, а не продаж: гість, який одразу бачить
+ * прайс, читає сайт як платний і йде. Тому на головній лишилася лише
+ * місійна частина (пільга 1 ₴ і безкоштовний доступ), а вся комерція —
+ * тут.
+ *
+ * Код НЕ дублюється: це той самий PricingSection, лише з variant="full".
+ * На головній він рендериться з variant="home". Ціни правляться в одному
+ * місці — app/components/PricingSection.tsx.
  */
-const TITLE = 'Підтримайте Балабонів'
-const DESC = 'Історії на Балабонах безкоштовні. Добровільна пожертва допоможе озвучити твори українських письменників і зробити Балабони аудіоплатформою.'
 
 export const metadata: Metadata = {
-  title: `${TITLE} — Балабони`,
-  description: DESC,
+  title: 'Передплата — Балабони',
+  description:
+    'Тарифи Балабонів: місячна і річна передплата, сімейний і пенсійний пакети, разова оплата, подарункова підписка. Пільговий доступ 1 ₴ на рік для ветеранів, ВПО та людей з інвалідністю.',
   alternates: { canonical: 'https://balabony.com/peredplata' },
-  openGraph: {
-    images: ['https://balabony.com/og-image-v6.jpg'],
-    title: `${TITLE} — Балабони`,
-    description: DESC,
+  openGraph: { images: ['https://balabony.com/og-image-v6.jpg'],
+    title: 'Передплата — Балабони',
+    description:
+      'Тарифи Балабонів, подарункова підписка і пільговий доступ 1 ₴ на рік.',
     url: 'https://balabony.com/peredplata',
     type: 'website',
   },
 }
 
-const h2 = { margin: '30px 0 10px', fontSize: '1.3rem', color: '#ef9f27', fontWeight: 800 } as const
-const p = { margin: '0 0 12px', lineHeight: 1.65 } as const
-const link = { color: '#ef9f27', textDecoration: 'underline', textUnderlineOffset: 3 } as const
-
-export default function SupportUsPage() {
+export default function PeredplataPage() {
   return (
-    <main style={{ background: '#0a1628', minHeight: '100vh', color: '#FFF8EE', fontFamily: "'Montserrat', Arial, sans-serif" }}>
-      <Breadcrumbs items={[{ label: TITLE }]} />
-      <div style={{ maxWidth: 720, margin: '0 auto', padding: '8px 20px 48px', fontSize: 17 }}>
-        <h1 style={{ margin: '0 0 16px', fontSize: 'clamp(1.6rem, 4vw, 2.2rem)', lineHeight: 1.2, fontWeight: 800 }}>{TITLE}</h1>
-        <p style={p}>Зараз усі історії на Балабонах безкоштовні. Ми робимо їх доступними для людей з порушеннями зору, переселенців, ветеранів і дітей.</p>
-        <p style={p}>Цей етап триватиме, доки ми не озвучимо твори наших письменників і повноцінно не запустимо Балабони як аудіоплатформу українських письменників. Наразі коштів на озвучення немає. Ваш внесок допоможе наблизити цей запуск. Він добровільний і не є платою за доступ.</p>
+    <main style={{ background: '#0a1628', minHeight: '100vh' }}>
+      <Breadcrumbs items={[{ label: 'Передплата' }]} />
 
-        <h2 style={h2}>Для людей</h2>
-        <p style={p}>Щомісяця або раз на рік</p>
-        <ul style={{ lineHeight: 1.8, paddingLeft: 22, margin: '0 0 12px' }}>
-          <li><strong>Друг:</strong> 100 ₴/міс або 1 000 ₴/рік</li>
-          <li><strong>Опікун:</strong> 250 ₴/міс або 2 500 ₴/рік</li>
-          <li><strong>Меценат:</strong> 1 000 ₴/міс або 10 000 ₴/рік</li>
-        </ul>
-        <p style={p}>Або разовий внесок на будь-яку суму.</p>
-
-        <h2 style={h2}>Для підприємств</h2>
-        <ul style={{ lineHeight: 1.8, paddingLeft: 22, margin: '0 0 12px' }}>
-          <li><strong>Партнер доступності:</strong> 15 000 ₴/рік</li>
-          <li><strong>Головний партнер:</strong> від 25 000 ₴/рік</li>
-        </ul>
-        <p style={p}>Дякуємо назвою на сторінці партнерів.</p>
-
-        <h2 style={h2}>Для фондів і грантодавців</h2>
-        <p style={p}>Ми шукаємо партнерів, які допоможуть зробити Балабони аудіоплатформою українських письменників, доступною для кожного. Коштів на озвучення поки немає, тому ваша підтримка визначає, коли твори наших авторів можна буде слухати.</p>
-        <p style={p}>Ви можете підтримати окремий напрям:</p>
-        <ul style={{ lineHeight: 1.8, paddingLeft: 22, margin: '0 0 12px' }}>
-          <li><strong>озвучення творів</strong> українських письменників;</li>
-          <li><strong>доступність</strong> сайту для людей з порушеннями зору та іншими потребами;</li>
-          <li><strong>дитячі та юнацькі конкурси</strong> для творчої молоді;</li>
-          <li><strong>зустрічі з читачами</strong> для переселенців, ветеранів і людей з інвалідністю.</li>
-        </ul>
-        <p style={p}>Обсяг підтримки, терміни та форму звітності погоджуємо окремо з кожним партнером. Звітуємо про використання коштів і дякуємо партнерам на сайті.</p>
-        <p style={p}>Напишіть нам: <a href="mailto:nazar@balabony.com" style={link}>nazar@balabony.com</a></p>
-
-        <h2 style={h2}>Як зробити внесок</h2>
-        <p style={p}>Отримувач: Львівська обласна громадська організація «Інститут громадянського суспільства», ЄДРПОУ 33951844.</p>
-        <p style={p}>Призначення платежу: «Цільова добровільна пожертва на здійснення статутної діяльності громадської організації».</p>
-        <p style={{ margin: '18px 0 0' }}>
-          <a href="/support" style={{ display: 'inline-block', background: '#ef9f27', color: '#0E1A2B', fontWeight: 800, padding: '13px 26px', borderRadius: 30, textDecoration: 'none' }}>Реквізити для внеску&nbsp;→</a>
-        </p>
+      {/* 17.09.2026, аудит: сторінка не мала h1 узагалі — починалася з h2
+          усередині PricingSection. Комерційна сторінка в sitemap без
+          заголовка першого рівня: і для пошуку, і для зчитувача екрана це
+          сторінка без назви. Візуально не додаємо нічого нового — h1
+          повторює те, що вже стоїть у заголовку вкладки. */}
+      <h1 style={{
+        margin: '0 0 6px', fontSize: 'clamp(1.6rem, 4vw, 2.2rem)',
+        lineHeight: 1.2, color: '#FFF8EE', fontWeight: 800,
+      }}>
+        Передплата на Балабони
+      </h1>
+      <PricingSection variant="full" />
+      <div style={{ padding: '0 5% 40px' }}>
+        <FAQ only="money" showAllLink />
       </div>
     </main>
   )

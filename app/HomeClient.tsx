@@ -5,6 +5,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import FreeBanner from './components/FreeBanner'
 import HowItWorks from './components/HowItWorks'
+import PricingSection from './components/PricingSection'
 import FAQ from './components/FAQ'
 import AudioPlayer from './components/AudioPlayer'
 import DemoAudioPlayer from './components/DemoAudioPlayer'
@@ -120,6 +121,15 @@ export default function HomeClient({
         </a>
       </nav>
 
+      {/* Місійна пропозиція з першого екрана (18.09.2026). Сам тариф нижче, у
+          PricingSection (#pricing) — тут лише один рядок-вказівник, щоб ВПО,
+          ветерани й люди з інвалідністю не гортали всю сторінку. */}
+      <p style={{ maxWidth: 1100, margin: '0 auto', padding: '4px 20px 18px', textAlign: 'center', fontSize: 15 }}>
+        <a href="#pricing" style={{ color: 'var(--accent-gold)', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+          Для ВПО, ветеранів і людей з інвалідністю — пільга 1&nbsp;₴ на рік після запуску передплати →
+        </a>
+      </p>
+
       <FreeBanner />
 
       <KonkursyBanner />
@@ -179,6 +189,10 @@ export default function HomeClient({
       </div>
 
       <main style={{ maxWidth: 1100, margin: '0 auto', padding: '24px 20px 0' }}>
+
+        <div style={{ display: 'block' }}>
+          <PricingSection variant="home" />
+        </div>
 
         <div style={{ display: 'block' }}>
           <FAQ limit={3} showAllLink />
