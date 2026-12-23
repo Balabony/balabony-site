@@ -1,5 +1,6 @@
 'use client'
 
+import { ALL_FREE } from '@/lib/open-access'
 import EpisodeBody from './EpisodeBody'
 import { getTeaserHtml } from '@/lib/episode-teaser'
 
@@ -71,7 +72,9 @@ export default function EpisodePaywall({ html, fontFamily, seasonNumber, episode
   // її НЕ відкриває.
   // serverLocked має пріоритет над будь-яким клієнтським розрахунком: сервер
   // надіслав лише тізер, і «розблокувати» його на клієнті неможливо.
-  const isUnlocked = serverLocked
+  const isUnlocked = ALL_FREE
+    ? true
+    : serverLocked
     ? false
     : isPremium
       ? hasPremiumAccess

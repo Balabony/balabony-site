@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { ALL_FREE } from '@/lib/open-access'
 import { readingMinutes } from '@/lib/readingTime'
 import { cookies } from 'next/headers'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
@@ -302,7 +303,7 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
   // інакше серія відкриється в одному розрахунку й закриється в другому.
   const FREE_PER_SEASON = 3
   const isPromoEpisode  = !episode.is_premium && seasonPosition <= FREE_PER_SEASON
-  const isUnlocked      = isAdmin || isPromoEpisode || (episode.is_premium ? hasPremiumAccess : (hasSub || hasPick))
+  const isUnlocked      = ALL_FREE || isAdmin || isPromoEpisode || (episode.is_premium ? hasPremiumAccess : (hasSub || hasPick))
   const isLocked        = !isUnlocked
 
   const wordCount = body.trim().split(/\s+/).filter(Boolean).length

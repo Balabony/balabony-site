@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { ALL_FREE } from '@/lib/open-access'
 import { readingMinutes, countWords } from '@/lib/readingTime'
 import { cookies } from 'next/headers'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
@@ -277,6 +278,7 @@ export default async function TyshaEpisodePage({ params }: { params: Promise<{ s
 
   const isPromoEpisode = epNum <= FREE_EPISODES
   const isUnlocked =
+    ALL_FREE ||
     isAdmin ||
     isPromoEpisode ||
     (ep.is_premium ? hasPremiumAccess : hasSub)
