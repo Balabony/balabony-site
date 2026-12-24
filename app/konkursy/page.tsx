@@ -18,6 +18,10 @@ import { KIDS_CONTEST, contestState } from '@/lib/kids-contest'
  */
 export const revalidate = 3600
 
+/** Кнопки «Подати» показуємо лише тоді, коли є куди подавати (24.12.2026). */
+const anyOpen = () => CONTESTS.some(c => isOpen(c))
+const canSubmit = (id: string) => { const c = findContest(id); return !!c && isOpen(c) }
+
 /** Людський підпис під плиткою: що зараз відбувається з прийомом. */
 function acceptanceLabel(id: string): { text: string; closed: boolean } {
   const c = findContest(id)
@@ -1050,6 +1054,7 @@ function ShortContestCard({ c }: { c: ShortContest }) {
           яка дочитала саме цю картку, вже обрала конкурс — і не мусить шукати
           спільну кнопку деінде на сторінці. */}
       <div style={{ marginTop: 24 }}>
+        {canSubmit(c.id) && (
         <Link
           href={findContest(c.id) ? `/konkursy/podaty?konkurs=${c.id}` : '/konkursy/podaty'}
           style={{
@@ -1062,6 +1067,7 @@ function ShortContestCard({ c }: { c: ShortContest }) {
         >
           Подати на «{c.title}» →
         </Link>
+        )}
       </div>
     </section>
   )
@@ -1241,6 +1247,7 @@ export default function KonkursyPage() {
             {/* 18.09.2026: вела на /become-author — сторінку без форми, де треба
                 самому писати лист. Подача на конкурс кабінету автора не потребує:
                 /api/contest/submit приймає будь-кого, хто увійшов. */}
+            {anyOpen() && (
             <Link
               href="/konkursy/podaty"
               style={{
@@ -1250,6 +1257,7 @@ export default function KonkursyPage() {
             >
               Хочу взяти участь →
             </Link>
+            )}
             <Link href="/become-author" style={{ color: SOFT, fontSize: 14.5, textDecoration: 'underline', textUnderlineOffset: 3 }}>
               Хочу публікуватися й поза конкурсами
             </Link>
@@ -1356,6 +1364,7 @@ export default function KonkursyPage() {
               для тих, хто ще не з нами. «Мій кабінет» прибрано: він є в шапці
               й на цій сторінці лише відбирав увагу від головної дії. */}
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
+            {anyOpen() && (
             <Link
               href="/konkursy/podaty"
               style={{
@@ -1370,6 +1379,7 @@ export default function KonkursyPage() {
             >
               Подати твір →
             </Link>
+            )}
             <Link
               href="/become-author"
               style={{
@@ -1443,7 +1453,7 @@ export default function KonkursyPage() {
           </ol>
           <p style={{ fontSize: 14.5, color: MUTED, margin: '18px 0 0' }}>
             Наступним може бути ваше ім'я.{' '}
-            <Link href="/konkursy/podaty" style={{ color: GOLD, fontWeight: 700 }}>Подати твір →</Link>
+            {anyOpen() && (<Link href="/konkursy/podaty" style={{ color: GOLD, fontWeight: 700 }}>Подати твір →</Link>)}
           </p>
         </section>
 
@@ -1571,6 +1581,7 @@ export default function KonkursyPage() {
               що людина, яка захотіла подати на п'ятому екрані, мусила
               прокручувати назад. */}
           <div style={{ marginTop: 20 }}>
+            {anyOpen() && (
             <Link
               href="/konkursy/podaty"
               style={{
@@ -1583,6 +1594,7 @@ export default function KonkursyPage() {
             >
               Подати твір →
             </Link>
+            )}
           </div>
         </Section>
 
@@ -1717,6 +1729,7 @@ export default function KonkursyPage() {
           {/* Розділ зветься «Як подати» — і кнопка під ним вела на реєстрацію,
               а не на подачу. Тепер веде туди, про що розділ. */}
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            {anyOpen() && (
             <Link
               href="/konkursy/podaty"
               style={{
@@ -1732,6 +1745,7 @@ export default function KonkursyPage() {
             >
               Подати твір →
             </Link>
+            )}
             <Link
               href="/become-author"
               style={{
@@ -1960,6 +1974,7 @@ export default function KonkursyPage() {
           </p>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+            {anyOpen() && (
             <Link
               href="/konkursy/podaty"
               style={{
@@ -1971,6 +1986,7 @@ export default function KonkursyPage() {
             >
               Подати твір
             </Link>
+            )}
             <Link
               href="/become-author"
               style={{
