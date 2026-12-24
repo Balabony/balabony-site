@@ -382,7 +382,7 @@ export default async function AuthorPage({
           {awardsForAuthor(authorSlug(name)).map(a => (
             <a
               key={a.contest + a.place}
-              href="/konkursy#pidsumky"
+              href={a.href ?? '/konkursy#pidsumky'}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 10,
                 margin: '4px 12px 12px 0', padding: '6px 14px 6px 6px',
