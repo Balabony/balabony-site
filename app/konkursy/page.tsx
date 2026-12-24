@@ -1397,6 +1397,50 @@ export default function KonkursyPage() {
           </div>
         </div>
 
+        {/* 24.12.2026: переможці «П’яти вечорів» (оголошені 12.12). */}
+        <section
+          aria-labelledby="pv-winners-title"
+          style={{
+            background: NAVY, border: '1px solid rgba(239,159,39,0.35)',
+            borderRadius: 18, padding: '26px 24px', marginBottom: 26,
+          }}
+        >
+          <h2 id="pv-winners-title" style={{ fontFamily: SERIF, fontSize: 'clamp(24px, 4.5vw, 32px)', color: CREAM, margin: '0 0 10px' }}>
+            Переможці конкурсу «П’ять вечорів»
+          </h2>
+          <p style={{ fontSize: 15.5, color: SOFT, lineHeight: 1.6, margin: '0 0 18px', maxWidth: 680 }}>
+            Підсумки оголошено 12 грудня. Вітаємо переможців і дякуємо всім авторам за участь.
+          </p>
+          <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+            {WINNERS.filter(a => a.contest === 'П’ять вечорів').map(a => (
+              <li
+                key={a.place}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 14,
+                  background: NAVY_DEEP, borderRadius: 12, padding: '12px 14px',
+                  borderLeft: a.place === 1 ? `3px solid ${GOLD}` : '3px solid rgba(239,159,39,0.35)',
+                }}
+              >
+                <WinnerBadge place={a.place} size={52} />
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: 13, letterSpacing: 1.2, textTransform: 'uppercase', color: GOLD_SOFT }}>
+                    {PLACE_LABEL[a.place]}
+                  </div>
+                  <div style={{ fontFamily: SERIF, fontSize: 19, color: CREAM, lineHeight: 1.3 }}>
+                    <Link href={`/avtor/${a.authorSlug}`} style={{ color: CREAM, textDecorationColor: 'rgba(239,159,39,0.6)' }}>
+                      {a.name}
+                    </Link>
+                  </div>
+                  <div style={{ fontSize: 13, color: MUTED }}>{a.work}</div>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p style={{ fontSize: 14.5, margin: '18px 0 0' }}>
+            <Link href="/konkursy/pyat-vechoriv#pv-pidsumky" style={{ color: GOLD, fontWeight: 700 }}>Усі результати конкурсу →</Link>
+          </p>
+        </section>
+
         {/* ─── Підсумки ─── 18.09.2026: перші оголошені переможці. Стоїть одразу
             після головного конкурсу навмисно: автор, який вагається, бачить,
             що конкурси реально завершуються й людей реально нагороджують.
