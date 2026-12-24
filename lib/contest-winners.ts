@@ -16,6 +16,8 @@ export type Award = {
   contest: string
   place: Place
   name: string
+  /** Назва твору — для блоку переможців на /konkursy. */
+  work?: string
   /** Куди веде знак на сторінці автора; без нього — /konkursy#pidsumky. */
   href?: string
   /** Справжнє ім'я, якщо автор виступав під псевдонімом. */
@@ -30,8 +32,8 @@ export const AWARDS: Award[] = [
   { contest: 'Зірковий старт-2025', place: 2, name: 'Aurelius Odel' },
   { contest: 'Зірковий старт-2025', place: 3, name: 'Сергій Шевченко' },
   // «П'ять вечорів»: оголошено 12.12.2026, таблиця в PyatVechorivResults.
-  { contest: 'П’ять вечорів', place: 1, name: 'Aurelius Odel', authorSlug: 'aurelius-odel', href: '/konkursy/pyat-vechoriv#pv-pidsumky' },
-  { contest: 'П’ять вечорів', place: 2, name: 'Олена Гаражина', authorSlug: 'harazhyna-olena', href: '/konkursy/pyat-vechoriv#pv-pidsumky' },
+  { contest: 'П’ять вечорів', place: 1, name: 'Aurelius Odel', authorSlug: 'aurelius-odel', work: '«П’ять пальців долі»', href: '/konkursy/pyat-vechoriv#pv-pidsumky' },
+  { contest: 'П’ять вечорів', place: 2, name: 'Олена Гаражина', authorSlug: 'harazhyna-olena', work: '«Війна. Люди та звіри»', href: '/konkursy/pyat-vechoriv#pv-pidsumky' },
 ]
 
 export const PLACE_LABEL: Record<Place, string> = { 1: 'І місце', 2: 'ІІ місце', 3: 'ІІІ місце' }
