@@ -54,6 +54,7 @@ interface StoryRow {
   episode_number: number | null
   is_adult: boolean | null
   approved_at: string
+  created_at: string | null
 }
 
 async function getProfile(slug: string): Promise<ProfileRow | null> {
@@ -169,6 +170,8 @@ interface WorkGroup {
   label: string
   note: string
   stories: Story[]
+  /** Коли автор додав твір: за цим сортуються «нові» й «старі». */
+  added: Record<string, string>
 }
 
 const GROUP_META: Record<string, { label: string; note: string; order: number }> = {
@@ -183,7 +186,7 @@ async function getWorks(
   const supabase = getSupabaseAdmin()
   const base = supabase
     .from('content')
-    .select('id, slug, type, title, author_name, genre, text, corrected_text, humanized_text, published_version, cover_url, cover_position, is_adult, approved_at, episode_number')
+    .select('id, slug, type, title, author_name, genre, text, corrected_text, humanized_text, published_version, cover_url, cover_position, is_adult, approved_at, created_at, episode_number')
   const scoped = 'userId' in by
     ? base.eq('author_id', by.userId)
     : base.eq('author_name', by.authorName).is('author_id', null)
@@ -237,6 +240,7 @@ async function getWorks(
       label: GROUP_META[key]?.label ?? 'Історії',
       note: GROUP_META[key]?.note ?? '',
       stories,
+      added: Object.fromEntries(rows.map((r) => [r.slug, r.created_at ?? r.approved_at ?? ''])),
     }))
     .sort((a, b) => (GROUP_META[a.key]?.order ?? 9) - (GROUP_META[b.key]?.order ?? 9))
 
@@ -482,7 +486,7 @@ export default async function AuthorPage({
                   </p>
                 )}
                 {g.key === 'story' ? (
-                  <AuthorWorksSorted stories={g.stories} />
+                  <AuthorWorksSorted stories={g.stories} added={g.added} />
                 ) : (
                   <FreshStoriesGrid stories={g.stories} showHeading={false} />
                 )}

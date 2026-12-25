@@ -11,14 +11,18 @@ const OPTIONS: { key: Sort; label: string }[] = [
   { key: 'abc', label: 'За абеткою' },
 ]
 
-/** Окремі історії автора з перемикачем порядку. Список приходить від нових до старих. */
-export default function AuthorWorksSorted({ stories }: { stories: Story[] }) {
+/** Окремі історії автора з перемикачем порядку. */
+export default function AuthorWorksSorted({ stories, added }: { stories: Story[]; added: Record<string, string> }) {
   const [sort, setSort] = useState<Sort>('new')
 
-  const list =
-    sort === 'old' ? [...stories].reverse()
-    : sort === 'abc' ? [...stories].sort((a, b) => a.title.localeCompare(b.title, 'uk'))
-    : stories
+  // numeric: щоб «Частина 2» стояла перед «Частина 10»
+  const byTitle = (a: Story, b: Story) => a.title.localeCompare(b.title, 'uk', { numeric: true })
+  const byDate = (a: Story, b: Story) =>
+    (added[a.id] ?? '').localeCompare(added[b.id] ?? '') || byTitle(a, b)
+
+  const list = [...stories].sort(
+    sort === 'abc' ? byTitle : sort === 'old' ? byDate : (a, b) => byDate(b, a),
+  )
 
   return (
     <>
