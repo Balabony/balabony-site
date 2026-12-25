@@ -409,3 +409,19 @@ if(location.pathname!=='/pages/konkursi')return;
 [].forEach.call(document.querySelectorAll('.post-page__content p'),function(p){if(/^\s*Надішліть твір на/.test(p.textContent))p.textContent='Зареєструйтеся на Балабонах і подайте твір у своєму кабінеті. Умови та договір там само.'})}
 function all(){reader();horo();konk();setTimeout(next,800);setTimeout(next,2500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all()})();
+;
+// блок історій на сторінках свят, іменин і календаря (туди йде реклама)
+(function(){
+var path=location.pathname;if(!/^\/(pages\/yake-sogodni-svyato|pages\/imeninniki|calendar\/(\d+|[a-z]+\/\d{4}))\/?$/.test(path))return;
+function build(doc,mt){
+var list=[].map.call(doc.querySelectorAll('.post_2'),function(c){var t=c.querySelector('a.post_2__title'),i=c.querySelector('img');if(!t||!i)return null;return{h:t.getAttribute('href'),t:t.textContent.replace(/\s+/g,' ').trim(),i:i.getAttribute('data-src')||i.getAttribute('src')}}).filter(Boolean);
+if(list.length<3)return;
+var start=Math.floor(Date.now()/12e5)%list.length;
+function box(off){var d=document.createElement('div');d.className='st-sp';var h=document.createElement('b');h.className='st-sp-h';h.textContent='Історії, які зігрівають';d.appendChild(h);var g=document.createElement('div');g.className='st-sp-g';
+for(var k=0;k<3;k++){var p=list[(start+off+k)%list.length],a=document.createElement('a'),im=document.createElement('img'),s=document.createElement('span');a.href=p.h;im.src=p.i;im.alt=p.t;im.loading='lazy';s.textContent=p.t;a.appendChild(im);a.appendChild(s);g.appendChild(a)}
+d.appendChild(g);var m=document.createElement('a');m.className='st-sp-m';m.href='/categories/istoriyi';m.textContent='Читати всі історії';d.appendChild(m);return d}
+var st=document.createElement('style');st.textContent='.st-sp{clear:both;margin:22px 0;padding:18px;border-radius:18px;background:linear-gradient(160deg,#4a0f26,#7a1c3c);border:2px solid #f4c553;font-family:Montserrat,Arial,sans-serif;text-align:center}.st-sp-h{display:block;font:700 22px/1.3 Lora,Georgia,serif;color:#ffe9a8;margin-bottom:14px}.st-sp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.st-sp-g a{display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;text-decoration:none!important;color:#1d1d1d!important;text-align:left}.st-sp-g img{width:100%!important;height:130px!important;object-fit:cover;margin:0!important}.st-sp-g span{padding:9px 10px 11px;font-size:13px;font-weight:700;line-height:1.35}.st-sp a.st-sp-m{display:inline-block;margin-top:14px;padding:11px 26px;border-radius:30px;background:linear-gradient(#ffe59a,#f0a92c);color:#3a1d05!important;font-weight:700;text-decoration:none!important}@media(max-width:700px){.st-sp{padding:14px}.st-sp-g{grid-template-columns:1fr;gap:8px}.st-sp-g a{flex-direction:row;align-items:center}.st-sp-g img{width:96px!important;height:72px!important;flex:none}}';document.head.appendChild(st);
+var h1=document.querySelector('h1.title_001');var col=document.querySelector('.post-page__content')||document.querySelector('.church-holidays__month');if(!col||!h1)return;
+col.parentNode.insertBefore(box(0),col);col.parentNode.insertBefore(box(3),col.nextSibling)}
+function go(){if(document.querySelector('.st-sp'))return;fetch('/categories/istoriyi').then(function(r){return r.text()}).then(function(t){if(!document.querySelector('.st-sp'))build(new DOMParser().parseFromString(t,'text/html'))})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
