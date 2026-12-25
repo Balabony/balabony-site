@@ -18,6 +18,7 @@ import AudioPlayer from '@/app/components/AudioPlayer'
 import UcareNote from '@/app/components/UcareNote'
 import StorrissBanner from '@/app/components/StorrissBanner'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
+import SupportBanner from '@/app/components/SupportBanner'
 import { toPlainText, toExcerpt, stripLeadingTitle, stripTitleEcho } from '@/lib/plain-text'
 import { countWords } from '@/lib/contests'
 import { shortGenre } from '@/lib/genre-short'
@@ -634,6 +635,9 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
             читач із газети по QR потрапляє одразу сюди, і це єдина точка,
             де його можна втримати. */}
         <StoryEmailCapture slug={id} />
+
+        {/* Банери добровільної підтримки (25.12.2026), на дитячих творах не показуємо. */}
+        {!isForKids && <div style={{ margin: '24px 0' }}><SupportBanner /></div>}
 
         {/* Опитування «Як вам ця історія?» (ReaderPulse) прибрано 16.09.2026:
             той самий дубль, що на серіях — вище вже стоїть кнопка відгуку
