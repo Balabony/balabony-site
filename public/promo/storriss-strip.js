@@ -258,7 +258,7 @@ document.head.appendChild(c);
 var last=null;[].forEach.call(b.querySelectorAll(':scope>h6:not(.st-e)'),function(h){var d=document.createElement('div');d.className='st-kk';b.insertBefore(d,h);var n=h;while(n&&(n===h||((n.tagName==='P'||n.tagName==='UL')&&!(n.textContent.trim()===n.textContent.trim().toUpperCase())))){var x=n.nextElementSibling;var ul=n.tagName==='UL';d.appendChild(n);if(ul)break;n=x}last=d});
 [].forEach.call(b.querySelectorAll(':scope>p:not(.st-e)'),function(p){var t=p.textContent.trim();if(t.length<60&&/[А-ЯІЇЄҐ]{3}/.test(t)&&t===t.toUpperCase())p.classList.add('st-kh')});
 if(last&&!b.querySelector('a[href*="balabony.com/konkursy"]')){var a=document.createElement('a');a.className='st-kb';a.href='https://balabony.com/konkursy';a.textContent='Конкурси на Балабонах →';last.parentNode.insertBefore(a,last.nextSibling)}
-var H=[].filter.call(b.querySelectorAll('p.st-kh'),function(p){return /як подати/i.test(p.textContent)})[0];
+var H=[].filter.call(b.querySelectorAll('p.st-kh'),function(p){return /як\s+подати/i.test(p.textContent)})[0];
 if(H&&!b.querySelector('.st-go')){var g=document.createElement('div');g.className='st-go';g.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px';g.innerHTML=[['login','Зареєструватися'],['konkursy/podaty','Подати твір'],['become-author','Стати автором'],['avtory','Наші автори']].map(function(x){return '<a class="st-kb" style="margin:0" href="https://balabony.com/'+x[0]+'">'+x[1]+'</a>'}).join('');H.parentNode.insertBefore(g,H.nextSibling)}}
 // QR-коди передплати під логотипами газет у блоці «Передплата 2027»
 function gazqr(){var G={'zhyttia':['zhyttia',90189,'Життя'],'zhyttievi-istorii':['zhyttievi',89775,'Життєві історії'],'zhyttia-istorii':['zhyttia-istorii',89588,'Життя. Історії'],'duzhe-smachno':['smachno',92381,'Дуже смачно']};
@@ -279,7 +279,7 @@ if(!document.getElementById('st-kal')){var c=document.createElement('style');c.i
 +'@media(max-width:600px){.church-holidays__month__content p,.church-holidays__month__content p *{font-size:16.5px!important}.church-holidays__month__content p.st-kh,.church-holidays__month__content p.st-kh *{font-size:18px!important}.church-holidays__month__content p.st-kt,.church-holidays__month__content p.st-kt *{font-size:20px!important}}';
 document.head.appendChild(c)}
 [].forEach.call(B,function(b){[].forEach.call(b.querySelectorAll('p'),function(p){var t=p.textContent.replace(/\u00a0/g,' ').trim();if(!t){if(!p.querySelector('img,iframe'))p.classList.add('st-ke');return}
-var s=p.querySelector('strong,b');if(s&&s.textContent.replace(/\u00a0/g,' ').trim()===t&&t.length<160)p.classList.add(/^(Яке свято|Календар)/.test(t)?'st-kt':'st-kh')})});
+var s=p.querySelector('strong,b');if(s&&s.textContent.replace(/\u00a0/g,' ').trim()===t&&t.length<320)p.classList.add(/^(Яке свято|Календар)/.test(t)?'st-kt':'st-kh')})});
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))if(/ рік читайте на/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/(\d{1,2} [а-яіїє]+) рік читайте на/,'$1 читайте на')}
 // «Про нас»: QR-код передплати поруч із кожною газетою
 function pronas(){if(!/^\/pages\/pro-nas/.test(location.pathname))return;
@@ -298,6 +298,10 @@ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while((n=w
 var E=/eye|view|seen|watch/i;
 [].forEach.call(document.querySelectorAll('span,div,li,p,a'),function(e){if(!/^\s*\d[\d\s]{0,9}\s*$/.test(e.textContent)||e.closest('table,form,.pagination,.st-qr'))return;var ic=e.querySelector('svg,img,i,use')||e.previousElementSibling,mark=String(e.getAttribute('class')||'')+' '+String(e.parentElement.getAttribute('class')||'');if(ic&&/^(svg|img|i|use)$/i.test(ic.nodeName))mark+=' '+ic.outerHTML.slice(0,400);var bg=getComputedStyle(e,'::before');mark+=' '+bg.content+' '+bg.backgroundImage+' '+getComputedStyle(e).backgroundImage;
 if(!E.test(mark))return;e.style.setProperty('display','none','important');if(ic&&/^(svg|img|i)$/i.test(ic.nodeName))ic.style.setProperty('display','none','important')})}
+// теги зі старими роками показуємо і ведемо на 2027
+function tags27(){[].forEach.call(document.querySelectorAll('a[href*="/tags/"]'),function(a){var h=a.getAttribute('href'),t=a.textContent;if(!/202[456]/.test(h+t))return;
+if(/\/tags\/kalendar-na-202[456]-rik/.test(h))a.setAttribute('href',h.replace(/202[456]/,'2027'));else if(/\/tags\/kalendar-202[456]$/.test(h))a.setAttribute('href',h.replace(/202[456]/,'2027'));
+[].forEach.call(a.childNodes,function(n){if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/202[456]/g,'2027')})})}
 function dream(){
 if(!/^\/dream\//.test(location.pathname))return;
 var box=document.querySelector('.dreams-content .section-search');if(!box||box.getAttribute('data-st'))return;box.setAttribute('data-st',1);
@@ -321,7 +325,7 @@ if(k||/^Читайте справжні/.test(t)){x.classList.add('st-more');if(
 if(!m)return;var w=m[1].toLowerCase();var re=new RegExp('(^|[^а-яіїєґ\'’])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![а-яіїєґ\'’])','gi');
 function mark(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,a=[];while((n=tw.nextNode()))a.push(n);a.forEach(function(n){if(n.parentNode.closest('a,.st-lb,.st-more,form'))return;re.lastIndex=0;var v=n.nodeValue,r,last=0,fr=document.createDocumentFragment();while((r=re.exec(v))){var at=r.index+r[1].length;fr.appendChild(document.createTextNode(v.slice(last,at)));var sp=document.createElement('span');sp.className='st-w';sp.textContent=r[2];fr.appendChild(sp);last=at+r[2].length}if(last){fr.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(fr,n)}})}
 [].forEach.call(box.querySelectorAll(':scope>p'),mark);if(h)mark(h)}
-function extras(){dream();gazqr();kal();pronas();if(!document.getElementById('st-fit')){var t=document.createElement('style');t.id='st-fit';t.textContent='div[style*="100vw - 32px"]{width:100%!important;max-width:870px!important;margin-left:auto!important;margin-right:auto!important;min-width:0}.banner-6__item{width:100%!important;max-width:300px!important;margin-left:auto!important;margin-right:auto!important}';document.head.appendChild(t)}konk();goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function extras(){dream();gazqr();kal();pronas();tags27();if(!document.getElementById('st-fit')){var t=document.createElement('style');t.id='st-fit';t.textContent='div[style*="100vw - 32px"]{width:100%!important;max-width:870px!important;margin-left:auto!important;margin-right:auto!important;min-width:0}.banner-6__item{width:100%!important;max-width:300px!important;margin-left:auto!important;margin-right:auto!important}';document.head.appendChild(t)}konk();goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
