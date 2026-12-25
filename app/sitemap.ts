@@ -267,7 +267,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const { data: works } = await fetchAll((a, b) => supabase
       .from('content')
-      .select('author_id')
+      .select('author_id, author_name')
       .in('status', ['approved', 'published'])
       .order('id', { ascending: true })
       .range(a, b), 10000)
@@ -316,6 +316,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           changeFrequency: 'weekly' as const,
           priority: 0.7,
         })
+      }
+
+      // Ім'я, яке стоїть і на прив'язаних творах, веде редиректом на адресу
+      // профілю — таку адресу в карту сайту не кладемо.
+      for (const w of works as { author_id: string | null; author_name?: string | null }[]) {
+        const name = (w.author_name ?? '').trim()
+        if (w.author_id && name) seen.add(authorSlug(name))
       }
 
       for (const w of (plainWorks ?? []) as { author_name: string | null }[]) {
