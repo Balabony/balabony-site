@@ -38,6 +38,7 @@ export default function Skoromovky() {
         <Lead><b style={{ color: C.NAVY }}>Скоромовки українською</b> — {sk(N)}: народні й авторські, для дітей і дорослих — для розвитку мовлення, дикції та гарного настрою.</Lead>
         <p style={{ margin: '0 0 14px' }}>Тут є <b style={{ color: C.NAVY }}>скоромовки для дітей</b> на звуки Р, Л, Ш, С і Ж, для дошкільнят, 1 і 2 класу, <b style={{ color: C.NAVY }}>скоромовки для дикції</b> дорослим, про зиму й осінь, смішні, короткі й найскладніші. Оберіть рубрику:</p>
         <Chips />
+        <p style={{ margin: '14px 0 0' }}><a href="/skoromovky/dytiachi" style={{ color: C.NAVY, fontWeight: 800 }}>Скоромовки, які придумали діти →</a></p>
       </Card>
 
       <Card>
