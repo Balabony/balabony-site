@@ -24,6 +24,7 @@ import ReaderActions from '@/app/components/ReaderActions'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
 import AudioPlayer from '@/app/components/AudioPlayer'
 import UcareNote from '@/app/components/UcareNote'
+import StorrissBanner from '@/app/components/StorrissBanner'
 import { leadCssDeclarations, fitsLead, splitLeadSentence } from '@/lib/reader-typography'
 import { toExcerpt, toPlainText } from '@/lib/plain-text'
 import { getTeaserHtml } from '@/lib/episode-teaser'
@@ -524,6 +525,8 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
           ) : undefined}
           share={<ShareButtons url={`https://balabony.com/episodes/${slug}`} title={episode.title} storyId={episode.id} season={episode.season_number} compact />}
         />
+
+        {!isLocked && <StorrissBanner />}
 
         {/* Коментарі читачів (30.11.2026): видно всім, пишуть зареєстровані. */}
         {!isLocked && <CommentsSection contentId={episode.id} returnTo={`/episodes/${episode.slug}`} />}
