@@ -120,7 +120,10 @@ if(!cats.length)return;
 var cat=cats[cats.length-1],url=cat.pathname;
 var after=[].filter.call(document.querySelectorAll('p,div,span'),function(e){return !e.children.length&&/Якщо ви знайшли помилку/.test(e.textContent)})[0];
 if(!after)return;
-var seed=0,i;for(i=0;i<location.pathname.length;i++)seed=(seed*31+location.pathname.charCodeAt(i))>>>0;
+// щогодини інший набір: до відбитка сторінки додається номер години
+var key=location.pathname+'|'+Math.floor(Date.now()/36e5),seed=2166136261,i;
+for(i=0;i<key.length;i++)seed=Math.imul(seed^key.charCodeAt(i),16777619)>>>0;
+seed=(seed^(seed>>>15))>>>0;
 function load(u){return fetch(u,{credentials:'omit'}).then(function(r){return r.ok?r.text():''}).then(function(h){return new DOMParser().parseFromString(h,'text/html')})}
 function cards(d){return [].map.call(d.querySelectorAll('.post_2'),function(c){
 var as=[].slice.call(c.querySelectorAll('a[href*="/posts/"]'));if(!as.length)return null;

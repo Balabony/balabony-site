@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import FreeBanner from './components/FreeBanner'
@@ -77,6 +77,20 @@ export default function HomeClient({
   featured?: FA | null
   afisha?: TeaserItem[]
 }) {
+  // Свіжий набір на поточну годину: HTML з кешу може бути старим.
+  const [fresh, setFresh] = useState<{ stories: Story[]; tales: Story[] }>({ stories: freshStories, tales: fairytales })
+  useEffect(() => {
+    let alive = true
+    fetch(`/api/home-fresh?h=${Math.floor(Date.now() / 3_600_000)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d?.stories?.length) {
+          setFresh((prev) => ({ stories: d.stories, tales: d.tales?.length ? d.tales : prev.tales }))
+        }
+      })
+      .catch(() => {})
+    return () => { alive = false }
+  }, [])
 
   // Доскрол до якоря після того, як ліниві секції
   // встигнуть домонтуватися і вплинути на висоту сторінки. Без цього
@@ -142,9 +156,9 @@ export default function HomeClient({
           відкриваний матеріал на сайті (124 відкриття проти 26 у найкращої
           історії), тож загальні відкриття можуть просісти. Перевірити через
           два тижні на /admin/dochytuvannia. */}
-      {freshStories.length > 0 && (
+      {fresh.stories.length > 0 && (
         <div id="stories-fresh">
-          <FreshStoriesGrid stories={freshStories} />
+          <FreshStoriesGrid stories={fresh.stories} />
         </div>
       )}
 
@@ -163,7 +177,7 @@ export default function HomeClient({
           потім може звузити пошук під настрій. */}
       <GenreChips initial={genreCounts} />
 
-      <div id="fairytales"><FairytalesSection initial={fairytales} /></div>
+      <div id="fairytales"><FairytalesSection key={fresh.tales.map((t) => t.id).join()} initial={fresh.tales} /></div>
 
       <div id="tysha"><TyshaSection limit={1} showAllLink initial={tyshaItems} coverOverride="/tysha-oblozhka-20260910-d.webp" /></div>
 
