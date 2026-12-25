@@ -214,7 +214,8 @@ function packs(){[].forEach.call(document.querySelectorAll(".plan-bonus__item,.s
 function menu(){if(!document.getElementById('st-menu')){var m=document.createElement('style');m.id='st-menu';m.textContent='@media(min-width:992px){.header-menu__list>.header-menu__item>a{white-space:nowrap}}@media(min-width:992px) and (max-width:1500px){.header-menu__list>.header-menu__item{margin-left:0!important;margin-right:18px!important;padding-left:0!important;padding-right:0!important}}';document.head.appendChild(m)}
 [].forEach.call(document.querySelectorAll("a.prepay-btn"),function(a){if(a.textContent.trim().toLowerCase()==="задонатити"){a.textContent="Передплата";a.href="/subscription"}});
 [].forEach.call(document.querySelectorAll('a[href$="/donate"]'),function(a){if(!a.closest("header")&&a.textContent.trim()==="Задонатити")a.style.cssText="display:inline-block;background:#d93a2b;color:#fff;font-weight:700;padding:8px 22px;border-radius:30px;text-decoration:none"})}
-function extras(){menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function foot(){var f=document.querySelector('footer');if(!f)return;var w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var t=n.nodeValue;if(/Партнерські історії/.test(t)){n.parentNode.style.display='none'}else if(/©\s*2022/.test(t)){n.nodeValue=t.replace('2022','2022–'+new Date().getFullYear())}}}
+function extras(){foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
