@@ -200,10 +200,20 @@ var brs=p.querySelectorAll('br');if(!brs.length||p.textContent.length/(brs.lengt
 [].forEach.call(brs,function(br){var n=br.previousSibling;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.previousSibling;
 if(n&&n.className==='st-gap'){br.parentNode.removeChild(br);return}
 var g=document.createElement('span');g.className='st-gap';br.parentNode.replaceChild(g,br)})}
+// перелінковка внизу службових сторінок
+function pagelinks(){
+var path=location.pathname.replace(/\/$/,'');if(!/^\/pages\//.test(path)||document.querySelector('.st-pl'))return;
+var box=document.querySelector('.post-page__content');if(!box)return;
+var all=[['/','Нові життєві історії'],['/posts/goroskop-2027','Гороскоп на 2027 рік'],['/pages/konkursi','Конкурси історій'],['/pages/spovid','Напишіть свою сповідь'],['/pages/yake-sogodni-svyato','Яке сьогодні свято'],['/subscription','Передплата'],['/pages/konkurs-virshiv','Конкурс віршів'],['/pages/znaki-zodiaku','Знаки зодіаку'],['/pages/cerkovni-svyata','Церковні свята'],['/pages/skoromovki','Скоромовки'],['/calendar','Календар-планер 2027'],['/pages/pro-nas','Про нас'],['https://balabony.com','Балабони: читайте й слухайте']];
+var n=0,i;for(i=0;i<path.length;i++)n+=path.charCodeAt(i);
+var list=all.filter(function(l){return l[0]!==path});list=list.slice(n%list.length).concat(list.slice(0,n%list.length)).slice(0,6);
+var d=document.createElement('nav');d.className='st-pl';d.style.cssText='clear:both;margin:30px 0 10px;padding-top:18px;border-top:2px solid #e3ddd3';
+d.innerHTML='<div style="font:700 21px/1.3 Lora,Georgia,serif;margin-bottom:12px">Читайте також</div><div style="display:flex;flex-wrap:wrap;gap:10px">'+list.map(function(l){return '<a href="'+l[0]+'" style="padding:9px 16px;border:1px solid #d93a2b;border-radius:30px;color:#b02a1d;font-weight:600;font-size:15px;text-decoration:none">'+l[1]+'</a>'}).join('')+'</div>';
+box.appendChild(d)}
 function packs(){[].forEach.call(document.querySelectorAll(".plan-bonus__item,.subscr-main-bonuses__item"),function(e){if(e.textContent.indexOf("комерційн")>-1)e.remove()})}
 function menu(){[].forEach.call(document.querySelectorAll("a.prepay-btn"),function(a){if(a.textContent.trim().toLowerCase()==="задонатити"){a.textContent="Передплата";a.href="/subscription"}});
 [].forEach.call(document.querySelectorAll('a[href$="/donate"]'),function(a){if(!a.closest("header")&&a.textContent.trim()==="Задонатити")a.style.cssText="display:inline-block;background:#d93a2b;color:#fff;font-weight:700;padding:8px 22px;border-radius:30px;text-decoration:none"})}
-function extras(){menu();packs();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function extras(){menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
