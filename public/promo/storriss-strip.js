@@ -194,7 +194,8 @@ var boxes=[];
 [].forEach.call(document.querySelectorAll('p'),function(p){var b=p.parentElement;if(boxes.indexOf(b)<0&&!b.closest('header,footer,nav,aside,.hz,.tg,.rl,.pw')&&[].filter.call(b.children,function(x){return x.tagName==='P'}).length>=4)boxes.push(b)});
 boxes.forEach(function(b){b.classList.add('st-txt');[].forEach.call(b.children,function(x){if(x.tagName==='P'&&!x.textContent.trim()&&!x.querySelector('img,iframe,video,audio'))x.classList.add('st-empty')})});
 }
-function extras(){if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function packs(){[].forEach.call(document.querySelectorAll(".plan-bonus__item,.subscr-main-bonuses__item"),function(e){if(e.textContent.indexOf("комерційн")>-1)e.remove()})}
+function extras(){packs();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
