@@ -5,19 +5,7 @@
 
   var KEEP = 0;
   var hour = Math.floor(Date.now() / 1200000); // відрізок 20 хвилин
-  var KEY = 'stx-arkhiv3';
-
-  // Однаковий набір для всіх відвідувачів протягом 20 хвилин
-  function rng(seed) {
-    var a = seed >>> 0;
-    return function () {
-      a = (a + 0x6D2B79F5) >>> 0;
-      var t = a;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
+  var KEY = 'stx-arkhiv4';
 
   function load(page) {
     return fetch('/?page=' + page, { credentials: 'omit' })
@@ -80,34 +68,35 @@
     });
     if (last < 6) return;
 
-    var rnd = rng(hour);
-    var pages = [];
-    while (pages.length < Math.min(6, last - 2)) {
-      var p = 3 + Math.floor(rnd() * (last - 2));
-      if (pages.indexOf(p) < 0) pages.push(p);
-    }
-
-    Promise.all(pages.map(load)).then(function (docs) {
-      var shown = {};
-      var pool = [];
-      docs.forEach(function (d) {
-        [].forEach.call(d.querySelectorAll('.post_lis .post_2'), function (it) {
-          var a = it.querySelector('a[href*="/posts/"]');
-          var t = it.querySelector('.post_2__title');
-          if (!a || !t || shown[a.getAttribute('href')]) return;
-          if (/^\s*рецепт/i.test(t.textContent)) return;
-          shown[a.getAttribute('href')] = 1;
-          pool.push(it.outerHTML);
-        });
-      });
-      for (var i = pool.length - 1; i > 0; i--) {
-        var j = Math.floor(rnd() * (i + 1));
-        var x = pool[i]; pool[i] = pool[j]; pool[j] = x;
+    // Кожна історія архіву має номер: 0 — найстаріша. Кожні 20 хвилин береться
+    // наступний відрізок номерів, тож повторів немає, доки не пройдено весь архів.
+    var PER = 6;
+    load(last).then(function (tail) {
+      var total = (last - 2) * PER + tail.querySelectorAll('.post_lis .post_2').length;
+      var need = tops.length + slots.length;
+      var step = need + 4; // запас на рецепти, які пропускаємо
+      if (total < step) return;
+      var want = [], pages = [];
+      for (var j = 0; j < step; j++) {
+        var num = (hour * step + j) % total;
+        var pos = total - 1 - num;
+        var pg = 2 + Math.floor(pos / PER);
+        want.push({ p: pg, i: pos % PER });
+        if (pages.indexOf(pg) < 0) pages.push(pg);
       }
-      var chosen = pool.slice(0, tops.length + slots.length);
-      if (!chosen.length) return;
-      try { localStorage.setItem(KEY, JSON.stringify({ hour: hour, html: chosen })); } catch (e) {}
-      show(chosen);
+      return Promise.all(pages.map(load)).then(function (docs) {
+        var chosen = [];
+        want.forEach(function (w) {
+          if (chosen.length >= need) return;
+          var it = docs[pages.indexOf(w.p)].querySelectorAll('.post_lis .post_2')[w.i];
+          var t = it && it.querySelector('.post_2__title');
+          if (!t || !it.querySelector('img') || /^\s*рецепт/i.test(t.textContent)) return;
+          chosen.push(it.outerHTML);
+        });
+        if (!chosen.length) return;
+        try { localStorage.setItem(KEY, JSON.stringify({ hour: hour, html: chosen })); } catch (e) {}
+        show(chosen);
+      });
     }).catch(function () {});
   }
 
