@@ -16,6 +16,7 @@ import BackToTop from '@/app/components/BackToTop'
 import AgeGate from '@/app/components/AgeGate'
 import AudioPlayer from '@/app/components/AudioPlayer'
 import UcareNote from '@/app/components/UcareNote'
+import StorrissBanner from '@/app/components/StorrissBanner'
 import StoryEmailCapture from '@/app/components/StoryEmailCapture'
 import { toPlainText, toExcerpt, stripLeadingTitle, stripTitleEcho } from '@/lib/plain-text'
 import { countWords } from '@/lib/contests'
@@ -364,6 +365,8 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
   const charCount = toPlainText(body).length
   const isFairytale = story.genre === 'Казка'
   const readMin   = Math.ceil(wordCount / 180)
+  const vik       = vikDlyaSlug(story.slug ?? id)
+  const isForKids = isFairytale || vik === '0+' || vik === '6+' || /дит|казк/i.test(story.genre ?? '')
   const newspaper = newspaperFromNote(story.writer_note)
   const date      = story.approved_at
     ? new Date(story.approved_at).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -621,6 +624,8 @@ export default async function StoryPage({ params }: { params: Promise<{ id: stri
           authorName={story.author_name ?? undefined}
           contentTitle={story.title}
         />
+
+        {!isForKids && <StorrissBanner />}
 
         {/* Коментарі читачів (30.11.2026): видно всім, пишуть зареєстровані. */}
         <CommentsSection contentId={story.id} returnTo={`/stories/${id}`} />
