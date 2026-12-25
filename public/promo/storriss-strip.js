@@ -206,7 +206,7 @@ var path=location.pathname.replace(/\/$/,'');if(!/^\/pages\//.test(path)||docume
 var box=document.querySelector('.post-page__content');if(!box)return;
 var all=[['/','Нові життєві історії'],['/posts/goroskop-2027','Гороскоп на 2027 рік'],['/pages/konkursi','Конкурси історій'],['/pages/spovid','Напишіть свою сповідь'],['/pages/yake-sogodni-svyato','Яке сьогодні свято'],['/subscription','Передплата'],['/pages/konkurs-virshiv','Конкурс віршів'],['/pages/znaki-zodiaku','Знаки зодіаку'],['/pages/cerkovni-svyata','Церковні свята'],['/pages/skoromovki','Скоромовки'],['/calendar','Календар-планер 2027'],['/pages/pro-nas','Про нас'],['https://balabony.com','Балабони: читайте й слухайте']];
 var n=0,i;for(i=0;i<path.length;i++)n+=path.charCodeAt(i);
-var list=all.filter(function(l){return l[0]!==path});list=list.slice(n%list.length).concat(list.slice(0,n%list.length)).slice(0,6);
+var list=all.filter(function(l){return l[0]!==path});list=list.slice(n%list.length).concat(list.slice(0,n%list.length));
 var d=document.createElement('nav');d.className='st-pl';d.style.cssText='clear:both;margin:30px 0 10px;padding-top:18px;border-top:2px solid #e3ddd3';
 d.innerHTML='<div style="font:700 21px/1.3 Lora,Georgia,serif;margin-bottom:12px">Читайте також</div><div style="display:flex;flex-wrap:wrap;gap:10px">'+list.map(function(l){return '<a href="'+l[0]+'" style="padding:9px 16px;border:1px solid #d93a2b;border-radius:30px;color:#b02a1d;font-weight:600;font-size:15px;text-decoration:none">'+l[1]+'</a>'}).join('')+'</div>';
 box.appendChild(d)}
