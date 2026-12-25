@@ -94,7 +94,7 @@ export default function Hero() {
                 fontFamily: "'Montserrat', sans-serif",
               }}
             >
-              Навчально-освітня й літературна платформа
+              Балабони — українські історії, казки та правопис
             </h1>
 
             <div style={{ marginTop: 4 }}>

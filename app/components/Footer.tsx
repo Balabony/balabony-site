@@ -686,6 +686,13 @@ export default function Footer() {
             Реквізити для благодійників →
           </a>
         </p>
+        {/* 25.12.2026: перелінковка між нашими сайтами */}
+        <p style={{ margin: '0 0 14px 0', fontSize: 14, lineHeight: 1.8 }}>
+          <b style={{ color: '#FAC775' }}>Наші проєкти:</b>{' '}
+          <a href="https://storriss.com" target="_blank" rel="noopener" style={{ color: '#ffffff', textDecoration: 'underline', textUnderlineOffset: 3 }}>Storriss: історії з життя</a>
+          {' · '}
+          <a href="https://lvivdim.com" target="_blank" rel="noopener" style={{ color: '#ffffff', textDecoration: 'underline', textUnderlineOffset: 3 }}>Інститут громадянського суспільства</a>
+        </p>
         <p style={{ marginBottom: 6 }}>
           © 2026 Balabony. Історії українською. Усі права захищено згідно із законодавством України.
         </p>
