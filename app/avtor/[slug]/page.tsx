@@ -6,6 +6,7 @@ import Footer from '@/app/components/Footer'
 import AudioPlayer from '@/app/components/AudioPlayer'
 import { ThemeProvider } from '@/app/context/ThemeContext'
 import FreshStoriesGrid, { type Story } from '@/app/components/FreshStoriesGrid'
+import AuthorWorksSorted from '@/app/components/AuthorWorksSorted'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
 import ShareButtons from '@/app/components/ShareButtons'
 import FollowAuthorButton from '@/app/components/FollowAuthorButton'
@@ -480,7 +481,11 @@ export default async function AuthorPage({
                     {g.note} · {pluralWorks(g.stories.length)}
                   </p>
                 )}
-                <FreshStoriesGrid stories={g.stories} showHeading={false} />
+                {g.key === 'story' ? (
+                  <AuthorWorksSorted stories={g.stories} />
+                ) : (
+                  <FreshStoriesGrid stories={g.stories} showHeading={false} />
+                )}
               </section>
             ))}
           </div>
