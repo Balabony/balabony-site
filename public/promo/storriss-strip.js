@@ -7,7 +7,7 @@ if(/^\/tags\/iake-syogodni-sviato/.test(location.pathname)){location.replace(T);
 [].forEach.call(document.querySelectorAll('a[href*="/tags/iake-syogodni-sviato"]'),function(a){a.setAttribute('href',T)});
 return false
 }
-// банер передплати під закритою частиною історії
+// маленький банер передплати замість великого жовтого блоку
 function paywall(){
 var links=[].slice.call(document.querySelectorAll('a,button'));
 function byText(re){return links.filter(function(a){return re.test(a.textContent)})[0]}
@@ -16,20 +16,47 @@ if(!sub||!auth)return;
 var box=sub.parentElement;
 while(box&&box!==document.body&&!(box.contains(auth)&&/Ви вже є передплатником/i.test(box.textContent)))box=box.parentElement;
 if(!box||box===document.body||box.querySelector('h1,article p'))return;
+if(/^\/posts\/goroskop-2027/.test(location.pathname)){box.style.display='none';return}
 var ny=Date.now()>=Date.parse('2027-01-01T00:00:00+02:00');
-var lights='',snow='',c=['#ff5d5d','#ffd23f','#4fd1ff','#6ee07a','#ff8ad4'],i;
-for(i=0;i<26;i++)lights+='<i style="left:'+(i*4+1)+'%;top:'+[2,7,11,7][i%4]+'px;--c:'+c[i%5]+';animation-delay:-'+(i%3)*0.5+'s"></i>';
-for(i=0;i<22;i++)snow+='<b style="left:'+((i*37)%100)+'%;width:'+(2+i%3*2)+'px;height:'+(2+i%3*2)+'px;animation-duration:'+(4+i%5)+'s;animation-delay:-'+(i%7)+'s"></b>';
 var el=document.createElement('div');el.className='pw';
-el.innerHTML="<style>.pw{position:relative;overflow:hidden;margin:18px 0;padding:34px 28px 24px;border-radius:18px;background:radial-gradient(circle at 85% 20%,#b8324f 0,#7a1733 45%,#3d0a1c 100%);box-shadow:inset 0 2px 3px #fff4,0 6px 0 #2a0713,0 14px 26px #0004;border:1.5px solid #f4c553;color:#fff;font-family:Montserrat,Arial,sans-serif;text-align:center;clear:both}.pw>*{position:relative}.pw .pw-l,.pw .pw-s{position:absolute;inset:0;pointer-events:none}.pw-l i{position:absolute;width:7px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 2px var(--c);animation:pw-bl 1.5s ease-in-out infinite}.pw-s b{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.7;animation:pw-f linear infinite}.pw-h{display:block;font:700 27px/1.2 Lora,Georgia,serif;color:#ffe9a8;text-shadow:0 2px 0 #7a520b,0 4px 10px #0008}.pw-d{display:block;font-size:15px;line-height:1.45;margin:10px auto 0;max-width:520px}.pw-p{display:inline-block;margin:14px 0 0;padding:6px 18px;border-radius:30px;background:#ffffff1f;font-weight:700;font-size:16px}.pw-a{display:block;margin-top:18px}.pw .pw-btn{display:inline-block!important;width:auto!important;margin:0!important;background:linear-gradient(#ffe59a,#f0a92c)!important;color:#3a1d05!important;border:0!important;border-radius:40px!important;padding:14px 34px!important;height:auto!important;line-height:1.2!important;font:700 15px Montserrat,Arial,sans-serif!important;text-transform:uppercase;text-decoration:none!important;box-shadow:0 4px 0 #9a6412!important}.pw-in{display:block;margin-top:16px;font-size:13px}.pw .pw-auth{color:#ffe9a8!important;font-weight:700;text-decoration:underline!important;display:inline!important;margin:0!important}.pw-n{display:block;font-size:10.5px;opacity:.75;margin-top:10px}@keyframes pw-bl{50%{opacity:.35}}@keyframes pw-f{to{transform:translateY(340px)}}@media(max-width:600px){.pw{padding:32px 14px 20px}.pw-h{font-size:21px}.pw-d{font-size:13.5px}.pw-p{font-size:14px}}@media(prefers-reduced-motion:reduce){.pw *{animation:none!important}}</style>"
-+'<span class="pw-l">'+lights+'</span><span class="pw-s">'+snow+'</span>'
-+'<span class="pw-h">Дочитайте цю історію до кінця</span><span class="pw-d">Ексклюзивні історії українських авторів: нові щотижня, до 30 на місяць.</span>'
-+'<span class="pw-p">'+(ny?'Від 39 грн на місяць':'Зараз від 20 грн на місяць, з 1 січня від 39 грн')+'</span>'
-+'<span class="pw-a"></span><span class="pw-in">Ви вже є передплатником? </span><span class="pw-n">Кошти йдуть на підтримку платформи і незалежних журналістів.</span>';
+el.innerHTML="<style>.pw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;max-width:600px;margin:14px auto;padding:10px 16px;border-radius:40px;background:linear-gradient(180deg,#96213f,#560f26);border:1.5px solid #f4c553;box-shadow:0 3px 0 #2a0713;color:#fff;font-family:Montserrat,Arial,sans-serif;clear:both}.pw-h{font:700 15px Lora,Georgia,serif;color:#ffe9a8}.pw .pw-btn{display:inline-block!important;width:auto!important;height:auto!important;margin:0!important;background:linear-gradient(#ffe59a,#f0a92c)!important;color:#3a1d05!important;border:0!important;border-radius:30px!important;padding:8px 18px!important;line-height:1.2!important;font:700 12px Montserrat,Arial,sans-serif!important;text-transform:uppercase;text-decoration:none!important}.pw .pw-auth{color:#fff!important;font-size:12px!important;text-decoration:underline!important;display:inline!important;margin:0!important}</style><span class=\"pw-h\">Нові історії від "+(ny?39:20)+" грн/міс</span>";
 box.parentNode.insertBefore(el,box);
+sub.textContent='Передплатити';auth.textContent='Увійти';
 sub.classList.add('pw-btn');auth.classList.add('pw-auth');
-el.querySelector('.pw-a').appendChild(sub);el.querySelector('.pw-in').appendChild(auth);
+el.appendChild(sub);el.appendChild(auth);
 box.style.display='none';
+}
+// сторінки гороскопу 2027: знаки одразу вгорі, без великих банерів
+function horoscope(){
+var m=location.pathname.match(/^\/posts\/goroskop-2027(-[a-z]+)?$/);if(!m)return;
+var IMG='https://balabony.com/promo/horoskop-2027/horoskop-2027-';
+var Z=[['oven','aries','Овен','21.03 – 19.04'],['telec','taurus','Телець','20.04 – 20.05'],['bliznyuki','gemini','Близнюки','21.05 – 20.06'],['rak','cancer','Рак','21.06 – 22.07'],['lev','leo','Лев','23.07 – 22.08'],['diva','virgo','Діва','23.08 – 22.09'],['terezi','libra','Терези','23.09 – 22.10'],['skorpion','scorpio','Скорпіон','23.10 – 21.11'],['strilec','sagittarius','Стрілець','22.11 – 21.12'],['kozorig','capricorn','Козоріг','22.12 – 19.01'],['vodolij','aquarius','Водолій','20.01 – 18.02'],['ribi','pisces','Риби','19.02 – 20.03']];
+var over=!m[1];
+var probe=[].filter.call(document.querySelectorAll(over?'p':'h2'),function(e){return over?/Яким буде 2027 рік/.test(e.textContent):/^\s*Кохання і стосунки\s*$/.test(e.textContent)})[0];
+if(!probe)return;
+var box=probe.parentElement;
+if(box.querySelector('.hz'))return;
+function before(e){return !box.contains(e)&&!e.contains(box)&&(e.compareDocumentPosition(box)&4)}
+function hide(e){var t=e.textContent.trim();while(e.parentElement&&!e.parentElement.contains(box)&&e.parentElement.textContent.trim()===t&&!e.parentElement.querySelector('h1'))e=e.parentElement;e.style.setProperty('display','none','important')}
+var css=document.createElement('style');
+css.textContent='.stx,.sbx{display:none!important}.hz{font-family:Montserrat,Arial,sans-serif;margin:0 0 22px}.hz-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.hz-c{display:block;text-decoration:none!important;text-align:center;color:#fff!important;border-radius:14px;overflow:hidden;background:#1b1450;box-shadow:0 5px 14px #0003;transition:transform .2s}.hz-c:hover{transform:translateY(-4px)}.hz-c img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:9/10;object-fit:cover;object-position:0 50%;margin:0!important}.hz-c b{display:block;font:700 16px Lora,Georgia,serif;color:#ffe9a8;padding-top:8px}.hz-c span{display:block;font-size:11px;padding:2px 4px 9px;color:#dfe4ff}.hz-r{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.hz-r a{padding:7px 12px;border-radius:30px;background:#1b1450;color:#ffe9a8!important;font:600 13px Montserrat,Arial,sans-serif;text-decoration:none!important}.hz-r a.on{background:#f0a92c;color:#3a1d05!important}.hz-d{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.hz-d div{background:#fff;border-left:4px solid #f0a92c;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 2px 8px #0000000f}.hz-d b{display:block}.hz h2{font:700 21px Lora,Georgia,serif;margin:24px 0 10px}.hz-t h2,.hz-b h2{font:700 21px Lora,Georgia,serif;color:#1b1450;border-bottom:3px solid #f0a92c;padding-bottom:6px;margin:24px 0 10px}@media(max-width:700px){.hz-g{grid-template-columns:repeat(3,1fr);gap:8px}.hz-c b{font-size:13.5px}.hz-c span{font-size:9.5px}.hz-d{grid-template-columns:1fr}}';
+document.head.appendChild(css);
+[].forEach.call(document.querySelectorAll('img'),function(i){if(over&&before(i)&&/Гороскоп на 2027/i.test(i.alt||''))i.style.setProperty('display','none','important')});
+[].forEach.call(document.querySelectorAll('.stx,.sbx'),function(e){if(before(e))hide(e)});
+if(over)[].forEach.call(document.querySelectorAll('figcaption,p,div,span'),function(e){if(before(e)&&!e.children.length&&e.textContent.trim()==='Гороскоп на 2027 рік'&&!e.closest('a,header,h1,.gk,.breadcrumbs__list'))hide(e)});
+var el=document.createElement('div');
+if(!over){
+el.className='hz hz-r';
+Z.forEach(function(z){var a=document.createElement('a');a.href='/posts/goroskop-2027-'+z[0];a.textContent=z[2];if(m[1]==='-'+z[0])a.className='on';el.appendChild(a)});
+box.classList.add('hz-t');box.insertBefore(el,box.firstChild);return;
+}
+el.className='hz';
+el.innerHTML='<div class="hz-g">'+Z.map(function(z){return '<a class="hz-c" href="/posts/goroskop-2027-'+z[0]+'"><img src="'+IMG+z[1]+'.jpg" alt="'+z[2]+': гороскоп на 2027 рік"><b>'+z[2]+'</b><span>'+z[3]+'</span></a>'}).join('')+'</div>'
++'<h2>Важливі дати 2027 року</h2><p>'+probe.textContent.replace(/[<>&]/g,'')+'</p>'
++'<div class="hz-d"><div><b>Затемнення</b>6 і 20 лютого, 18 липня, 2 і 17 серпня</div><div><b>Меркурій рухається назад</b>9 лютого – 3 березня, 10 червня – 4 липня, 7–28 жовтня</div><div><b>Марс рухається назад</b>з 10 січня до 1 квітня</div><div><b>Юпітер</b>26 липня переходить у Діву</div></div>'
++'<p><em>Гороскоп — це привід замислитися, а не порада для важливих рішень.</em></p>'
++'<div class="hz-r"><a href="/horoscope/today">На сьогодні</a><a href="/horoscope/week">На тиждень</a><a href="/categories/doli">Історії кохання</a><a href="https://balabony.com/znaky-zodiaku">Письменницький гороскоп</a><a href="https://balabony.com/kalendar">Календар 2027</a></div>';
+box.textContent='';box.appendChild(el);
 }
 // «Читайте також»: шість інших історій з тієї самої рубрики
 function related(){
@@ -65,7 +92,7 @@ var m=el.querySelector('.rl-m');m.href=url;m.textContent='Усі історії 
 after.parentNode.insertBefore(el,after.nextSibling);
 })}).catch(function(){});
 }
-function extras(){if(sviato())return;paywall();related()}
+function extras(){if(sviato())return;paywall();related();horoscope();setTimeout(horoscope,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
