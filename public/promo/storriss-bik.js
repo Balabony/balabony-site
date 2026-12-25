@@ -12,3 +12,11 @@ setInterval(function(){if(!hold)show((n+1)%s.length)},6000);
 x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';F.forEach(function(f){f.y+=f.v;f.p+=.015;f.x+=Math.sin(f.p)*.25;if(f.y>c.height+3){f.y=-3;f.x=Math.random()*c.width}x.globalAlpha=.25+f.r/4;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()})}requestAnimationFrame(draw)})()})})();
 // головна сторінка гороскопу не підключає storriss-strip.js — підвантажуємо тут
 if(/^\/horoscope\/?$/.test(location.pathname)&&!document.querySelector('script[src*="storriss-strip"]')){var st=document.createElement('script');st.src='https://balabony.com/promo/storriss-strip.js';document.body.appendChild(st)}
+// сторінка друку календаря: календарі вгорі, тексти під ними; рік 2027; пункти меню не переносяться
+(function(){function f(){
+if(!document.getElementById('st-menu')){var c=document.createElement('style');c.id='st-menu';c.textContent='header nav a,header .menu a,header ul li>a{white-space:nowrap}';document.head.appendChild(c)}
+if(!/^\/calendar\/download/.test(location.pathname))return;
+var s=document.querySelector('.section-calendar-2024'),g=s&&s.querySelector(':scope>.calendar-2024-container'),b=s&&s.querySelector(':scope>.calendar-format-choice');
+if(g&&b)s.insertBefore(g,b.nextSibling);
+var h=document.querySelector('h1.title_001');if(h)h.textContent=h.textContent.replace('2026','2027')}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
