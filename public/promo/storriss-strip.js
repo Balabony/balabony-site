@@ -220,7 +220,20 @@ function h(sel,a){var u=f.querySelector(sel);if(!u)return;var d=document.createE
 h('.footer__main-menu',['Про сайт']);h('.footer__mnu-2',['Популярне','Читачам і авторам'])}
 function photos(){if(!document.getElementById('st-photo')){var c=document.createElement('style');c.id='st-photo';c.textContent='img[src*="-241x241"],img[data-st-big]{object-fit:cover!important;object-position:50% 30%}';document.head.appendChild(c)}
 [].forEach.call(document.querySelectorAll('img[src*="-241x241"]'),function(i){var w=i.clientWidth,h=i.clientHeight;if(!w||!h||(w<=260&&Math.abs(w/h-1)<.1))return;var small=i.getAttribute('src'),big=new Image();big.onload=function(){i.setAttribute('data-st-big','1');i.removeAttribute('srcset');i.src=big.src};big.src=small.replace('-241x241','-966x676')})}
-function extras(){photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function goro(){
+if(!/^\/horoscope/.test(location.pathname))return;
+if(!document.getElementById('st-goro')){var c=document.createElement('style');c.id='st-goro';c.textContent=
+'.horoscope-item{display:block!important;background:#fff;border:1px solid #e9e3d3;border-top:4px solid #e2b04a;border-radius:18px;box-shadow:0 6px 22px #0000000f;padding:24px 28px 14px!important;margin:0 0 26px!important;overflow:hidden}'
++'.horoscope-item .horoscope-item__img{float:right;width:110px!important;max-width:110px!important;height:auto!important;margin:0 0 12px 20px!important;padding:0!important}'
++'.horoscope-item .horoscope-item__img img{display:block;width:100%!important;height:auto!important}'
++'.horoscope-item .horoscope-item__content{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left!important}'
++'.horoscope-item .horoscope-item__title{font-size:30px!important;line-height:1.2!important;color:#123526!important;margin:0 0 18px!important;text-align:left!important}'
++'.horoscope-item .horoscope-item__title span{display:block;font-size:15px!important;color:#8a6a1c!important;margin-top:6px;letter-spacing:.5px}'
++'.horoscope-item .horoscope-item__text{font-size:17px!important;line-height:1.75!important;color:#222!important;margin:0 0 14px!important;text-align:left!important}'
++'@media(max-width:600px){.horoscope-item{padding:18px 17px 8px!important;margin-bottom:20px!important}.horoscope-item .horoscope-item__img{width:76px!important;margin-left:12px!important}.horoscope-item .horoscope-item__title{font-size:26px!important;margin-bottom:14px!important}.horoscope-item .horoscope-item__title span{font-size:13px!important}.horoscope-item .horoscope-item__text{font-size:16.5px!important;line-height:1.7!important}}';
+document.head.appendChild(c)}
+[].forEach.call(document.querySelectorAll('.horoscope-item__text:not([data-st])'),function(p){p.setAttribute('data-st',1);if(p.children.length)return;var a=p.textContent.replace(/\s+/g,' ').trim().match(/[^.!?…]+(?:[.!?…]+["»”)]*|$)\s*/g);if(!a||a.length<4)return;var g=[];while(a.length){g.push(a.splice(0,a.length===4?2:3).join('').trim())}if(g.length>1&&!/[.!?…].+[.!?…]/.test(g[g.length-1]))g[g.length-2]+=' '+g.pop();var at=p.nextSibling;p.textContent=g.shift();g.forEach(function(t){var q=p.cloneNode(false);q.textContent=t;p.parentNode.insertBefore(q,at)})})}
+function extras(){goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
