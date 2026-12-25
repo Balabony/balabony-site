@@ -1,0 +1,10 @@
+/* Оформлення storriss.com/subscription. Тексти й ціни лишаються з адмінки. */
+.subscription_page .plan_1_wrap,.subscription_page .plan_2_wrap{display:flex;margin-bottom:24px}
+.subscription_page .plan_1,.subscription_page .plan_2{width:100%;height:100%;border-radius:20px!important;overflow:hidden;box-shadow:0 14px 34px rgba(20,30,60,.10);transition:transform .2s,box-shadow .2s}
+.subscription_page .plan_1{background:#fff!important;border:1px solid #dfeee4!important;border-top:8px solid #12a150!important}
+.subscription_page .plan_2{background:linear-gradient(180deg,#fff4d6 0,#fffdf6 55%,#fff 100%)!important;border:2px solid #f0a82c!important;border-top:8px solid #c8102e!important}
+.subscription_page .plan_1:hover,.subscription_page .plan_2:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(20,30,60,.16)}
+.subscription_page a.plan_pay_1{display:inline-block;border-radius:40px!important;padding:14px 26px!important;box-shadow:0 8px 18px rgba(0,0,0,.18);text-decoration:none;transition:filter .2s,transform .2s}
+.subscription_page a.plan_pay_1:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.subscription_page .plan-cancel{opacity:.75;font-size:13px}
+@media(max-width:600px){.subscription_page a.plan_pay_1{display:block;text-align:center}}
