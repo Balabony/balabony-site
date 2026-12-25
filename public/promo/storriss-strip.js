@@ -409,9 +409,9 @@ if(location.pathname!=='/pages/konkursi')return;
 [].forEach.call(document.querySelectorAll('.post-page__content p'),function(p){if(/^\s*Надішліть твір на/.test(p.textContent))p.textContent='Зареєструйтеся на Балабонах і подайте твір у своєму кабінеті. Умови та договір там само.'})}
 // наприкінці історії лише один банер; «Наступна історія» чекає, поки з’явиться «Читайте також»
 function end(){if(!/^\/posts\//.test(location.pathname)||/goroskop/.test(location.pathname))return;
-var c=document.createElement('style');c.textContent='.banner.banner-6:not(:has(.stx)){display:none!important}';document.head.appendChild(c);
+var c=document.createElement('style');c.textContent='.banner.banner-6:not(:has(.stx)){display:none!important}#st-nx+.banner .stx .stx-rot{max-width:100%!important}#st-nx+.banner .stx .stx-sh{opacity:.55}';document.head.appendChild(c);
 var k=0,i=setInterval(function(){next();up();if(++k>30)clearInterval(i)},500)}
-function up(){var x=document.querySelector('.banner.banner-6 .stx'),nx=document.getElementById('st-nx');if(!x||!nx)return;var b=x.closest('.banner.banner-6');if(nx.nextElementSibling===b)return;b.style.margin='18px auto';nx.parentNode.insertBefore(b,nx.nextSibling)}
+function up(){var x=document.querySelector('.banner.banner-6 .stx'),nx=document.getElementById('st-nx');if(!x||!nx)return;var b=x.closest('.banner.banner-6');for(var e=x;e&&e!==b.parentNode;e=e.parentElement){['width:100%','max-width:100%','min-width:0','background:none','padding:0'].forEach(function(r){var q=r.split(':');e.style.setProperty(q[0],q[1],'important')})}if(nx.nextElementSibling===b)return;b.style.setProperty('margin','18px 0','important');nx.parentNode.insertBefore(b,nx.nextSibling)}
 function all(){reader();horo();konk();end()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all()})();
 ;
