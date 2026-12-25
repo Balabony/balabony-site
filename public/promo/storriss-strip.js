@@ -349,3 +349,5 @@ document.body.appendChild(d);
 d.querySelector('.u').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
 d.querySelector('.d').onclick=function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})}}
 if(document.body)f();else document.addEventListener('DOMContentLoaded',f)})();
+// емблеми знаків зодіаку по центру картки
+(function(){var s=document.createElement('style');s.textContent='img[src*="horoskop-2027-"]{object-position:50% 50%!important}';document.head.appendChild(s)})();
