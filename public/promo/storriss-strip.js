@@ -233,7 +233,25 @@ if(!document.getElementById('st-goro')){var c=document.createElement('style');c.
 +'@media(max-width:600px){.horoscope-item{padding:18px 17px 8px!important;margin-bottom:20px!important}.horoscope-item .horoscope-item__img{width:76px!important;margin-left:12px!important}.horoscope-item .horoscope-item__title{font-size:26px!important;margin-bottom:14px!important}.horoscope-item .horoscope-item__title span{font-size:13px!important}.horoscope-item .horoscope-item__text{font-size:16.5px!important;line-height:1.7!important}}';
 document.head.appendChild(c)}
 [].forEach.call(document.querySelectorAll('.horoscope-item__text:not([data-st])'),function(p){p.setAttribute('data-st',1);if(p.children.length)return;var a=p.textContent.replace(/\s+/g,' ').trim().match(/[^.!?…]+(?:[.!?…]+["»”)]*|$)\s*/g);if(!a||a.length<4)return;var g=[];while(a.length){g.push(a.splice(0,a.length===4?2:3).join('').trim())}if(g.length>1&&!/[.!?…].+[.!?…]/.test(g[g.length-1]))g[g.length-2]+=' '+g.pop();var at=p.nextSibling;p.textContent=g.shift();g.forEach(function(t){var q=p.cloneNode(false);q.textContent=t;p.parentNode.insertBefore(q,at)})})}
-function extras(){goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function konk(){
+if(!/^\/pages\/konkurs/.test(location.pathname))return;
+var b=document.querySelector('.advertising-article');if(!b||b.getAttribute('data-st'))return;b.setAttribute('data-st',1);
+var c=document.createElement('style');c.id='st-konk';c.textContent=
+'.advertising-article>br,.advertising-article .st-e{display:none!important}'
++'.advertising-article p{margin:0 0 10px!important;line-height:1.65}'
++'.advertising-article .st-kk{background:#fff;border:1px solid #e9e3d3;border-left:5px solid #e2b04a;border-radius:14px;box-shadow:0 5px 18px #0000000d;padding:18px 22px 6px;margin:0 0 16px}'
++'.advertising-article .st-kk h6{margin:0 0 6px!important;font-size:21px!important;line-height:1.3;color:#123526!important}'
++'.advertising-article .st-kk h6+p{display:inline-block;background:#fdf3d7;color:#7a5a10;border-radius:20px;padding:3px 14px;font-weight:700;margin:0 0 10px!important}'
++'.advertising-article .st-kk ul{margin:0 0 10px!important}'
++'.advertising-article .st-kh{font-weight:700;font-size:20px!important;color:#123526;border-bottom:3px solid #e2b04a;padding-bottom:4px;margin:24px 0 12px!important}'
++'.advertising-article .st-kb{display:inline-block;margin:4px 0 8px;padding:13px 26px;border-radius:40px;background:#c8312b;color:#fff!important;font-weight:700;text-decoration:none!important}'
++'@media(max-width:600px){.advertising-article .st-kk{padding:15px 14px 4px}.advertising-article .st-kk h6{font-size:18px!important}}';
+document.head.appendChild(c);
+[].forEach.call(b.querySelectorAll('p,h6'),function(e){if(!e.textContent.replace(/[\s\u00a0]/g,'')&&!e.querySelector('img,iframe,a'))e.classList.add('st-e')});
+var last=null;[].forEach.call(b.querySelectorAll(':scope>h6:not(.st-e)'),function(h){var d=document.createElement('div');d.className='st-kk';b.insertBefore(d,h);var n=h;while(n&&(n===h||((n.tagName==='P'||n.tagName==='UL')&&!(n.textContent.trim()===n.textContent.trim().toUpperCase())))){var x=n.nextElementSibling;var ul=n.tagName==='UL';d.appendChild(n);if(ul)break;n=x}last=d});
+[].forEach.call(b.querySelectorAll(':scope>p:not(.st-e)'),function(p){var t=p.textContent.trim();if(t.length<60&&/[А-ЯІЇЄҐ]{3}/.test(t)&&t===t.toUpperCase())p.classList.add('st-kh')});
+if(last&&!b.querySelector('a[href*="balabony.com/konkursy"]')){var a=document.createElement('a');a.className='st-kb';a.href='https://balabony.com/konkursy';a.textContent='Конкурси на Балабонах →';last.parentNode.insertBefore(a,last.nextSibling)}}
+function extras(){konk();goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
