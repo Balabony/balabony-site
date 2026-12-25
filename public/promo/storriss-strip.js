@@ -27,6 +27,36 @@ el.appendChild(sub);el.appendChild(auth);
 box.style.display='none';
 }
 // сторінки гороскопу 2027: знаки одразу вгорі, без великих банерів
+// пояснення астрологічних слів простими словами, по одному реченню
+var G=[
+[/Юпітер входить у ваш знак/,'Юпітер входить у ваш знак','планета, яку астрологи пов’язують з удачею й зростанням, переходить у ваше сузір’я, тому для вас це час нових шансів, який буває приблизно раз на 12 років.'],
+[/Юпітер у вашому знаку/,'Юпітер у вашому знаку','поки «планета удачі» перебуває у вашому знаку, астрологи радять сміливіше починати нове й заявляти про себе.'],
+[/Юпітер/,'Юпітер','в астрології це планета удачі й зростання: там, куди вона переходить, чекають на розширення можливостей.'],
+[/Сатурн і Нептун/,'Сатурн і Нептун','Сатурн в астрології відповідає за дисципліну й відповідальність, а Нептун — за мрії, натхнення та ілюзії.'],
+[/Сатурн/,'Сатурн','це «планета-вчитель»: вона перевіряє на терпіння й винагороджує за послідовну працю.'],
+[/Нептун/,'Нептун','планета мрій та інтуїції: надихає, але може затуманювати тверезий погляд.'],
+[/Уран/,'Уран','планета несподіванок: приносить різкі повороти, нові ідеї та бажання свободи.'],
+[/Плутон/,'Плутон','планета глибоких змін: діє повільно, поступово перебудовуючи ту сферу життя, якої торкається.'],
+[/(?=.*Меркурі)(?=.*(назад|ретроград))/,'Меркурій рухається назад','із Землі здається, ніби планета йде у зворотний бік, і астрологи пов’язують це з плутаниною в листах, договорах і планах.'],
+[/(?=.*Марс)(?=.*(назад|ретроград))/,'Марс рухається назад','видимий зворотний рух «планети дії», коли справи йдуть повільніше, тож краще не тиснути й не сваритися.'],
+[/затемнен/i,'Затемнення','коли Місяць чи Земля закриває світло, астрологи бачать у цьому поворотний момент: щось завершується і щось починається.'],
+[/сектор/i,'Сектор (кар’єри, грошей, партнерства)','астрологи ділять небо на 12 частин, і кожна з них відповідає за свою сферу життя.'],
+[/навпроти вашого знака/,'Навпроти вашого знака','планета в протилежній точці зодіаку, що, за астрологією, найбільше впливає на партнерів і стосунки.']
+];
+function explain(root,used){
+[].forEach.call(root.querySelectorAll('p'),function(pp){
+var t=pp.textContent,found=[];
+G.forEach(function(g){
+if(!g[0].test(t))return;
+var key=g[1].split(' ')[0];
+if(used[key])return;
+used[key]=1;
+if(key==='Сатурн'&&/Нептун/.test(g[1]))used['Нептун']=1;
+found.push(g)});
+if(!found.length)return;
+var n=document.createElement('div');n.className='hz-n';
+found.forEach(function(g){var d=document.createElement('div'),b=document.createElement('b');b.textContent=g[1]+' — ';d.appendChild(b);d.appendChild(document.createTextNode(g[2]));n.appendChild(d)});
+pp.parentNode.insertBefore(n,pp.nextSibling)})}
 function horoscope(){
 var m=location.pathname.match(/^\/posts\/goroskop-2027(-[a-z]+)?$/);if(!m)return;
 var IMG='https://balabony.com/promo/horoskop-2027/horoskop-2027-';
@@ -49,7 +79,7 @@ if(!over){
 var key=m[1].slice(1),name=Z.filter(function(z){return z[0]===key})[0][2];
 var V={"oven": "Рік загалом вдалий і дуже насичений: квітень, липень і грудень дають найбільше можливостей, а особисте життя в першому півріччі радує. Очікуйте визнання, якщо доведете одну важливу справу до кінця. Остерігайтеся поспіху, перевтоми й великих зобов’язань у січні–березні.", "telec": "Рік спокійний і сприятливий: спершу він просить подбати про дім і родину, а з серпня приносить більше радості, попиту на ваші вміння та теплих почуттів. Шукайте можливості в тому, що вмієте робити власними руками й талантом. Не поспішайте з дорогими покупками й не тримайтеся за звичне зі страху змін.", "bliznyuki": "Рік яскравий, але непередбачуваний: багато пропозицій, знайомств і шансів почати по-новому. Найкраще вдадуться навчання, тексти, перемовини та власні проєкти. Не розпорошуйтеся, а під час ретроградного Меркурія двічі перевіряйте дати, листи й договори.", "rak": "Рік вимогливий, проте результативний: те, що збудуєте в роботі, триматиметься довго. Можливі нова роль, краща оплата та нові знайомства в другому півріччі. Остерігайтеся позик на емоціях і не забувайте про власний відпочинок.", "lev": "Один із найвдаліших ваших років, особливо перші сім місяців: вас помічають, а сміливі кроки окупаються. Заявляйте про себе, починайте власну справу, а з літа беріться зміцнювати дохід. Не витрачайте більше, ніж заробляєте, і не форсуйте конфлікти з січня по квітень.", "diva": "Рік переламний і дуже перспективний: перше півріччя готує, а з 26 липня починається ваш великий підйом. Восени чекайте пропозицій, нових знайомств і кращих заробітків. Не чекайте досконалості, не працюйте безплатно й не поспішайте з рішеннями про почуття до квітня.", "terezi": "Рік серйозний: не найлегший, але корисний, бо показує, хто справді поруч. Друзі, однодумці та спільні проєкти відкривають добрі можливості до кінця липня. Фіксуйте домовленості на папері й не поступайтеся собою заради миру.", "skorpion": "Рік успішний: перша половина дає кар’єрний злет, друга — підтримку друзів і нові знайомства. Сміливо просіть про вищу роль чи кращі умови. Уникайте авралів, надмірного контролю та витрат на житло без запасу.", "strilec": "Рік щедрий і радісний: кохання, подорожі, навчання й публічні виступи складаються особливо добре. З кінця липня чекайте помітніших завдань і шансу піднятися в роботі. Обіцяйте лише те, що виконаєте, і залишайте близьким простір.", "kozorig": "Рік міцний і корисний: спершу зміцнюєте дім і фінанси, а з літа відкриваються ширші обрії. Добрі шанси дають навчання, поїздки та нові ринки. Уважно читайте договори, не беріть усе на себе й бережіть спину та близьких.", "vodolij": "Рік змін: партнерство в особистому житті й роботі стає головною темою, особливо в першому півріччі. Можливі заручини, вигідна співпраця та свіжі ідеї. Обережно зі спільними грошима й великими покупками з кінця липня.", "ribi": "Рік поступового піднесення: перше півріччя вчить рахувати й наводити лад, друге приносить важливі зустрічі та союзи. Можливі примирення, заручини, співавторство або наставник. Не домислюйте за інших і не витрачайте заощадження на емоціях."};
 var st=document.createElement('style');
-st.textContent='.hz-t .hz-x{position:relative;overflow:hidden;border-radius:16px;padding:22px 16px 14px;margin:0 0 18px;background:linear-gradient(180deg,#241a66,#130d3d);border:1.5px solid #f4c553}.hz-x i{position:absolute;top:4px;width:8px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 2px var(--c);animation:hz-bl 1.5s ease-in-out infinite}.hz-x u{position:absolute;top:-8px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7;animation:hz-f 6s linear infinite}.hz-x .hz-r{margin:0!important;flex-wrap:nowrap;justify-content:space-between;gap:4px;position:relative;overflow-x:auto}.hz-x .hz-r a{flex:none;font-size:11.5px;padding:7px 8px;white-space:nowrap}@media(max-width:900px){.hz-x .hz-r{justify-content:flex-start;padding-bottom:6px}}.hz-x .hz-r a{background:#ffffff1c}.hz-x .hz-r a.on{background:#f0a92c}.hz-s{background:#fff;border-radius:16px;border-top:5px solid var(--k);box-shadow:0 6px 18px #1b145014;padding:16px 18px 6px;margin:0 0 16px}.hz-t .hz-s h2{display:flex;align-items:center;gap:10px;margin:0 0 12px!important;border:0!important;padding:0!important}.hz-s h2 svg{flex:none}.hz-s p,.hz-s ul{margin:0 0 12px!important;line-height:1.75!important}.hz-v{position:relative;border-radius:16px;padding:20px 20px 8px;margin:0 0 18px;color:#fff;background:radial-gradient(circle at 90% 0,#b8324f,#6d1830 55%,#3d0a1c);border:1.5px solid #f4c553;box-shadow:0 5px 0 #2a0713,0 12px 22px #0003}.hz-t .hz-v h2{color:#ffe9a8!important;border:0!important;margin:0 0 10px!important;padding:0!important}.hz-v p{margin:0 0 12px!important;line-height:1.75!important}@keyframes hz-bl{50%{opacity:.35}}@keyframes hz-f{to{transform:translateY(150px)}}@media(prefers-reduced-motion:reduce){.hz-x i,.hz-x u{animation:none}}';
+st.textContent='.hz-t .hz-x{position:relative;overflow:hidden;border-radius:16px;padding:22px 16px 14px;margin:0 0 18px;background:linear-gradient(180deg,#241a66,#130d3d);border:1.5px solid #f4c553}.hz-x i{position:absolute;top:4px;width:8px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 2px var(--c);animation:hz-bl 1.5s ease-in-out infinite}.hz-x u{position:absolute;top:-8px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7;animation:hz-f 6s linear infinite}.hz-x .hz-r{margin:0!important;flex-wrap:nowrap;justify-content:space-between;gap:4px;position:relative;overflow-x:auto}.hz-x .hz-r a{flex:none;font-size:11.5px;padding:7px 8px;white-space:nowrap}@media(max-width:900px){.hz-x .hz-r{justify-content:flex-start;padding-bottom:6px}}.hz-x .hz-r a{background:#ffffff1c}.hz-x .hz-r a.on{background:#f0a92c}.hz-s{background:#fff;border-radius:16px;border-top:5px solid var(--k);box-shadow:0 6px 18px #1b145014;padding:16px 18px 6px;margin:0 0 16px}.hz-t .hz-s h2{display:flex;align-items:center;gap:10px;margin:0 0 12px!important;border:0!important;padding:0!important}.hz-s h2 svg{flex:none}.hz-s p,.hz-s ul{margin:0 0 12px!important;line-height:1.75!important}.hz-v{position:relative;border-radius:16px;padding:20px 20px 8px;margin:0 0 18px;color:#fff;background:radial-gradient(circle at 90% 0,#b8324f,#6d1830 55%,#3d0a1c);border:1.5px solid #f4c553;box-shadow:0 5px 0 #2a0713,0 12px 22px #0003}.hz-t .hz-v h2{color:#ffe9a8!important;border:0!important;margin:0 0 10px!important;padding:0!important}.hz-v p{margin:0 0 12px!important;line-height:1.75!important}#st-x{}.hz-n{margin:-4px 0 14px;padding:9px 12px;border-radius:10px;background:#f3f0ff;border-left:3px solid #6a55c8;font-size:13px;line-height:1.6;color:#2b2457}.hz-n div+div{margin-top:5px}@keyframes hz-bl{50%{opacity:.35}}@keyframes hz-f{to{transform:translateY(150px)}}@media(prefers-reduced-motion:reduce){.hz-x i,.hz-x u{animation:none}}';
 document.head.appendChild(st);
 el.className='hz hz-r';
 Z.forEach(function(z){var a=document.createElement('a');a.href='/posts/goroskop-2027-'+z[0];a.textContent=z[2];if(key===z[0])a.className='on';el.appendChild(a)});
@@ -65,6 +95,7 @@ kids.forEach(function(k){
 if(k.tagName==='H2'){var ic=ICON[k.textContent.trim()]||['#f0a92c',ICON['Сили й настрій'][1]];card=document.createElement('div');card.className='hz-s';card.style.setProperty('--k',ic[0]);frag.appendChild(card);
 k.insertAdjacentHTML('afterbegin','<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ic[1]+'" fill="'+ic[0]+'"/></svg>')}
 card.appendChild(k)});
+explain(frag,{});
 var v=document.createElement('div');v.className='hz-v';
 var vh=document.createElement('h2');vh.textContent='Висновок: 2027 рік для знаку '+name;var vp=document.createElement('p');vp.textContent=V[key];v.appendChild(vh);v.appendChild(vp);
 var last=frag.lastChild;
@@ -74,7 +105,7 @@ box.textContent='';box.classList.add('hz','hz-t');box.appendChild(head);box.appe
 el.className='hz';
 el.innerHTML='<div class="hz-g">'+Z.map(function(z){return '<a class="hz-c" href="/posts/goroskop-2027-'+z[0]+'"><img src="'+IMG+z[1]+'.jpg" alt="'+z[2]+': гороскоп на 2027 рік"><b>'+z[2]+'</b><span>'+z[3]+'</span></a>'}).join('')+'</div>'
 +'<h2>Важливі дати 2027 року</h2><p>'+probe.textContent.replace(/[<>&]/g,'')+'</p>'
-+'<div class="hz-d"><div><b>Затемнення</b>6 і 20 лютого, 18 липня, 2 і 17 серпня</div><div><b>Меркурій рухається назад</b>9 лютого – 3 березня, 10 червня – 4 липня, 7–28 жовтня</div><div><b>Марс рухається назад</b>з 10 січня до 1 квітня</div><div><b>Юпітер</b>26 липня переходить у Діву</div></div>'
++'<div class="hz-d"><div><b>Затемнення</b>6 і 20 лютого, 18 липня, 2 і 17 серпня<br><small>Поворотні моменти: щось завершується і щось починається.</small></div><div><b>Меркурій рухається назад</b>9 лютого – 3 березня, 10 червня – 4 липня, 7–28 жовтня<br><small>Двічі перевіряйте листи, договори й дати.</small></div><div><b>Марс рухається назад</b>з 10 січня до 1 квітня<br><small>Справи йдуть повільніше, тож не тисніть і не сваріться.</small></div><div><b>Юпітер</b>26 липня переходить у Діву<br><small>«Планета удачі» змінює знак, і разом з нею зміщуються можливості.</small></div></div>'
 +'<p><em>Гороскоп — це привід замислитися, а не порада для важливих рішень.</em></p>'
 +'<div class="hz-r"><a href="/horoscope/today">На сьогодні</a><a href="/horoscope/week">На тиждень</a><a href="/categories/doli">Історії кохання</a><a href="https://balabony.com/znaky-zodiaku">Письменницький гороскоп</a><a href="https://balabony.com/kalendar">Календар 2027</a></div>';
 box.textContent='';box.appendChild(el);
@@ -126,18 +157,16 @@ while(x.parentElement&&!x.parentElement.contains(after)&&x.parentElement.textCon
 x.style.setProperty('display','none','important')});
 if(document.querySelector('.tg'))return;
 var el=document.createElement('div');el.className='tg';
-el.innerHTML='<style>.tg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;font-family:Montserrat,Arial,sans-serif;font-size:13px;clear:both}.tg b{text-transform:uppercase;font-weight:600}.tg a{padding:6px 12px;border:1px solid #12a150;border-radius:30px;color:#0d7a3a!important;text-decoration:none!important}.tg a:hover{background:#12a150;color:#fff!important}</style><b>Теги:</b>';
+el.innerHTML='<style>.tg{display:flex;flex-wrap:nowrap;overflow-x:auto;align-items:center;gap:8px;margin:18px 0;font-family:Montserrat,Arial,sans-serif;font-size:13px;clear:both}.tg b{text-transform:uppercase;font-weight:600}.tg b,.tg a{flex:none;white-space:nowrap}.tg a{padding:6px 12px;border:1px solid #12a150;border-radius:30px;color:#0d7a3a!important;text-decoration:none!important}.tg a:hover{background:#12a150;color:#fff!important}</style><b>Теги:</b>';
 var seen={};
 function add(u,t){var k=t.toLowerCase();if(seen[k])return;seen[k]=1;var a=document.createElement('a');a.href=u;a.textContent=t;el.appendChild(a)}
 var label=[].filter.call(document.querySelectorAll('span,div,p,b'),function(e){return !e.children.length&&/^\s*теги:?\s*$/i.test(e.textContent)&&!e.closest('.tg,header,nav')})[0];
 if(label){var row=label.parentElement,own=row.querySelectorAll('a[href*="/tags/"]');
-if(own.length&&!row.contains(after)){[].forEach.call(own,function(a){add(a.getAttribute('href'),a.textContent.trim())});row.style.display='none'}}
+if(own.length&&!row.contains(after)){[].slice.call(own,0,1).forEach(function(a){add(a.getAttribute('href'),a.textContent.trim())});row.style.display='none'}}
 add('/categories/gazeta-zhittyevi-istoriyi','Життєві історії');
 add('/categories/gazeta-zhittya-istoriyi','Історії з життя');
 add('/categories/gazeta-najkrashi-zhinochi-istoriyi','Жіночі історії');
 add('/categories/doli','Історії про кохання');
-add('/categories/zhittyevi-istoriyi-gazeta-zhittya','Сімейні історії');
-add('/categories/istoriyi','Що почитати');
 after.parentNode.insertBefore(el,after.nextSibling);
 }
 // відбивки між абзацами та охайний текст
