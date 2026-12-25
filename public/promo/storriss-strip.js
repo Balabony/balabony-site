@@ -410,7 +410,8 @@ if(location.pathname!=='/pages/konkursi')return;
 // наприкінці історії лише один банер; «Наступна історія» чекає, поки з’явиться «Читайте також»
 function end(){if(!/^\/posts\//.test(location.pathname)||/goroskop/.test(location.pathname))return;
 var c=document.createElement('style');c.textContent='.banner.banner-6:not(:has(.stx)){display:none!important}';document.head.appendChild(c);
-var k=0,i=setInterval(function(){next();if(++k>30||document.getElementById('st-nx'))clearInterval(i)},500)}
+var k=0,i=setInterval(function(){next();up();if(++k>30)clearInterval(i)},500)}
+function up(){var x=document.querySelector('.banner.banner-6 .stx'),nx=document.getElementById('st-nx');if(!x||!nx)return;var b=x.closest('.banner.banner-6');if(nx.nextElementSibling===b)return;b.style.margin='18px auto';nx.parentNode.insertBefore(b,nx.nextSibling)}
 function all(){reader();horo();konk();end()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all()})();
 ;
