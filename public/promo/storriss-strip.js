@@ -19,7 +19,7 @@ if(!box||box===document.body||box.querySelector('h1,article p'))return;
 if(/^\/posts\/goroskop-2027/.test(location.pathname)){box.style.display='none';return}
 var ny=Date.now()>=Date.parse('2027-01-01T00:00:00+02:00');
 var el=document.createElement('div');el.className='pw';
-el.innerHTML="<style>.pw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;max-width:600px;margin:14px auto;padding:10px 16px;border-radius:40px;background:linear-gradient(180deg,#96213f,#560f26);border:1.5px solid #f4c553;box-shadow:0 3px 0 #2a0713;color:#fff;font-family:Montserrat,Arial,sans-serif;clear:both}.pw-h{font:700 15px Lora,Georgia,serif;color:#ffe9a8}.pw .pw-btn{display:inline-block!important;width:auto!important;height:auto!important;margin:0!important;background:linear-gradient(#ffe59a,#f0a92c)!important;color:#3a1d05!important;border:0!important;border-radius:30px!important;padding:8px 18px!important;line-height:1.2!important;font:700 12px Montserrat,Arial,sans-serif!important;text-transform:uppercase;text-decoration:none!important}.pw .pw-auth{color:#fff!important;font-size:12px!important;text-decoration:underline!important;display:inline!important;margin:0!important}</style><span class=\"pw-h\">Нові історії від "+(ny?39:20)+" грн/міс</span>";
+el.innerHTML="<style>.pw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;max-width:600px;margin:14px auto;padding:10px 16px;border-radius:40px;background:linear-gradient(180deg,#96213f,#560f26);border:1.5px solid #f4c553;box-shadow:0 3px 0 #2a0713;color:#fff;font-family:Montserrat,Arial,sans-serif;clear:both}.pw-h{font:700 15px Lora,Georgia,serif;color:#ffe9a8}.pw .pw-btn{display:inline-block!important;width:auto!important;height:auto!important;margin:0!important;background:linear-gradient(#ffe59a,#f0a92c)!important;color:#3a1d05!important;border:0!important;border-radius:30px!important;padding:8px 18px!important;line-height:1.2!important;font:700 12px Montserrat,Arial,sans-serif!important;text-transform:uppercase;text-decoration:none!important}.pw .pw-auth{color:#fff!important;font-size:12px!important;text-decoration:underline!important;display:inline!important;margin:0!important}</style><span class=\"pw-h\">Нові історії від "+39+" грн/міс</span>";
 box.parentNode.insertBefore(el,box);
 sub.textContent='Передплатити';auth.textContent='Увійти';
 sub.classList.add('pw-btn');auth.classList.add('pw-auth');
@@ -195,7 +195,9 @@ var boxes=[];
 boxes.forEach(function(b){b.classList.add('st-txt');[].forEach.call(b.children,function(x){if(x.tagName==='P'&&!x.textContent.trim()&&!x.querySelector('img,iframe,video,audio'))x.classList.add('st-empty')})});
 }
 function packs(){[].forEach.call(document.querySelectorAll(".plan-bonus__item,.subscr-main-bonuses__item"),function(e){if(e.textContent.indexOf("комерційн")>-1)e.remove()})}
-function extras(){packs();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function menu(){[].forEach.call(document.querySelectorAll("a.prepay-btn"),function(a){if(a.textContent.trim().toLowerCase()==="задонатити"){a.textContent="Передплата";a.href="/subscription"}});
+[].forEach.call(document.querySelectorAll('a[href$="/donate"]'),function(a){if(!a.closest("header")&&a.textContent.trim()==="Задонатити")a.style.cssText="display:inline-block;background:#d93a2b;color:#fff;font-weight:700;padding:8px 22px;border-radius:30px;text-decoration:none"})}
+function extras(){menu();packs();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
