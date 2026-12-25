@@ -10,3 +10,5 @@ setInterval(function(){if(!hold)show((n+1)%s.length)},6000);
 [].forEach.call(s,function(el){var c=el.querySelector('canvas'),x=c.getContext('2d'),F=[];
 (function draw(){if(el.classList.contains('on')&&el.clientWidth){if(c.width!==el.clientWidth){c.width=el.clientWidth;c.height=el.clientHeight;F=[];for(var i=0;i<45;i++)F.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+.5,v:Math.random()*.5+.2,p:Math.random()*6})}
 x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';F.forEach(function(f){f.y+=f.v;f.p+=.015;f.x+=Math.sin(f.p)*.25;if(f.y>c.height+3){f.y=-3;f.x=Math.random()*c.width}x.globalAlpha=.25+f.r/4;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()})}requestAnimationFrame(draw)})()})})();
+// головна сторінка гороскопу не підключає storriss-strip.js — підвантажуємо тут
+if(/^\/horoscope\/?$/.test(location.pathname)&&!document.querySelector('script[src*="storriss-strip"]')){var st=document.createElement('script');st.src='https://balabony.com/promo/storriss-strip.js';document.body.appendChild(st)}
