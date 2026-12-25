@@ -202,9 +202,13 @@ if(n&&n.className==='st-gap'){br.parentNode.removeChild(br);return}
 var g=document.createElement('span');g.className='st-gap';br.parentNode.replaceChild(g,br)})}
 // перелінковка внизу службових сторінок
 function pagelinks(){
-var path=location.pathname.replace(/\/$/,'');if(!/^\/pages\//.test(path)||document.querySelector('.st-pl'))return;
-var box=document.querySelector('.post-page__content');if(!box)return;
+var path=location.pathname.replace(/\/$/,'');var sec=/^\/horoscope/.test(path)?'h':/^\/calendar/.test(path)?'c':path==='/categories/doli'?'d':'';if((!sec&&!/^\/pages\//.test(path))||document.querySelector('.st-pl'))return;
+var box=document.querySelector('.post-page__content')||document.querySelector('.church-holidays__month')||document.querySelector('.section-calendar-2024')||document.querySelector('.page-horoscope__content'),own=false;if(!box){var ft=document.querySelector('footer');if(!sec||!ft)return;box=document.createElement('div');box.className='container';ft.parentNode.insertBefore(box,ft);own=true}
 var all=[['/','Нові життєві історії'],['/posts/goroskop-2027','Гороскоп на 2027 рік'],['/pages/konkursi','Конкурси історій'],['/pages/spovid','Напишіть свою сповідь'],['/pages/yake-sogodni-svyato','Яке сьогодні свято'],['/subscription','Передплата'],['/pages/konkurs-virshiv','Конкурс віршів'],['/pages/znaki-zodiaku','Знаки зодіаку'],['/pages/cerkovni-svyata','Церковні свята'],['/pages/skoromovki','Скоромовки'],['/calendar','Календар-планер 2027'],['/pages/pro-nas','Про нас'],['https://balabony.com','Балабони: читайте й слухайте']];
+var S={h:[['/horoscope/today','Гороскоп на сьогодні'],['/horoscope/tomorrow','Гороскоп на завтра'],['/horoscope/week','Гороскоп на тиждень'],['/posts/goroskop-2027','Гороскоп на 2027 рік'],['/pages/znaki-zodiaku','Знаки зодіаку'],['/dreams','Сонник'],['/calendar/sichen/2027','Календар свят 2027'],['/categories/doli','Історії кохання']],
+c:[['/calendar/download','Роздрукувати календар 2027'],['/pages/yake-sogodni-svyato','Яке сьогодні свято'],['/pages/cerkovni-svyata','Церковні свята 2027'],['/calendar/sichen/2027','Свята січня 2027'],['/horoscope/today','Гороскоп на сьогодні'],['/posts/goroskop-2027','Гороскоп на 2027 рік'],['https://balabony.com/kalendar','Купити календар-планер'],['/categories/doli','Історії кохання']],
+d:[['/categories/istoriyi','Життєві історії'],['/pages/konkursi','Конкурси історій'],['/horoscope','Гороскоп'],['/calendar/sichen/2027','Календар свят 2027'],['/subscription','Передплата'],['https://balabony.com','Балабони: читайте й слухайте']]};
+if(sec)all=S[sec];
 var n=0,i;for(i=0;i<path.length;i++)n+=path.charCodeAt(i);
 var list=all.filter(function(l){return l[0]!==path});list=list.slice(n%list.length).concat(list.slice(0,n%list.length));
 var d=document.createElement('nav');d.className='st-pl';d.style.cssText='clear:both;margin:30px 0 10px;padding-top:18px;border-top:2px solid #e3ddd3';
