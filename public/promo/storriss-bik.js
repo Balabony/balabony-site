@@ -27,3 +27,7 @@ document.body.appendChild(d);
 d.querySelector('.u').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
 d.querySelector('.d').onclick=function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})}}
 if(document.body)f();else document.addEventListener('DOMContentLoaded',f)})();
+;
+// календар для друку: короткий вступ під заголовком
+(function(){function f(){if(!/^\/calendar\/download\/?$/.test(location.pathname)||document.getElementById('st-ci'))return;var h=document.querySelector('h1.title_001');if(!h)return;var box=h.closest('.title-section,.page-title,section')||h.parentNode;var p=document.createElement('p');p.id='st-ci';p.className='container';p.textContent='Календар на 2027 рік: завантажте безкоштовно й роздрукуйте на весь рік або помісячно, формат А4 чи А3 (PDF).';p.style.cssText='margin:14px auto;font:600 16px/1.6 Montserrat,Arial,sans-serif;color:#222';box.parentNode.insertBefore(p,box.nextSibling)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
