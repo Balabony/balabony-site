@@ -425,3 +425,20 @@ var h1=document.querySelector('h1.title_001');var col=document.querySelector('.p
 col.parentNode.insertBefore(box(0),col);col.parentNode.insertBefore(box(3),col.nextSibling)}
 function go(){if(document.querySelector('.st-sp'))return;fetch('/categories/istoriyi').then(function(r){return r.text()}).then(function(t){if(!document.querySelector('.st-sp'))build(new DOMParser().parseFromString(t,'text/html'))})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+;
+// заголовки H1/H2 для пошуку (погоджено 25.12.2026)
+(function(){
+function f(){
+var p=location.pathname.replace(/\/$/,'');
+var M={sichen:'січні',lutuy:'лютому',berezen:'березні',kviten:'квітні',traven:'травні',cherven:'червні',lupen:'липні',serpen:'серпні',veresen:'вересні',jovten:'жовтні',lustopad:'листопаді',gruden:'грудні'};
+var mt=document.querySelector('h1.main-title');
+if(p==='/categories/istoriyi'&&mt){var cs=getComputedStyle(mt),x=document.createElement('h2');x.className=mt.className;x.innerHTML=mt.innerHTML;['fontFamily','fontSize','fontWeight','lineHeight','color','textAlign','marginTop','marginBottom'].forEach(function(k){x.style[k]=cs[k]});mt.parentNode.replaceChild(x,mt);return}
+var h1=document.querySelector('h1.title_001');if(!h1||document.querySelector('.st-h2'))return;
+if(p==='/pages/imeninniki'){h1.textContent='Іменинники та день ангела';var o=document.querySelector('h2.post-page__title');if(o){o.textContent='Іменинники й ангели-охоронці';o.classList.add('st-h2')}return}
+var m=p.match(/^\/calendar\/([a-z]+)\/(\d{4})$/);
+var t=p==='/pages/yake-sogodni-svyato'?'Свята, іменини та прикмети на сьогодні':p==='/calendar'?'Настінний і настільний календар зі святами':m&&M[m[1]]?'Церковні та державні свята в '+M[m[1]]+' '+m[2]:'';
+if(!t)return;
+var col=document.querySelector('.church-holidays__month')||document.querySelector('.post-page__content');if(!col)return;
+var h=document.createElement('h2');h.className='st-h2';h.textContent=t;h.style.cssText='clear:both;font-size:22px;line-height:1.4;color:#0c7a3a;text-align:center;margin:0 0 18px';
+col.parentNode.insertBefore(h,col.parentNode.querySelector(':scope>.st-sp')||col)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
