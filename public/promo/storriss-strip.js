@@ -342,3 +342,10 @@ if(Date.now()<Date.parse('2027-02-01T00:00:00+02:00')&&!/goroskop-2027$/.test(lo
 function all(){extras();run();setTimeout(tidy,0);setTimeout(tidy,1500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
 })();
+// кнопки «вгору» і «вниз»
+(function(){function f(){if(document.getElementById('st-ud'))return;var d=document.createElement('div');d.id='st-ud';
+d.innerHTML='<style>#st-ud{position:fixed;right:10px;bottom:84px;z-index:9000;display:flex;flex-direction:column;gap:8px}#st-ud button{width:42px;height:42px;border-radius:50%;border:2px solid #e2b04a;background:#123526;cursor:pointer;padding:0;opacity:.88;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #00000040}#st-ud i{display:block;width:10px;height:10px;border:solid #fff;border-width:3px 0 0 3px}#st-ud .u i{transform:rotate(45deg);margin-top:4px}#st-ud .d i{transform:rotate(225deg);margin-bottom:4px}@media print{#st-ud{display:none}}</style><button type="button" class="u" aria-label="Вгору"><i></i></button><button type="button" class="d" aria-label="Вниз"><i></i></button>';
+document.body.appendChild(d);
+d.querySelector('.u').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+d.querySelector('.d').onclick=function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})}}
+if(document.body)f();else document.addEventListener('DOMContentLoaded',f)})();
