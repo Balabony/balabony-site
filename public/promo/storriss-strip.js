@@ -253,7 +253,30 @@ document.head.appendChild(c);
 var last=null;[].forEach.call(b.querySelectorAll(':scope>h6:not(.st-e)'),function(h){var d=document.createElement('div');d.className='st-kk';b.insertBefore(d,h);var n=h;while(n&&(n===h||((n.tagName==='P'||n.tagName==='UL')&&!(n.textContent.trim()===n.textContent.trim().toUpperCase())))){var x=n.nextElementSibling;var ul=n.tagName==='UL';d.appendChild(n);if(ul)break;n=x}last=d});
 [].forEach.call(b.querySelectorAll(':scope>p:not(.st-e)'),function(p){var t=p.textContent.trim();if(t.length<60&&/[А-ЯІЇЄҐ]{3}/.test(t)&&t===t.toUpperCase())p.classList.add('st-kh')});
 if(last&&!b.querySelector('a[href*="balabony.com/konkursy"]')){var a=document.createElement('a');a.className='st-kb';a.href='https://balabony.com/konkursy';a.textContent='Конкурси на Балабонах →';last.parentNode.insertBefore(a,last.nextSibling)}}
-function extras(){if(!document.getElementById('st-fit')){var t=document.createElement('style');t.id='st-fit';t.textContent='div[style*="100vw - 32px"]{width:100%!important;max-width:870px!important;margin-left:auto!important;margin-right:auto!important;min-width:0}.banner-6__item{width:100%!important;max-width:300px!important;margin-left:auto!important;margin-right:auto!important}';document.head.appendChild(t)}konk();goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function dream(){
+if(!/^\/dream\//.test(location.pathname))return;
+var box=document.querySelector('.dreams-content .section-search');if(!box||box.getAttribute('data-st'))return;box.setAttribute('data-st',1);
+var c=document.createElement('style');c.id='st-dream';c.textContent=
+'.dreams-content .st-dp,.dreams-content .st-dp *{font-family:Montserrat,Arial,sans-serif!important;font-size:17px!important;line-height:1.75!important}'
++'.dreams-content .st-dp{margin:0 0 16px!important;padding:0!important;text-align:left!important;text-indent:0!important}'
++'.dreams-content .st-more{background:#f1f8f3;border:1px solid #cfe6d6;border-left:5px solid #10a64a;border-radius:12px;padding:14px 18px!important;margin:22px 0 0!important}'
++'.dreams-content .st-more b.st-lb{display:block;font-size:18px!important;color:#123526;margin-bottom:4px}'
++'.dreams-content .st-more a{font-weight:700;color:#0a7a37!important;text-decoration:underline}'
++'.dreams-content .st-story{background:#fdf6e3;border-color:#efdca8;border-left-color:#e2b04a}'
++'.dreams-content .st-w{font-weight:800;color:#c0182f}'
++'.title_001 .st-w{font-weight:inherit}'
++'.dreams-content .miller-dreams{margin-top:28px}'
++'.dreams-content .section-search h1,.dreams-content .section-search h2,.title_001{line-height:1.25!important;margin-bottom:18px!important;padding-bottom:10px;border-bottom:3px solid #e2b04a}';
+document.head.appendChild(c);
+var h=document.querySelector('.title_001')||box.querySelector('h1,h2');
+var m=h&&h.textContent.match(/сниться\s+(.+?)\s*[—–-]/);
+[].forEach.call(box.querySelectorAll(':scope>p'),function(x){var t=x.textContent.trim();if(!t){x.style.display='none';return}x.classList.add('st-dp');
+var k=t.match(/^(Читайте також|Також на Storriss)\s*:\s*/);
+if(k||/^Читайте справжні/.test(t)){x.classList.add('st-more');if(/^Читайте справжні/.test(t))x.classList.add('st-story');if(k){var f=x.firstChild;while(f&&f.nodeType!==3)f=f.firstChild;if(f&&f.nodeValue.indexOf(':')>-1){f.nodeValue=f.nodeValue.slice(f.nodeValue.indexOf(':')+1);var lb=document.createElement('b');lb.className='st-lb';lb.textContent=k[1];x.insertBefore(lb,x.firstChild)}}}});
+if(!m)return;var w=m[1].toLowerCase();var re=new RegExp('(^|[^а-яіїєґ\'’])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![а-яіїєґ\'’])','gi');
+function mark(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,a=[];while((n=tw.nextNode()))a.push(n);a.forEach(function(n){if(n.parentNode.closest('a,.st-lb,.st-more,form'))return;re.lastIndex=0;var v=n.nodeValue,r,last=0,fr=document.createDocumentFragment();while((r=re.exec(v))){var at=r.index+r[1].length;fr.appendChild(document.createTextNode(v.slice(last,at)));var sp=document.createElement('span');sp.className='st-w';sp.textContent=r[2];fr.appendChild(sp);last=at+r[2].length}if(last){fr.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(fr,n)}})}
+[].forEach.call(box.querySelectorAll(':scope>p'),mark);if(h)mark(h)}
+function extras(){dream();if(!document.getElementById('st-fit')){var t=document.createElement('style');t.id='st-fit';t.textContent='div[style*="100vw - 32px"]{width:100%!important;max-width:870px!important;margin-left:auto!important;margin-right:auto!important;min-width:0}.banner-6__item{width:100%!important;max-width:300px!important;margin-left:auto!important;margin-right:auto!important}';document.head.appendChild(t)}konk();goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
