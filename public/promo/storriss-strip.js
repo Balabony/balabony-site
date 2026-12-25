@@ -187,12 +187,19 @@ p.style.setProperty('display','none','important')}
 function typo(){
 if(!/^\/posts\//.test(location.pathname))return;
 if(!document.getElementById('st-css')){var c=document.createElement('style');c.id='st-css';
-c.textContent='.st-txt>p{margin:0 0 1.05em!important;line-height:1.75!important;font-size:17px}.st-txt>p.st-empty{display:none!important}.st-txt>h2,.st-txt>h3{margin:1.5em 0 .7em!important;line-height:1.3!important}.st-txt>ul,.st-txt>ol{margin:0 0 1.2em!important;line-height:1.75!important}.hz h2{margin:30px 0 14px!important;line-height:1.3!important}.hz p{margin:0 0 16px!important;line-height:1.65!important}.hz .hz-d{margin:18px 0 22px!important}.hz .hz-r{margin:22px 0 10px!important}@media(max-width:600px){.st-txt>p{font-size:16px;line-height:1.7!important}}';
+c.textContent='.st-txt{font-family:Montserrat,Arial,sans-serif!important;font-size:17px!important;line-height:1.75!important}.st-txt p{margin:0 0 1.05em!important;padding:0!important;text-indent:0!important;text-align:left!important;font-size:17px!important;line-height:1.75!important}.st-txt p,.st-txt p *{font-family:Montserrat,Arial,sans-serif!important}.st-txt p *{font-size:inherit!important;line-height:inherit!important}.st-txt p.st-empty{display:none!important}.st-txt p.st-sep{text-align:center!important;letter-spacing:.3em;margin:1.4em 0!important}.st-txt .st-gap{display:block;height:1.05em}.st-txt>h2,.st-txt>h3{margin:1.5em 0 .7em!important;line-height:1.3!important}.st-txt>ul,.st-txt>ol{margin:0 0 1.2em!important;line-height:1.75!important}.hz h2{margin:30px 0 14px!important;line-height:1.3!important}.hz p{margin:0 0 16px!important;line-height:1.65!important}.hz .hz-d{margin:18px 0 22px!important}.hz .hz-r{margin:22px 0 10px!important}@media(max-width:600px){.st-txt,.st-txt p{font-size:16.5px!important;line-height:1.7!important}}';
 document.head.appendChild(c)}
 var boxes=[];
 [].forEach.call(document.querySelectorAll('p'),function(p){var b=p.parentElement;if(boxes.indexOf(b)<0&&!b.closest('header,footer,nav,aside,.hz,.tg,.rl,.pw')&&[].filter.call(b.children,function(x){return x.tagName==='P'}).length>=4)boxes.push(b)});
-boxes.forEach(function(b){b.classList.add('st-txt');[].forEach.call(b.children,function(x){if(x.tagName==='P'&&!x.textContent.trim()&&!x.querySelector('img,iframe,video,audio'))x.classList.add('st-empty')})});
+[].forEach.call(document.querySelectorAll('.post-page__content .post-page__content'),function(b){if(boxes.indexOf(b)<0)boxes.push(b)});
+boxes.forEach(function(b){b.classList.add('st-txt');[].forEach.call(b.querySelectorAll('p'),function(x){var t=x.textContent.trim();if(!t){if(!x.querySelector('img,iframe,video,audio'))x.classList.add('st-empty')}else if(/^[*\u2022\u00b7]([\s\u00a0]*[*\u2022\u00b7])*$/.test(t))x.classList.add('st-sep');else gaps(x)})});
 }
+// рядки, розділені <br>, читаються як окремі абзаци (вірші з короткими рядками не чіпаємо)
+function gaps(p){
+var brs=p.querySelectorAll('br');if(!brs.length||p.textContent.length/(brs.length+1)<70)return;
+[].forEach.call(brs,function(br){var n=br.previousSibling;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.previousSibling;
+if(n&&n.className==='st-gap'){br.parentNode.removeChild(br);return}
+var g=document.createElement('span');g.className='st-gap';br.parentNode.replaceChild(g,br)})}
 function packs(){[].forEach.call(document.querySelectorAll(".plan-bonus__item,.subscr-main-bonuses__item"),function(e){if(e.textContent.indexOf("комерційн")>-1)e.remove()})}
 function menu(){[].forEach.call(document.querySelectorAll("a.prepay-btn"),function(a){if(a.textContent.trim().toLowerCase()==="задонатити"){a.textContent="Передплата";a.href="/subscription"}});
 [].forEach.call(document.querySelectorAll('a[href$="/donate"]'),function(a){if(!a.closest("header")&&a.textContent.trim()==="Задонатити")a.style.cssText="display:inline-block;background:#d93a2b;color:#fff;font-weight:700;padding:8px 22px;border-radius:30px;text-decoration:none"})}
