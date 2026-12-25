@@ -172,6 +172,16 @@ add('/categories/doli','Історії про кохання');
 after.parentNode.insertBefore(el,after.nextSibling);
 }
 // відбивки між абзацами та охайний текст
+// «Дякуємо за вашу передплату» — крупно й помітно, поза «розмитим» краєм уривка
+function thanks(){
+if(!/^\/posts\//.test(location.pathname)||document.querySelector('.st-thx'))return;
+var p=[].filter.call(document.querySelectorAll('.post-page__content p'),function(e){return /^\s*Дякуємо за вашу передплату/.test(e.textContent)}).pop();
+if(!p)return;
+var cut=p.closest('.post-page_hide');
+var d=document.createElement('div');d.className='st-thx';d.textContent=p.textContent.trim();
+d.style.cssText='margin:18px 0;padding:18px 20px;text-align:center;font:700 22px/1.45 Lora,Georgia,serif;color:#7a1631;background:#fff6dc;border:2px solid #f0a82c;border-radius:14px;clear:both';
+var at=cut||p;at.parentNode.insertBefore(d,at.nextSibling);
+p.style.setProperty('display','none','important')}
 function typo(){
 if(!/^\/posts\//.test(location.pathname))return;
 if(!document.getElementById('st-css')){var c=document.createElement('style');c.id='st-css';
@@ -181,7 +191,7 @@ var boxes=[];
 [].forEach.call(document.querySelectorAll('p'),function(p){var b=p.parentElement;if(boxes.indexOf(b)<0&&!b.closest('header,footer,nav,aside,.hz,.tg,.rl,.pw')&&[].filter.call(b.children,function(x){return x.tagName==='P'}).length>=4)boxes.push(b)});
 boxes.forEach(function(b){b.classList.add('st-txt');[].forEach.call(b.children,function(x){if(x.tagName==='P'&&!x.textContent.trim()&&!x.querySelector('img,iframe,video,audio'))x.classList.add('st-empty')})});
 }
-function extras(){if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500)}
+function extras(){if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
