@@ -89,10 +89,37 @@ out.forEach(function(x){var a=document.createElement('a');a.className='rl-c';a.h
 if(x.i){var im=document.createElement('img');im.src=x.i;im.alt=x.t;im.loading='lazy';a.appendChild(im)}
 a.appendChild(document.createTextNode(x.t));g.appendChild(a)});
 var m=el.querySelector('.rl-m');m.href=url;m.textContent='Усі історії рубрики «'+cat.textContent.trim().replace(/[«»]/g,'"')+'»';
-after.parentNode.insertBefore(el,after.nextSibling);
+var tg=document.querySelector('.tg')||after;tg.parentNode.insertBefore(el,tg.nextSibling);
 })}).catch(function(){});
 }
-function extras(){if(sviato())return;paywall();related();horoscope();setTimeout(horoscope,1500)}
+// теги з пошуковими словами під історією та без великого банера над нею
+function tags(){
+if(!/^\/posts\//.test(location.pathname))return;
+if(![].some.call(document.querySelectorAll('.breadcrumbs__list a[href*="/categories/"]'),function(a){return /istoriyi|seriali/.test(a.getAttribute('href'))}))return;
+var after=[].filter.call(document.querySelectorAll('p,div,span'),function(e){return !e.children.length&&/Якщо ви знайшли помилку/.test(e.textContent)})[0];
+if(!after)return;
+[].forEach.call(document.querySelectorAll('.stx,.sbx'),function(e){
+if(e.offsetWidth<420||!(e.compareDocumentPosition(after)&4))return;
+var t=e.textContent.trim(),x=e;
+while(x.parentElement&&!x.parentElement.contains(after)&&x.parentElement.textContent.trim()===t&&!x.parentElement.querySelector('h1,img'))x=x.parentElement;
+x.style.setProperty('display','none','important')});
+if(document.querySelector('.tg'))return;
+var el=document.createElement('div');el.className='tg';
+el.innerHTML='<style>.tg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;font-family:Montserrat,Arial,sans-serif;font-size:13px;clear:both}.tg b{text-transform:uppercase;font-weight:600}.tg a{padding:6px 12px;border:1px solid #12a150;border-radius:30px;color:#0d7a3a!important;text-decoration:none!important}.tg a:hover{background:#12a150;color:#fff!important}</style><b>Теги:</b>';
+var seen={};
+function add(u,t){var k=t.toLowerCase();if(seen[k])return;seen[k]=1;var a=document.createElement('a');a.href=u;a.textContent=t;el.appendChild(a)}
+var label=[].filter.call(document.querySelectorAll('span,div,p,b'),function(e){return !e.children.length&&/^\s*теги:?\s*$/i.test(e.textContent)&&!e.closest('.tg,header,nav')})[0];
+if(label){var row=label.parentElement,own=row.querySelectorAll('a[href*="/tags/"]');
+if(own.length&&!row.contains(after)){[].forEach.call(own,function(a){add(a.getAttribute('href'),a.textContent.trim())});row.style.display='none'}}
+add('/categories/gazeta-zhittyevi-istoriyi','Життєві історії');
+add('/categories/gazeta-zhittya-istoriyi','Історії з життя');
+add('/categories/gazeta-najkrashi-zhinochi-istoriyi','Жіночі історії');
+add('/categories/doli','Історії про кохання');
+add('/categories/zhittyevi-istoriyi-gazeta-zhittya','Сімейні історії');
+add('/categories/istoriyi','Що почитати');
+after.parentNode.insertBefore(el,after.nextSibling);
+}
+function extras(){if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
