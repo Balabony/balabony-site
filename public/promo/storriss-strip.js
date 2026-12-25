@@ -119,7 +119,17 @@ add('/categories/zhittyevi-istoriyi-gazeta-zhittya','Сімейні історі
 add('/categories/istoriyi','Що почитати');
 after.parentNode.insertBefore(el,after.nextSibling);
 }
-function extras(){if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500)}
+// відбивки між абзацами та охайний текст
+function typo(){
+if(!/^\/posts\//.test(location.pathname))return;
+if(!document.getElementById('st-css')){var c=document.createElement('style');c.id='st-css';
+c.textContent='.st-txt>p{margin:0 0 1.05em!important;line-height:1.75!important;font-size:17px}.st-txt>p.st-empty{display:none!important}.st-txt>h2,.st-txt>h3{margin:1.5em 0 .7em!important;line-height:1.3!important}.st-txt>ul,.st-txt>ol{margin:0 0 1.2em!important;line-height:1.75!important}.hz h2{margin:30px 0 14px!important;line-height:1.3!important}.hz p{margin:0 0 16px!important;line-height:1.65!important}.hz .hz-d{margin:18px 0 22px!important}.hz .hz-r{margin:22px 0 10px!important}@media(max-width:600px){.st-txt>p{font-size:16px;line-height:1.7!important}}';
+document.head.appendChild(c)}
+var boxes=[];
+[].forEach.call(document.querySelectorAll('p'),function(p){var b=p.parentElement;if(boxes.indexOf(b)<0&&!b.closest('header,footer,nav,aside,.hz,.tg,.rl,.pw')&&[].filter.call(b.children,function(x){return x.tagName==='P'}).length>=4)boxes.push(b)});
+boxes.forEach(function(b){b.classList.add('st-txt');[].forEach.call(b.children,function(x){if(x.tagName==='P'&&!x.textContent.trim()&&!x.querySelector('img,iframe,video,audio'))x.classList.add('st-empty')})});
+}
+function extras(){if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
