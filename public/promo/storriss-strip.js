@@ -407,9 +407,9 @@ if(mt){var x=document.createElement('h2');x.className=mt.className;x.innerHTML=m
 function konk(){
 if(location.pathname!=='/pages/konkursi')return;
 [].forEach.call(document.querySelectorAll('.post-page__content p'),function(p){if(/^\s*Надішліть твір на/.test(p.textContent))p.textContent='Зареєструйтеся на Балабонах і подайте твір у своєму кабінеті. Умови та договір там само.'})}
-// наприкінці історії без пари банерів; «Наступна історія» чекає, поки з’явиться «Читайте також»
+// наприкінці історії лише один банер; «Наступна історія» чекає, поки з’явиться «Читайте також»
 function end(){if(!/^\/posts\//.test(location.pathname)||/goroskop/.test(location.pathname))return;
-var c=document.createElement('style');c.textContent='.banner.banner-6{display:none!important}';document.head.appendChild(c);
+var c=document.createElement('style');c.textContent='.banner.banner-6:not(:has(.stx)){display:none!important}';document.head.appendChild(c);
 var k=0,i=setInterval(function(){next();if(++k>30||document.getElementById('st-nx'))clearInterval(i)},500)}
 function all(){reader();horo();konk();end()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all()})();
