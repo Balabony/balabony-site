@@ -1,6 +1,73 @@
 /* storriss.com: вузький святковий банер під меню, три варіанти по черзі */
 (function(){
+// теги «яке сьогодні свято» ведуть на сторінку сьогоднішнього дня, а не на список старих дописів
+function sviato(){
+var T='/pages/yake-sogodni-svyato';
+if(/^\/tags\/iake-syogodni-sviato/.test(location.pathname)){location.replace(T);return true}
+[].forEach.call(document.querySelectorAll('a[href*="/tags/iake-syogodni-sviato"]'),function(a){a.setAttribute('href',T)});
+return false
+}
+// банер передплати під закритою частиною історії
+function paywall(){
+var links=[].slice.call(document.querySelectorAll('a,button'));
+function byText(re){return links.filter(function(a){return re.test(a.textContent)})[0]}
+var sub=byText(/^\s*Передплатіть онлайн\s*$/i),auth=byText(/^\s*Авторизуйтесь\s*$/i);
+if(!sub||!auth)return;
+var box=sub.parentElement;
+while(box&&box!==document.body&&!(box.contains(auth)&&/Ви вже є передплатником/i.test(box.textContent)))box=box.parentElement;
+if(!box||box===document.body||box.querySelector('h1,article p'))return;
+var ny=Date.now()>=Date.parse('2027-01-01T00:00:00+02:00');
+var lights='',snow='',c=['#ff5d5d','#ffd23f','#4fd1ff','#6ee07a','#ff8ad4'],i;
+for(i=0;i<26;i++)lights+='<i style="left:'+(i*4+1)+'%;top:'+[2,7,11,7][i%4]+'px;--c:'+c[i%5]+';animation-delay:-'+(i%3)*0.5+'s"></i>';
+for(i=0;i<22;i++)snow+='<b style="left:'+((i*37)%100)+'%;width:'+(2+i%3*2)+'px;height:'+(2+i%3*2)+'px;animation-duration:'+(4+i%5)+'s;animation-delay:-'+(i%7)+'s"></b>';
+var el=document.createElement('div');el.className='pw';
+el.innerHTML="<style>.pw{position:relative;overflow:hidden;margin:18px 0;padding:34px 28px 24px;border-radius:18px;background:radial-gradient(circle at 85% 20%,#b8324f 0,#7a1733 45%,#3d0a1c 100%);box-shadow:inset 0 2px 3px #fff4,0 6px 0 #2a0713,0 14px 26px #0004;border:1.5px solid #f4c553;color:#fff;font-family:Montserrat,Arial,sans-serif;text-align:center;clear:both}.pw>*{position:relative}.pw .pw-l,.pw .pw-s{position:absolute;inset:0;pointer-events:none}.pw-l i{position:absolute;width:7px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 2px var(--c);animation:pw-bl 1.5s ease-in-out infinite}.pw-s b{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.7;animation:pw-f linear infinite}.pw-h{display:block;font:700 27px/1.2 Lora,Georgia,serif;color:#ffe9a8;text-shadow:0 2px 0 #7a520b,0 4px 10px #0008}.pw-d{display:block;font-size:15px;line-height:1.45;margin:10px auto 0;max-width:520px}.pw-p{display:inline-block;margin:14px 0 0;padding:6px 18px;border-radius:30px;background:#ffffff1f;font-weight:700;font-size:16px}.pw-a{display:block;margin-top:18px}.pw .pw-btn{display:inline-block!important;width:auto!important;margin:0!important;background:linear-gradient(#ffe59a,#f0a92c)!important;color:#3a1d05!important;border:0!important;border-radius:40px!important;padding:14px 34px!important;height:auto!important;line-height:1.2!important;font:700 15px Montserrat,Arial,sans-serif!important;text-transform:uppercase;text-decoration:none!important;box-shadow:0 4px 0 #9a6412!important}.pw-in{display:block;margin-top:16px;font-size:13px}.pw .pw-auth{color:#ffe9a8!important;font-weight:700;text-decoration:underline!important;display:inline!important;margin:0!important}.pw-n{display:block;font-size:10.5px;opacity:.75;margin-top:10px}@keyframes pw-bl{50%{opacity:.35}}@keyframes pw-f{to{transform:translateY(340px)}}@media(max-width:600px){.pw{padding:32px 14px 20px}.pw-h{font-size:21px}.pw-d{font-size:13.5px}.pw-p{font-size:14px}}@media(prefers-reduced-motion:reduce){.pw *{animation:none!important}}</style>"
++'<span class="pw-l">'+lights+'</span><span class="pw-s">'+snow+'</span>'
++'<span class="pw-h">Дочитайте цю історію до кінця</span><span class="pw-d">Ексклюзивні історії українських авторів: нові щотижня, до 30 на місяць.</span>'
++'<span class="pw-p">'+(ny?'Від 39 грн на місяць':'Зараз від 20 грн на місяць, з 1 січня від 39 грн')+'</span>'
++'<span class="pw-a"></span><span class="pw-in">Ви вже є передплатником? </span><span class="pw-n">Кошти йдуть на підтримку платформи і незалежних журналістів.</span>';
+box.parentNode.insertBefore(el,box);
+sub.classList.add('pw-btn');auth.classList.add('pw-auth');
+el.querySelector('.pw-a').appendChild(sub);el.querySelector('.pw-in').appendChild(auth);
+box.style.display='none';
+}
+// «Читайте також»: шість інших історій з тієї самої рубрики
+function related(){
+if(!/^\/posts\//.test(location.pathname)||document.querySelector('.rl'))return;
+var cats=[].filter.call(document.querySelectorAll('.breadcrumbs__list a[href*="/categories/"]'),function(a){return /istoriyi|seriali/.test(a.getAttribute('href'))});
+if(!cats.length)return;
+var cat=cats[cats.length-1],url=cat.pathname;
+var after=[].filter.call(document.querySelectorAll('p,div,span'),function(e){return !e.children.length&&/Якщо ви знайшли помилку/.test(e.textContent)})[0];
+if(!after)return;
+var seed=0,i;for(i=0;i<location.pathname.length;i++)seed=(seed*31+location.pathname.charCodeAt(i))>>>0;
+function load(u){return fetch(u,{credentials:'omit'}).then(function(r){return r.ok?r.text():''}).then(function(h){return new DOMParser().parseFromString(h,'text/html')})}
+function cards(d){return [].map.call(d.querySelectorAll('.post_2'),function(c){
+var as=[].slice.call(c.querySelectorAll('a[href*="/posts/"]'));if(!as.length)return null;
+var img=c.querySelector('img'),h=c.querySelector('h2,h3,h4,[class*="title"]');
+var t=h?h.textContent:as.map(function(a){return a.textContent}).sort(function(a,b){return b.length-a.length})[0];
+t=(t||(img&&img.alt)||'').replace(/\s+/g,' ').trim();
+return t?{u:as[0].pathname,t:t,i:img?(img.getAttribute('data-src')||img.getAttribute('src')):''}:null}).filter(Boolean)}
+load(url).then(function(first){
+var last=1;[].forEach.call(first.querySelectorAll('.pagination a'),function(a){var n=parseInt(a.textContent,10);if(n>last)last=n});
+var n=1+seed%last;
+return (n===1?Promise.resolve(first):load(url+'?page='+n)).then(function(d){
+var list=cards(d).concat(n===1?[]:cards(first)).filter(function(x){return x.u!==location.pathname});
+var out=[],seen={},k;
+for(k=0;k<list.length&&out.length<6;k++){var x=list[(k+seed%7)%list.length];if(!seen[x.u]){seen[x.u]=1;out.push(x)}}
+if(!out.length)return;
+var el=document.createElement('nav');el.className='rl';
+el.innerHTML="<style>.rl{margin:28px 0;font-family:Montserrat,Arial,sans-serif;clear:both}.rl-h{font:700 22px Lora,Georgia,serif;margin:0 0 14px;border-top:3px solid #12a150;padding-top:12px}.rl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rl-c{display:block;color:#1d1d1d!important;text-decoration:none!important;font-size:14px;font-weight:600;line-height:1.35}.rl-c img{display:block;width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px;background:#eee}.rl-c:hover{color:#12a150!important}.rl-m{display:inline-block;margin-top:14px;color:#12a150!important;font-weight:700}@media(max-width:600px){.rl-g{grid-template-columns:repeat(2,1fr);gap:12px}.rl-c{font-size:12.5px}.rl-c img{height:100px}}</style><div class=\"rl-h\">Читайте також</div><div class=\"rl-g\"></div><a class=\"rl-m\"></a>";
+var g=el.querySelector('.rl-g');
+out.forEach(function(x){var a=document.createElement('a');a.className='rl-c';a.href=x.u;
+if(x.i){var im=document.createElement('img');im.src=x.i;im.alt=x.t;im.loading='lazy';a.appendChild(im)}
+a.appendChild(document.createTextNode(x.t));g.appendChild(a)});
+var m=el.querySelector('.rl-m');m.href=url;m.textContent='Усі історії рубрики «'+cat.textContent.trim().replace(/[«»]/g,'"')+'»';
+after.parentNode.insertBefore(el,after.nextSibling);
+})}).catch(function(){});
+}
+function extras(){if(sviato())return;paywall();related()}
 function run(){
+
 if(document.querySelector('.kv')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
 var h=document.querySelector('header');if(!h)return;
 // тонка святкова 3D-стрічка над хедером: анонс гороскопу, до кінця січня 2027
@@ -8,5 +75,6 @@ if(Date.now()<Date.parse('2027-02-01T00:00:00+02:00')&&!/goroskop-2027$/.test(lo
 h.insertAdjacentHTML('afterend',"<style>.kv{position:relative;width:calc(100% - 24px);max-width:870px;height:78px;margin:12px auto;font-family:Montserrat,Arial,sans-serif;text-align:left}\n.kv-s{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;gap:14px;padding:8px 16px 0;box-sizing:border-box;border-radius:14px;color:#fff!important;text-decoration:none!important;box-shadow:0 6px 14px #0003;opacity:0;visibility:hidden;animation:kv-c 18s infinite}\n.kv-s:nth-child(2){animation-delay:6s}.kv-s:nth-child(3){animation-delay:12s}\n.kv:hover .kv-s,.kv:focus-within .kv-s{animation-play-state:paused}\n.kv-s::after{content:'';position:absolute;left:0;right:0;top:3px;height:8px;background-image:radial-gradient(circle at 8px 4px,#ff5d5d 3px,transparent 4px),radial-gradient(circle at 36px 4px,#ffd23f 3px,transparent 4px),radial-gradient(circle at 64px 4px,#4fd1ff 3px,transparent 4px),radial-gradient(circle at 92px 4px,#6ee07a 3px,transparent 4px);background-size:112px 8px;animation:kv-bl 1.6s ease-in-out infinite alternate}\n.kv-s::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 20px,#fff,transparent),radial-gradient(1px 1px at 90px 50px,#fff9,transparent),radial-gradient(1.5px 1.5px at 150px 10px,#fff8,transparent);background-size:170px 78px;animation:kv-sn 7s linear infinite;pointer-events:none}\n.kv-art{flex:none;width:64px;height:48px;position:relative}\n.kv-t{flex:1;min-width:0;position:relative}\n.kv-h{display:block;font:700 17px/1.2 Lora,Georgia,serif}\n.kv-d{display:block;font-size:11.5px;line-height:1.3;margin-top:2px}\n.kv-n{display:block;font-size:8.5px;line-height:1.2;opacity:.75;margin-top:2px}\n.kv-b{position:relative;flex:none;background:linear-gradient(#ffe59a,#f0a92c);color:#3a1d05;font-weight:700;font-size:11px;text-transform:uppercase;padding:9px 15px;border-radius:30px;box-shadow:0 3px 0 #9a6412;white-space:nowrap}\n@keyframes kv-c{0%{opacity:0;visibility:hidden}3%,32%{opacity:1;visibility:visible}35%,100%{opacity:0;visibility:hidden}}\n@keyframes kv-sn{to{background-position:0 78px}}\n@keyframes kv-bl{from{opacity:.4}to{opacity:1}}\n@media(max-width:600px){.kv{height:92px}.kv-s{gap:8px;padding:8px 10px 0}.kv-art{width:36px;height:27px}.kv-h{font-size:13.5px}.kv-d{font-size:10px}.kv-n{font-size:7.5px}.kv-b{font-size:9.5px;padding:7px 9px}}\n@media(prefers-reduced-motion:reduce){.kv-s,.kv-s::before,.kv-s::after{animation:none}.kv-s:first-child{opacity:1;visibility:visible}}</style><div class=\"kv\"><a class=\"kv-s\" href=\"/subscription\" style=\"background-color:#6d1830\"><svg class=\"kv-art\" width=\"80\" height=\"60\" viewBox=\"0 0 80 60\"><path d=\"M34 4l14 20h-7l13 18h-9l11 12H12l11-12h-9l13-18h-7z\" fill=\"#2a9a58\"/><path d=\"M34 0l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z\" fill=\"#ffd23f\"/><circle cx=\"30\" cy=\"30\" r=\"2.6\" fill=\"#ff5d5d\"/><circle cx=\"42\" cy=\"44\" r=\"2.6\" fill=\"#4fd1ff\"/><circle cx=\"25\" cy=\"48\" r=\"2.6\" fill=\"#ffd23f\"/><rect x=\"56\" y=\"38\" width=\"20\" height=\"17\" rx=\"2\" fill=\"#d8393f\"/><path d=\"M66 38v17M56 45h20\" stroke=\"#ffd23f\" stroke-width=\"3\"/></svg><span class=\"kv-t\"><span class=\"kv-h\">Історії, які зігрівають</span><span class=\"kv-d\"><span class=\"kv-price\">Ексклюзивні історії українських авторів. З 1 січня від 39 грн на місяць.</span></span><span class=\"kv-n\">Кошти йдуть на підтримку платформи і незалежних журналістів.</span></span><span class=\"kv-b\">Передплатити</span></a><a class=\"kv-s\" href=\"https://balabony.com/stories?utm_source=storriss&utm_medium=strip&utm_campaign=sviato-stories\" style=\"background-color:#152559\"><svg class=\"kv-art\" width=\"80\" height=\"60\" viewBox=\"0 0 80 60\"><path d=\"M40 16C30 8 16 9 6 12v40c10-3 24-3 34 5 10-8 24-8 34-5V12c-10-3-24-4-34 4z\" fill=\"#b3232f\"/><path d=\"M40 18c-9-7-21-7-30-5v34c9-2 21-1 30 6z\" fill=\"#fff6e0\"/><path d=\"M40 18c9-7 21-7 30-5v34c-9-2-21-1-30 6z\" fill=\"#f7e8c6\"/><path d=\"M16 22q9-2 18 2M16 30q9-2 18 2M16 38q9-2 18 2M46 24q9-4 18-2M46 32q9-4 18-2\" stroke=\"#b9a37a\" fill=\"none\" stroke-width=\"1.5\"/></svg><span class=\"kv-t\"><span class=\"kv-h\">Дві нові історії щодня</span><span class=\"kv-d\">Читайте й слухайте на Балабонах безкоштовно.</span></span><span class=\"kv-b\">Читати</span></a><a class=\"kv-s\" href=\"https://balabony.com/kalendar?utm_source=storriss&utm_medium=strip&utm_campaign=sviato-kalendar\" style=\"background-color:#3d2775\"><svg class=\"kv-art\" width=\"80\" height=\"60\" viewBox=\"0 0 80 60\"><rect x=\"16\" y=\"8\" width=\"48\" height=\"48\" rx=\"5\" fill=\"#fffaf0\"/><path d=\"M16 13q0-5 5-5h38q5 0 5 5v10H16z\" fill=\"#c9352b\"/><text x=\"40\" y=\"20\" font-family=\"Georgia\" font-weight=\"700\" font-size=\"10\" fill=\"#fff\" text-anchor=\"middle\">2027</text><rect x=\"21\" y=\"28\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"29\" y=\"28\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"37\" y=\"28\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"45\" y=\"28\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"53\" y=\"28\" width=\"5\" height=\"5\" fill=\"#c9352b\"/><rect x=\"21\" y=\"36\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"29\" y=\"36\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"37\" y=\"36\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"45\" y=\"36\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"53\" y=\"36\" width=\"5\" height=\"5\" fill=\"#c9352b\"/><rect x=\"21\" y=\"44\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"29\" y=\"44\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"37\" y=\"44\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"45\" y=\"44\" width=\"5\" height=\"5\" fill=\"#cfd6cf\"/><rect x=\"53\" y=\"44\" width=\"5\" height=\"5\" fill=\"#c9352b\"/></svg><span class=\"kv-t\"><span class=\"kv-h\">Календар-планувальник 2027</span><span class=\"kv-d\">Для передплатників Storriss 350 грн, для читачів сайту 400 грн.</span></span><span class=\"kv-b\">Замовити</span></a></div>");
 if(Date.now()>=Date.parse('2027-01-01T00:00:00+02:00'))[].forEach.call(document.querySelectorAll('.kv-price'),function(e){e.textContent=e.textContent.replace('З 1 січня від','Від')});
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+function all(){extras();run()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
 })();
