@@ -391,11 +391,11 @@ function set(n){sz=Math.max(15,Math.min(27,n));st.textContent=sz===17?'':'.post-
 set(sz);[].forEach.call(w.querySelectorAll('button'),function(x){x.onclick=function(){set(sz+ +x.getAttribute('data-d'))}})}
 function next(){
 if(!/^\/posts\//.test(location.pathname)||/goroskop/.test(location.pathname)||document.getElementById('st-nx'))return;
-var a=[].filter.call(document.querySelectorAll('nav.rl a[href*="/posts/"]'),function(x){return x.pathname!==location.pathname&&!/goroskop/.test(x.pathname)&&x.textContent.trim().length>10})[0];if(!a)return;
+var a=[].filter.call(document.querySelectorAll('nav.rl a[href*="/posts/"]'),function(x){return x.pathname!==location.pathname&&!/goroskop/.test(x.pathname)&&x.textContent.trim().length>2})[0];if(!a)return;
 var at=document.querySelector('nav.rl');var n=document.createElement('a');n.id='st-nx';n.href=a.getAttribute('href');
-n.style.cssText='display:block;margin:22px 0;padding:16px 20px;border-radius:14px;background:#123526;color:#fff;text-align:center;text-decoration:none;font-family:Montserrat,Arial,sans-serif;border:2px solid #e2b04a;clear:both';
-var h=document.createElement('b');h.textContent='Наступна історія →';h.style.cssText='display:block;font-size:18px;color:#ffe9a8;margin-bottom:6px';
-var t=document.createElement('span');var q=a.querySelector('span,b,strong,p,div');t.textContent=((q&&q.textContent.trim().length>10?q:a).textContent).replace(/\s+/g,' ').trim().slice(0,90);t.style.cssText='display:block;font-size:15px;line-height:1.4';
+n.style.cssText='display:block;margin:16px 0;padding:12px 18px;border-radius:30px;background:#123526;color:#fff;text-align:center;text-decoration:none;font:15px/1.4 Montserrat,Arial,sans-serif;border:1px solid #e2b04a;clear:both';
+var h=document.createElement('span');h.textContent='Наступна історія: ';h.style.cssText='color:#ffe9a8;font-weight:400';
+var t=document.createElement('b');var q=a.querySelector('span,b,strong,p,div');t.textContent=((q&&q.textContent.trim()?q:a).textContent).replace(/\s+/g,' ').trim().slice(0,90)+' →';
 n.appendChild(h);n.appendChild(t);at.parentNode.insertBefore(n,at)}
 function horo(){
 var m=location.pathname.match(/^\/horoscope\/(today|tomorrow|week)\/?$/);if(!m)return;
@@ -407,7 +407,11 @@ if(mt){var x=document.createElement('h2');x.className=mt.className;x.innerHTML=m
 function konk(){
 if(location.pathname!=='/pages/konkursi')return;
 [].forEach.call(document.querySelectorAll('.post-page__content p'),function(p){if(/^\s*Надішліть твір на/.test(p.textContent))p.textContent='Зареєструйтеся на Балабонах і подайте твір у своєму кабінеті. Умови та договір там само.'})}
-function all(){reader();horo();konk();setTimeout(next,800);setTimeout(next,2500)}
+// наприкінці історії без пари банерів; «Наступна історія» чекає, поки з’явиться «Читайте також»
+function end(){if(!/^\/posts\//.test(location.pathname)||/goroskop/.test(location.pathname))return;
+var c=document.createElement('style');c.textContent='.banner.banner-6{display:none!important}';document.head.appendChild(c);
+var k=0,i=setInterval(function(){next();if(++k>30||document.getElementById('st-nx'))clearInterval(i)},500)}
+function all(){reader();horo();konk();end()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all()})();
 ;
 // блок історій на сторінках свят, іменин і календаря (туди йде реклама)
