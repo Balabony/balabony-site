@@ -447,3 +447,24 @@ var col=document.querySelector('.church-holidays__month')||document.querySelecto
 var h=document.createElement('h2');h.className='st-h2';h.textContent=t;h.style.cssText='clear:both;font-size:22px;line-height:1.4;color:#0c7a3a;text-align:center;margin:0 0 18px';
 col.parentNode.insertBefore(h,col.parentNode.querySelector(':scope>.st-sp')||col)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
+;
+// події для конверсій GA4 → Google Ads (погоджено 25.12.2026); кожна — раз за візит
+(function(){
+var sent={};
+function ev(n){var k='st-ev-'+n;if(sent[n])return;try{if(sessionStorage.getItem(k))return}catch(e){}
+if(typeof window.gtag!=='function')return;sent[n]=1;try{sessionStorage.setItem(k,'1')}catch(e){}
+window.gtag('event',n,{page_path:location.pathname,transport_type:'beacon'})}
+var isPost=/^\/posts\//.test(location.pathname);
+function click(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}
+var own=/(^|\.)storriss\.com$/.test(u.hostname),p=u.pathname;
+if(own&&/^\/posts\//.test(p)&&!/goroskop/.test(p)&&p!==location.pathname)ev('klik_na_istoriiu');
+else if(/^\/subscription/.test(p)||/peredplat|ukrposhta/i.test(u.hostname+p))ev('klik_peredplata');
+else if(/^\/calendar\/download/.test(p)||/kalendar|calendar/i.test(u.hostname.indexOf('balabony')>-1?p+u.search:''))ev('klik_kalendar')}
+document.addEventListener('click',click,true);
+document.addEventListener('auxclick',click,true);
+if(/^\/calendar\/download/.test(location.pathname))document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a[download],a[href$=".pdf"],button,.calendar-format-choice a');if(b&&!b.closest('header,footer,#st-ud'))ev('klik_kalendar')},true);
+if(isPost&&!/goroskop/.test(location.pathname)){var t=0,half=false;
+function chk(){var b=document.querySelector('.post-page__content');if(!b)return;var r=b.getBoundingClientRect();if(r.height&&(innerHeight-r.top)/r.height>=0.5)half=true}
+var id=setInterval(function(){if(document.hidden)return;t++;chk();if(t>=30&&half){clearInterval(id);ev('chytannia_istorii')}},1000);
+addEventListener('scroll',chk,{passive:true})}
+})();
