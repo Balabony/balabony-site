@@ -120,10 +120,9 @@ if(!cats.length)return;
 var cat=cats[cats.length-1],url=cat.pathname;
 var after=[].filter.call(document.querySelectorAll('p,div,span'),function(e){return !e.children.length&&/Якщо ви знайшли помилку/.test(e.textContent)})[0];
 if(!after)return;
-// кожні 20 хвилин інший набір
-var key=location.pathname+'|'+Math.floor(Date.now()/12e5),seed=2166136261,i;
-for(i=0;i<key.length;i++)seed=Math.imul(seed^key.charCodeAt(i),16777619)>>>0;
-seed=(seed^(seed>>>15))>>>0;
+// кожні 20 хвилин наступна сторінка рубрики по порядку, без повторів
+var i,shift=0;for(i=0;i<location.pathname.length;i++)shift=(shift*31+location.pathname.charCodeAt(i))>>>0;
+var turn=Math.floor(Date.now()/12e5)+shift;
 function load(u){return fetch(u,{credentials:'omit'}).then(function(r){return r.ok?r.text():''}).then(function(h){return new DOMParser().parseFromString(h,'text/html')})}
 function cards(d){return [].map.call(d.querySelectorAll('.post_2'),function(c){
 var as=[].slice.call(c.querySelectorAll('a[href*="/posts/"]'));if(!as.length)return null;
@@ -133,11 +132,11 @@ t=(t||(img&&img.alt)||'').replace(/\s+/g,' ').trim();
 return t?{u:as[0].pathname,t:t,i:img?(img.getAttribute('data-src')||img.getAttribute('src')):''}:null}).filter(Boolean)}
 load(url).then(function(first){
 var last=1;[].forEach.call(first.querySelectorAll('.pagination a'),function(a){var n=parseInt(a.textContent,10);if(n>last)last=n});
-var n=1+seed%last;
+var n=1+turn%last;
 return (n===1?Promise.resolve(first):load(url+'?page='+n)).then(function(d){
 var list=cards(d).concat(n===1?[]:cards(first)).filter(function(x){return x.u!==location.pathname});
 var out=[],seen={},k;
-for(k=0;k<list.length&&out.length<6;k++){var x=list[(k+seed%7)%list.length];if(!seen[x.u]){seen[x.u]=1;out.push(x)}}
+for(k=0;k<list.length&&out.length<6;k++){var x=list[k];if(!seen[x.u]){seen[x.u]=1;out.push(x)}}
 if(!out.length)return;
 var el=document.createElement('nav');el.className='rl';
 el.innerHTML="<style>.rl{margin:28px 0;font-family:Montserrat,Arial,sans-serif;clear:both}.rl-h{font:700 22px Lora,Georgia,serif;margin:0 0 14px;border-top:3px solid #12a150;padding-top:12px}.rl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rl-c{display:block;color:#1d1d1d!important;text-decoration:none!important;font-size:14px;font-weight:600;line-height:1.35}.rl-c img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:8px;background:#eee}.rl-c:hover{color:#12a150!important}.rl-m{display:inline-block;margin-top:14px;color:#12a150!important;font-weight:700}@media(max-width:600px){.rl-g{grid-template-columns:repeat(2,1fr);gap:12px}.rl-c{font-size:12.5px}}</style><div class=\"rl-h\">Читайте також</div><div class=\"rl-g\"></div><a class=\"rl-m\"></a>";
