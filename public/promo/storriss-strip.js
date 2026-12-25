@@ -279,6 +279,14 @@ document.head.appendChild(c)}
 [].forEach.call(B,function(b){[].forEach.call(b.querySelectorAll('p'),function(p){var t=p.textContent.replace(/\u00a0/g,' ').trim();if(!t){if(!p.querySelector('img,iframe'))p.classList.add('st-ke');return}
 var s=p.querySelector('strong,b');if(s&&s.textContent.replace(/\u00a0/g,' ').trim()===t&&t.length<160)p.classList.add(/^(Яке свято|Календар)/.test(t)?'st-kt':'st-kh')})});
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))if(/ рік читайте на/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/(\d{1,2} [а-яіїє]+) рік читайте на/,'$1 читайте на')}
+// «Про нас»: QR-код передплати поруч із кожною газетою
+function pronas(){if(!/^\/pages\/pro-nas/.test(location.pathname))return;
+var G={'08270':['zhyttia',90189],'06694':['zhyttievi',89775],'49690':['zhyttia-istorii',89588],'99715':['smachno',92381]};
+[].forEach.call(document.querySelectorAll('li,p'),function(e){var m=e.textContent.match(/індекс\s*(08270|06694|49690|99715)/);if(!m||e.querySelector('li,p,.st-qr')||(e.textContent.match(/індекс/g)||[]).length!==1)return;var g=G[m[1]];
+var t=document.createElement('span');t.style.cssText='flex:1;min-width:0';while(e.firstChild)t.appendChild(e.firstChild);e.appendChild(t);
+var a=document.createElement('a');a.className='st-qr';a.target='_blank';a.rel='noopener';a.href='https://peredplata.ukrposhta.ua/index.php?route=product/product&product_id='+g[1];a.style.cssText='flex:none;width:92px';
+var q=document.createElement('img');q.src='https://balabony.com/promo/qr/'+g[0]+'.png';q.alt='QR-код передплати, індекс '+m[1];q.style.cssText='display:block;width:92px;height:92px';a.appendChild(q);e.appendChild(a);
+e.style.setProperty('display','flex','important');e.style.alignItems='center';e.style.gap='12px'})}
 function dream(){
 if(!/^\/dream\//.test(location.pathname))return;
 var box=document.querySelector('.dreams-content .section-search');if(!box||box.getAttribute('data-st'))return;box.setAttribute('data-st',1);
@@ -302,7 +310,7 @@ if(k||/^Читайте справжні/.test(t)){x.classList.add('st-more');if(
 if(!m)return;var w=m[1].toLowerCase();var re=new RegExp('(^|[^а-яіїєґ\'’])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![а-яіїєґ\'’])','gi');
 function mark(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,a=[];while((n=tw.nextNode()))a.push(n);a.forEach(function(n){if(n.parentNode.closest('a,.st-lb,.st-more,form'))return;re.lastIndex=0;var v=n.nodeValue,r,last=0,fr=document.createDocumentFragment();while((r=re.exec(v))){var at=r.index+r[1].length;fr.appendChild(document.createTextNode(v.slice(last,at)));var sp=document.createElement('span');sp.className='st-w';sp.textContent=r[2];fr.appendChild(sp);last=at+r[2].length}if(last){fr.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(fr,n)}})}
 [].forEach.call(box.querySelectorAll(':scope>p'),mark);if(h)mark(h)}
-function extras(){dream();gazqr();kal();if(!document.getElementById('st-fit')){var t=document.createElement('style');t.id='st-fit';t.textContent='div[style*="100vw - 32px"]{width:100%!important;max-width:870px!important;margin-left:auto!important;margin-right:auto!important;min-width:0}.banner-6__item{width:100%!important;max-width:300px!important;margin-left:auto!important;margin-right:auto!important}';document.head.appendChild(t)}konk();goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
+function extras(){dream();gazqr();kal();pronas();if(!document.getElementById('st-fit')){var t=document.createElement('style');t.id='st-fit';t.textContent='div[style*="100vw - 32px"]{width:100%!important;max-width:870px!important;margin-left:auto!important;margin-right:auto!important;min-width:0}.banner-6__item{width:100%!important;max-width:300px!important;margin-left:auto!important;margin-right:auto!important}';document.head.appendChild(t)}konk();goro();photos();addEventListener('load',photos);setTimeout(photos,2500);footstyle();foot();menu();packs();pagelinks();if(sviato())return;paywall();related();tags();setTimeout(tags,1500);setTimeout(tags,4000);horoscope();setTimeout(horoscope,1500);typo();setTimeout(typo,1500);thanks();setTimeout(thanks,1500)}
 function run(){
 
 if(document.querySelector('.gk')||/^\/(subscription|cabinet|login|register)/.test(location.pathname))return;
