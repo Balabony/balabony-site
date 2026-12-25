@@ -351,3 +351,23 @@ d.querySelector('.d').onclick=function(){window.scrollTo({top:document.documentE
 if(document.body)f();else document.addEventListener('DOMContentLoaded',f)})();
 // емблеми знаків зодіаку по центру картки
 (function(){var s=document.createElement('style');s.textContent='img[src*="horoskop-2027-"]{object-position:50% 50%!important}';document.head.appendChild(s)})();
+;
+// банери «Аудіоісторії» та «Казки на ніч»: другий дизайн, змінюються кожні 5 секунд
+(function(){function f(){var items=document.querySelectorAll('.banner-6__item');if(!items.length)return;
+if(!document.getElementById('st-b6')){var s=document.createElement('style');s.id='st-b6';s.textContent=
+'.st-b6{display:grid!important}.st-b6>a{grid-area:1/1;display:block;transition:opacity .6s,visibility .6s}.st-b6>a.st-off{opacity:0;visibility:hidden}'+
+'.st-v{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;padding:18px 20px;border-radius:16px;overflow:hidden;position:relative;text-decoration:none!important;min-height:100%;font-family:Montserrat,Arial,sans-serif;text-align:left}'+
+'.st-v b,.st-v span,.st-v em{position:relative;z-index:1;font-style:normal;display:block}.st-v b{font-size:21px;line-height:1.2;margin:0 0 6px;text-transform:uppercase}.st-v span{font-size:13px;line-height:1.35;max-width:190px}.st-v em{margin-top:12px;font-weight:700;font-size:13px;padding:9px 20px;border-radius:30px;text-transform:uppercase}'+
+'.st-au{background:linear-gradient(135deg,#0b1730,#1d3a66);color:#fff}.st-au b{color:#ffd57a}.st-au em{background:#f0a028;color:#1c0f00}'+
+'.st-eq{position:absolute;right:14px;bottom:14px;height:70px;display:flex;align-items:flex-end;gap:5px}.st-eq i{width:6px;border-radius:6px;background:#f0a028;opacity:.75;animation:steq 1.1s ease-in-out infinite alternate}@keyframes steq{from{height:12px}to{height:70px}}'+
+'.st-kz{background:radial-gradient(circle at 82% 18%,#6a4fb0,#241445 62%);color:#efe9ff}.st-kz b{color:#ffe9a8}.st-kz em{background:#ffe9a8;color:#2a1750}'+
+'.st-moon{position:absolute;right:22px;top:18px;width:46px;height:46px;border-radius:50%;box-shadow:-12px 8px 0 0 #ffe9a8;transform:rotate(-8deg)}'+
+'.st-star{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:sttw 1.8s ease-in-out infinite alternate}@keyframes sttw{from{opacity:.2}to{opacity:1}}';
+document.head.appendChild(s)}
+[].forEach.call(items,function(it){if(it.classList.contains('st-b6'))return;var a=it.querySelector('a');if(!a)return;var t=a.textContent,kind=/аудіоісторі/i.test(t)?'au':/казки на ніч/i.test(t)?'kz':'';if(!kind)return;
+var v=a.cloneNode(false);v.removeAttribute('style');v.className='st-v st-'+kind+' st-off';var i,h='';
+if(kind==='au'){for(i=0;i<8;i++)h+='<i style="animation-delay:-'+(i*0.27).toFixed(2)+'s"></i>';v.innerHTML='<div class="st-eq">'+h+'</div><b>Українські<br>аудіоісторії</b><span>Сучасна проза в багатоголосому озвученні</span><em>Слухати</em>'}
+else{[[58,14],[70,62],[91,70],[52,78],[95,40]].forEach(function(p,k){h+='<i class="st-star" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:-'+k*0.4+'s"></i>'});v.innerHTML=h+'<i class="st-moon"></i><b>Казки на ніч</b><span>Добрі казки українською, щоб читати разом увечері</span><em>Читати казки</em>'}
+it.classList.add('st-b6');it.appendChild(v);setInterval(function(){a.classList.toggle('st-off');v.classList.toggle('st-off')},5000)})}
+function g(){f();setTimeout(f,1500);setTimeout(f,4000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',g);else g()})();
