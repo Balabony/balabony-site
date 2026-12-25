@@ -1,13 +1,13 @@
-/* storriss.com: історії з архіву на головній, щогодини інші.
-   Перші три найсвіжіші у списку лишаються, решта замінюються на архівні. */
+/* storriss.com: історії з архіву на головній, кожні 20 хвилин інші.
+   Міняються і великі верхні картки, і стрічка під ними. */
 (function () {
   if (location.pathname !== '/' || /[?&]page=/.test(location.search)) return;
 
-  var KEEP = 3;
-  var hour = Math.floor(Date.now() / 3600000);
-  var KEY = 'stx-arkhiv';
+  var KEEP = 0;
+  var hour = Math.floor(Date.now() / 1200000); // відрізок 20 хвилин
+  var KEY = 'stx-arkhiv3';
 
-  // Однаковий набір для всіх відвідувачів протягом години
+  // Однаковий набір для всіх відвідувачів протягом 20 хвилин
   function rng(seed) {
     var a = seed >>> 0;
     return function () {
@@ -29,14 +29,42 @@
     var list = document.querySelector('.post_lis');
     if (!list) return;
     var items = [].slice.call(list.querySelectorAll('.post_2'));
-    if (items.length <= KEEP) return;
+    if (!items.length) return;
     var slots = items.slice(KEEP);
+
+    var tops = [].slice.call(document.querySelectorAll('.post_main__post'));
+
+    // Верхня картка має свою розмітку, тому міняємо лише її вміст
+    function fill(card, src) {
+      var link = src.querySelector('a.post_2__title'), img = src.querySelector('img');
+      if (!link || !img) return;
+      var to = card.querySelector('img');
+      if (to) {
+        to.removeAttribute('srcset');
+        to.src = img.getAttribute('src');
+        to.alt = to.title = link.textContent.trim();
+      }
+      [].forEach.call(card.querySelectorAll('a[href*="/posts/"]'), function (a) {
+        a.href = link.getAttribute('href');
+        if (!a.querySelector('img')) a.textContent = link.textContent.trim();
+      });
+      var pre = card.querySelector('.post_1__preview'), from = src.querySelector('.post_2__preview');
+      if (pre) pre.textContent = from ? from.textContent.trim() : '';
+      var lab = card.querySelector('.post_1__label'), l2 = src.querySelector('.post_2__label');
+      if (lab) lab.innerHTML = l2 ? l2.innerHTML : '';
+      var news = card.querySelector('.last-news');
+      if (news) news.remove();
+    }
 
     function show(html) {
       var box = document.createElement('div');
-      for (var i = 0; i < slots.length && i < html.length; i++) {
+      for (var i = 0; i < tops.length && i < html.length; i++) {
         box.innerHTML = html[i];
-        if (box.firstElementChild) slots[i].replaceWith(box.firstElementChild);
+        if (box.firstElementChild) fill(tops[i], box.firstElementChild);
+      }
+      for (var k = 0; k < slots.length && tops.length + k < html.length; k++) {
+        box.innerHTML = html[tops.length + k];
+        if (box.firstElementChild) slots[k].replaceWith(box.firstElementChild);
       }
     }
 
@@ -54,20 +82,13 @@
 
     var rnd = rng(hour);
     var pages = [];
-    while (pages.length < 3) {
+    while (pages.length < Math.min(6, last - 2)) {
       var p = 3 + Math.floor(rnd() * (last - 2));
       if (pages.indexOf(p) < 0) pages.push(p);
     }
 
     Promise.all(pages.map(load)).then(function (docs) {
       var shown = {};
-      [].forEach.call(document.querySelectorAll('.post_main a[href*="/posts/"]'), function (a) {
-        shown[a.getAttribute('href')] = 1;
-      });
-      items.slice(0, KEEP).forEach(function (it) {
-        var a = it.querySelector('a[href*="/posts/"]');
-        if (a) shown[a.getAttribute('href')] = 1;
-      });
       var pool = [];
       docs.forEach(function (d) {
         [].forEach.call(d.querySelectorAll('.post_lis .post_2'), function (it) {
@@ -83,7 +104,7 @@
         var j = Math.floor(rnd() * (i + 1));
         var x = pool[i]; pool[i] = pool[j]; pool[j] = x;
       }
-      var chosen = pool.slice(0, slots.length);
+      var chosen = pool.slice(0, tops.length + slots.length);
       if (!chosen.length) return;
       try { localStorage.setItem(KEY, JSON.stringify({ hour: hour, html: chosen })); } catch (e) {}
       show(chosen);

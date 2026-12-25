@@ -26,7 +26,7 @@ import { getAfishaTeaser } from '@/lib/afisha-teaser'
 // Кеш головної. Мусить збігатися з кроком ротації (ROTATION_STEP_MS у
 // lib/home-data.ts) і з s-maxage у /api/stories: довший кеш з'їдає ротацію,
 // бо читач отримує стару сторінку. 16.09.2026 усі три зменшено до години.
-export const revalidate = 3600
+export const revalidate = 1200
 
 export default async function HomePage() {
   const [seriesData, freshStories, fairytales, tyshaItems, genreCounts, stats, authors, mostFinished, featured, afisha] =

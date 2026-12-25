@@ -77,11 +77,11 @@ export default function HomeClient({
   featured?: FA | null
   afisha?: TeaserItem[]
 }) {
-  // Свіжий набір на поточну годину: HTML з кешу може бути старим.
+  // Свіжий набір на поточні 20 хвилин: HTML з кешу може бути старим.
   const [fresh, setFresh] = useState<{ stories: Story[]; tales: Story[] }>({ stories: freshStories, tales: fairytales })
   useEffect(() => {
     let alive = true
-    fetch(`/api/home-fresh?h=${Math.floor(Date.now() / 3_600_000)}`)
+    fetch(`/api/home-fresh?h=${Math.floor(Date.now() / 1_200_000)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (alive && d?.stories?.length) {
