@@ -180,6 +180,7 @@ if(!/^\/posts\//.test(location.pathname)||document.querySelector('.st-thx'))retu
 var p=[].filter.call(document.querySelectorAll('.post-page__content p'),function(e){return /^\s*Дякуємо за вашу передплату/.test(e.textContent)}).pop();
 if(!p)return;
 var cut=p.closest('.post-page_hide');
+if(cut){p.style.setProperty('display','none','important');return}
 var d=document.createElement('div');d.className='st-thx';d.textContent=p.textContent.trim();
 d.style.cssText='margin:18px 0;padding:18px 20px;text-align:center;font:700 22px/1.45 Lora,Georgia,serif;color:#7a1631;background:#fff6dc;border:2px solid #f0a82c;border-radius:14px;clear:both';
 var at=cut||p;at.parentNode.insertBefore(d,at.nextSibling);
@@ -371,3 +372,40 @@ else{[[58,14],[70,62],[91,70],[52,78],[95,40]].forEach(function(p,k){h+='<i clas
 it.classList.add('st-b6');it.appendChild(v);setInterval(function(){a.classList.toggle('st-off');v.classList.toggle('st-off')},5000)})}
 function g(){f();setTimeout(f,1500);setTimeout(f,4000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',g);else g()})();
+;
+// читалка: банер не перед текстом (телефон), розмір шрифту, наступна історія; тексти гороскопу й конкурсів
+(function(){
+function reader(){
+if(!/^\/posts\//.test(location.pathname)||/goroskop/.test(location.pathname)||document.getElementById('st-az'))return;
+var c=document.querySelector('.post-page__content');if(!c)return;
+var cut=c.classList.contains('post-page_hide');
+var b=document.querySelector('.banner.banner-2');
+if(b&&window.innerWidth<700){var ps=[].filter.call(c.querySelectorAll(':scope > p'),function(x){return x.textContent.trim().length>40});
+if(!cut&&ps.length>=6)c.insertBefore(b,ps[3].nextSibling);else c.parentNode.insertBefore(b,c.nextSibling)}
+var w=document.createElement('div');w.id='st-az';
+w.innerHTML='<style>#st-az{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:10px 0 14px;font:14px Montserrat,Arial,sans-serif;color:#555}#st-az button{min-width:44px;height:36px;border-radius:20px;border:1.5px solid #12a150;background:#fff;color:#0c6b35;font-weight:700;cursor:pointer}</style><span>Розмір тексту</span><button type="button" data-d="-2" aria-label="Зменшити шрифт">А−</button><button type="button" data-d="2" aria-label="Збільшити шрифт" style="font-size:19px">А+</button>';
+c.parentNode.insertBefore(w,c);
+var sz=17;try{sz=+localStorage.getItem('st-fs')||17}catch(e){}
+var st=document.createElement('style');document.head.appendChild(st);
+function set(n){sz=Math.max(15,Math.min(27,n));st.textContent=sz===17?'':'.post-page__content.st-txt,.post-page__content.st-txt p,.post-page__content.st-txt p *,.post-page__content .st-txt p,.post-page__content .st-txt p *{font-size:'+sz+'px!important}';try{localStorage.setItem('st-fs',sz)}catch(e){}}
+set(sz);[].forEach.call(w.querySelectorAll('button'),function(x){x.onclick=function(){set(sz+ +x.getAttribute('data-d'))}})}
+function next(){
+if(!/^\/posts\//.test(location.pathname)||/goroskop/.test(location.pathname)||document.getElementById('st-nx'))return;
+var a=[].filter.call(document.querySelectorAll('nav.rl a[href*="/posts/"]'),function(x){return x.pathname!==location.pathname&&!/goroskop/.test(x.pathname)&&x.textContent.trim().length>10})[0];if(!a)return;
+var at=document.querySelector('nav.rl');var n=document.createElement('a');n.id='st-nx';n.href=a.getAttribute('href');
+n.style.cssText='display:block;margin:22px 0;padding:16px 20px;border-radius:14px;background:#123526;color:#fff;text-align:center;text-decoration:none;font-family:Montserrat,Arial,sans-serif;border:2px solid #e2b04a;clear:both';
+var h=document.createElement('b');h.textContent='Наступна історія →';h.style.cssText='display:block;font-size:18px;color:#ffe9a8;margin-bottom:6px';
+var t=document.createElement('span');var q=a.querySelector('span,b,strong,p,div');t.textContent=((q&&q.textContent.trim().length>10?q:a).textContent).replace(/\s+/g,' ').trim().slice(0,90);t.style.cssText='display:block;font-size:15px;line-height:1.4';
+n.appendChild(h);n.appendChild(t);at.parentNode.insertBefore(n,at)}
+function horo(){
+var m=location.pathname.match(/^\/horoscope\/(today|tomorrow|week)\/?$/);if(!m)return;
+var h=document.querySelector('h1.title_001'),mt=document.querySelector('h1.main-title');if(!h)return;
+var d=h.textContent.replace(/\s+/g,' ').match(/(\d{1,2} [а-яіїєґ]+(?: ?[-–] ?\d{1,2} [а-яіїєґ]+)? \d{4})/i);if(!d)return;
+var w={today:'на сьогодні',tomorrow:'на завтра',week:'на тиждень'}[m[1]],base='Гороскоп '+w+', '+d[1]+', для всіх знаків зодіаку';
+h.textContent=base;document.title='Гороскоп '+w+' '+d[1]+' для всіх знаків зодіаку | Storriss';
+if(mt){var x=document.createElement('h2');x.className=mt.className;x.innerHTML=mt.innerHTML;mt.parentNode.replaceChild(x,mt)}}
+function konk(){
+if(location.pathname!=='/pages/konkursi')return;
+[].forEach.call(document.querySelectorAll('.post-page__content p'),function(p){if(/^\s*Надішліть твір на/.test(p.textContent))p.textContent='Зареєструйтеся на Балабонах і подайте твір у своєму кабінеті. Умови та договір там само.'})}
+function all(){reader();horo();konk();setTimeout(next,800);setTimeout(next,2500)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all()})();
