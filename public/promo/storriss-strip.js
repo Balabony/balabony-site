@@ -568,3 +568,17 @@ while(n=w.nextNode()){var x=n.nodeValue.replace(/\s+/g,' ').trim();if(x.length<1
 function go(){setTimeout(run,400);setTimeout(run,2000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+/* окремий банер: календар-планер 2027, купити онлайн */
+(function(){
+var p=location.pathname;
+if(!(p==='/'||/^\/categories\//.test(p)||(/^\/posts\//.test(p)&&!/goroskop/.test(p))))return;
+if(Date.now()>=Date.parse('2027-03-01T00:00:00+02:00'))return;
+function run(){
+var ft=document.querySelector('footer.footer')||document.querySelector('footer');
+if(!ft||document.getElementById('st-kal'))return;
+var w=document.createElement('div');w.id='st-kal';w.className='container';
+w.innerHTML='<style>#st-kal{clear:both}#st-kal a{display:flex;align-items:center;gap:24px;max-width:870px;margin:28px auto 0;padding:22px 26px;border-radius:18px;background:linear-gradient(135deg,#0f6e79,#0a4a52);border:1.5px solid #f4c553;box-shadow:0 10px 24px #0003;text-decoration:none!important;color:#fff;font-family:Montserrat,Arial,sans-serif}#st-kal .k-t{flex:1;display:block}#st-kal .k-h{display:block;font:700 28px/1.2 Lora,Georgia,serif;color:#ffe9a8;margin-bottom:8px}#st-kal .k-p{display:block;font-size:14px;line-height:1.6;margin-bottom:14px;color:#fff}#st-kal .k-b{display:inline-block;padding:13px 30px;border-radius:40px;background:linear-gradient(#ffe59a,#f0a92c);color:#3a1d05;font-weight:700;font-size:14px;text-transform:uppercase}#st-kal img{width:46%;max-width:380px;height:auto;border:5px solid #fff;border-radius:6px;transform:rotate(3deg);box-shadow:0 8px 20px #0005}@media(max-width:600px){#st-kal a{flex-direction:column-reverse;text-align:center;gap:16px;padding:18px 14px}#st-kal img{width:100%}#st-kal .k-h{font-size:23px}}@media print{#st-kal{display:none}}</style><a href="https://balabony.com/kalendar?utm_source=storriss&utm_medium=banner"><span class="k-t"><span class="k-h">Календар-планер 2027</span><span class="k-p">Формат А3, 15 сторінок на пружині.<br>400 грн, доставку оплачує отримувач.</span><span class="k-b">Купити онлайн</span></span><img src="https://balabony.com/kalendar/sichen.webp" alt="Календар-планер 2027: сторінка за січень" loading="lazy"></a>';
+ft.parentNode.insertBefore(w,ft)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
