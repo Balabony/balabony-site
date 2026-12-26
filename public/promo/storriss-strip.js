@@ -720,13 +720,14 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
   if(document.getElementById('st-sbx-fix'))return;
   var s=document.createElement('style');s.id='st-sbx-fix';
   s.textContent='.sbx .sbx-s>.st-rib{top:auto!important;bottom:48px!important;font-size:12px!important}'+
-    '.sbx .sbx-s .sbx-k{font-size:12px!important;line-height:1.3!important;top:22px}'+
+    '.sbx .sbx-s .sbx-k{font-size:12px!important;line-height:1.3!important;top:0!important;margin-top:34px!important}'+
     '.sbx .sbx-s .sbx-h{font-size:21px!important;line-height:1.15!important}'+
     '.sbx .sbx-s .sbx-p{font-size:14.5px!important;line-height:1.35!important}'+
     '.sbx .sbx-s .sbx-b{font-size:13px!important}'+
-    '.sbx .sbx-s .sbx-h{top:46px!important}'+
-    '.sbx .sbx-s[href*="kalendar"] .sbx-p{top:150px!important;font-size:13.5px!important}'+
-    '.sbx .sbx-s[href*="kalendar"] .sbx-b{top:auto!important;bottom:44px!important}'+
+    '.sbx .sbx-s .sbx-h{top:0!important}'+
+    '.sbx .sbx-s[href*="kalendar"] .sbx-p{top:0!important;font-size:13.5px!important}'+
+    '.sbx .sbx-s[href*="kalendar"] .sbx-a{height:56px!important}'+
+    '.sbx .sbx-s[href*="kalendar"] .sbx-b{top:auto!important;bottom:36px!important}'+
     '.sbx .sbx-s[href*="kalendar"]>.st-rib{bottom:9px!important}';
   (document.head||document.documentElement).appendChild(s);
 })();
