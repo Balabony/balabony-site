@@ -482,10 +482,14 @@ addEventListener('scroll',chk,{passive:true})}
 
 /* чотири газетні підрубрики вгорі рубрики «Історії» */
 (function(){var L=[['zhittyevi-istoriyi-gazeta-zhittya','Газета «Життя»'],['gazeta-zhittya-istoriyi','«Життя. Історії»'],['gazeta-zhittyevi-istoriyi','«Життєві історії»'],['gazeta-najkrashi-zhinochi-istoriyi','«Найкращі жіночі історії»']];
-var m=location.pathname.match(/^\/categories\/([^\/]+)\/?$/);if(!m)return;var cur=m[1];if(cur!=='istoriyi'&&!L.some(function(l){return l[0]===cur}))return;
-function run(){var h=document.querySelector('h1.title_001')||document.querySelector('h1');if(!h||document.getElementById('st-sub'))return;
+var m=location.pathname.match(/^\/categories\/([^\/]+)\/?$/);if(!m&&location.pathname!=='/')return;var cur=m?m[1]:'istoriyi';if(cur!=='istoriyi'&&!L.some(function(l){return l[0]===cur}))return;
+function run(){var h=document.querySelector('h1.title_001')||[].filter.call(document.querySelectorAll('h1,h2,.title_001'),function(e){return e.textContent.trim()==='Історії'})[0]||(m&&document.querySelector('h1'));if(!h||document.getElementById('st-sub'))return;
 var c=document.createElement('style');c.textContent='#st-sub{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;width:100%}#st-sub a{color:#fff!important;border:1px solid rgba(255,255,255,.75);border-radius:30px;padding:7px 16px;font:600 14px/1.3 Montserrat,Arial,sans-serif;text-decoration:none!important}#st-sub a.on{background:#fff;color:#0c4a34!important}';document.head.appendChild(c);
 var n=document.createElement('nav');n.id='st-sub';n.setAttribute('aria-label','Газети');L.forEach(function(l){var a=document.createElement('a');a.href='/categories/'+l[0];a.textContent=l[1];if(l[0]===cur)a.className='on';n.appendChild(a)});
 h.parentNode.insertBefore(n,h.nextSibling);
 var box=h.closest('.container')||h.parentNode;[].forEach.call(box.querySelectorAll('a[href*="/categories/"]'),function(a){if(n.contains(a))return;var u=a.closest('ul');if(u)u.style.setProperty('display','none','important')})}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else run()})();
+
+/* змішування історій у газетних рубриках */
+(function(){if(!/^\/categories\/(istoriyi|zhittyevi-istoriyi-gazeta-zhittya|gazeta-zhittya-istoriyi|gazeta-zhittyevi-istoriyi|gazeta-najkrashi-zhinochi-istoriyi)\/?$/.test(location.pathname))return;
+var s=document.createElement('script');s.src='https://balabony.com/promo/storriss-arkhiv.js?v=5';document.head.appendChild(s)})();
