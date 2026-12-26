@@ -680,3 +680,21 @@ var at=document.getElementById('st-kal')||document.querySelector('footer.footer'
 if(at)at.parentNode.insertBefore(nav,at)}
 function go(){setTimeout(f,1500)}
 if(document.readyState==='complete')go();else window.addEventListener('load',go)})();
+
+;(function(){
+  function run(){
+    var p=location.pathname;
+    var m=p.match(/^\/calendar\/[a-z]+\/(\d{4})\/?$/);
+    if(m){
+      var d=document.querySelector('meta[name="description"]');
+      if(!d){d=document.createElement('meta');d.name='description';document.head.appendChild(d)}
+      if(!d.content.trim())d.content=document.title.replace(/\s*\|.*$/,'')+': церковні й державні свята, пам’ятні дати та вихідні. Календар свят на кожен день від Storriss.';
+    }
+    if(!document.getElementById('st-fix-css')){
+      var s=document.createElement('style');s.id='st-fix-css';
+      s.textContent='.header-menu li:last-child .header-menu__dropdown,.header-menu li:nth-last-child(2) .header-menu__dropdown{left:auto!important;right:0!important}';
+      document.head.appendChild(s);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
