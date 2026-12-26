@@ -19,11 +19,12 @@ if(!box||box===document.body||box.querySelector('h1,article p'))return;
 if(/^\/posts\/goroskop-2027/.test(location.pathname)){box.style.display='none';return}
 var ny=Date.now()>=Date.parse('2027-01-01T00:00:00+02:00');
 var el=document.createElement('div');el.className='pw';
-el.innerHTML="<style>.pw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;max-width:600px;margin:14px auto;padding:10px 16px;border-radius:40px;background:linear-gradient(180deg,#96213f,#560f26);border:1.5px solid #f4c553;box-shadow:0 3px 0 #2a0713;color:#fff;font-family:Montserrat,Arial,sans-serif;clear:both}.pw-h{font:700 15px Lora,Georgia,serif;color:#ffe9a8}.pw .pw-btn{display:inline-block!important;width:auto!important;height:auto!important;margin:0!important;background:linear-gradient(#ffe59a,#f0a92c)!important;color:#3a1d05!important;border:0!important;border-radius:30px!important;padding:8px 18px!important;line-height:1.2!important;font:700 12px Montserrat,Arial,sans-serif!important;text-transform:uppercase;text-decoration:none!important}.pw .pw-auth{color:#fff!important;font-size:12px!important;text-decoration:underline!important;display:inline!important;margin:0!important}</style><span class=\"pw-h\">Нові історії від "+39+" грн/міс</span>";
+el.innerHTML="<style>.pw{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:600px;margin:18px auto;padding:22px 18px 18px;border-radius:22px;background:linear-gradient(180deg,#96213f,#560f26);border:1.5px solid #f4c553;box-shadow:0 3px 0 #2a0713;color:#fff;font-family:Montserrat,Arial,sans-serif;clear:both}.pw-h{font:700 21px/1.35 Lora,Georgia,serif;color:#ffe9a8}.pw-s{font-size:14px;line-height:1.5}.pw-l{font-size:13px}.pw .pw-l .pw-auth{font-size:13px!important;font-weight:700!important;margin-left:6px!important}.pw .pw-btn{display:inline-block!important;width:auto!important;height:auto!important;margin:0!important;background:linear-gradient(#ffe59a,#f0a92c)!important;color:#3a1d05!important;border:0!important;border-radius:30px!important;padding:13px 34px!important;line-height:1.2!important;font:700 15px Montserrat,Arial,sans-serif!important;text-transform:uppercase;text-decoration:none!important}.pw .pw-auth{color:#fff!important;font-size:12px!important;text-decoration:underline!important;display:inline!important;margin:0!important}</style><span class=\"pw-h\">Щоб дочитати історію, оформіть передплату</span><span class=\"pw-s\">Від 39 грн на місяць. Відмовитися можна будь-коли.</span>";
 box.parentNode.insertBefore(el,box);
-sub.textContent='Передплатити';auth.textContent='Увійти';
+sub.textContent='Читати далі';auth.textContent='Увійти';
 sub.classList.add('pw-btn');auth.classList.add('pw-auth');
-el.appendChild(sub);el.appendChild(auth);
+var l=document.createElement('span');l.className='pw-l';l.textContent='Уже передплатили?';l.appendChild(auth);
+el.appendChild(sub);el.appendChild(l);
 box.style.display='none';
 }
 // сторінки гороскопу 2027: знаки одразу вгорі, без великих банерів
