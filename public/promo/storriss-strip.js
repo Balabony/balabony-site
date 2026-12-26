@@ -511,3 +511,18 @@ if(li&&li.textContent.trim()===a.textContent.trim()){li.style.display='none';ret
 a.replaceWith.apply(a,[].slice.call(a.childNodes))})}).catch(function(){})})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+/* опис для пошуку, коли в історії він порожній: перші речення самого тексту */
+(function(){
+if(!/^\/posts\//.test(location.pathname))return;
+function run(){
+var m=document.querySelector('meta[name="description"]');
+if(m&&(m.getAttribute('content')||'').trim())return;
+var p=[].filter.call(document.querySelectorAll('.post-page__content p'),function(e){return e.textContent.trim().length>80})[0];
+if(!p)return;
+var t=p.textContent.replace(/\s+/g,' ').trim();
+if(t.length>160)t=t.slice(0,157).replace(/\s+\S*$/,'')+'…';
+if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}
+m.setAttribute('content',t)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
