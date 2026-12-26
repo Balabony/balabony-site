@@ -26,3 +26,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   if(document.readyState==='complete')h1();else window.addEventListener('load',h1);
 })();
+
+;(function(){if(location.pathname!=='/subscription')return;var s=document.createElement('script');s.src='https://balabony.com/promo/storriss-gazety.js';s.async=true;document.head.appendChild(s)})();
