@@ -723,6 +723,10 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
     '.sbx .sbx-s .sbx-k{font-size:12px!important;line-height:1.3!important;top:22px}'+
     '.sbx .sbx-s .sbx-h{font-size:21px!important;line-height:1.15!important}'+
     '.sbx .sbx-s .sbx-p{font-size:14.5px!important;line-height:1.35!important}'+
-    '.sbx .sbx-s .sbx-b{font-size:13px!important}';
+    '.sbx .sbx-s .sbx-b{font-size:13px!important}'+
+    '.sbx .sbx-s .sbx-h{top:46px!important}'+
+    '.sbx .sbx-s[href*="kalendar"] .sbx-p{top:150px!important;font-size:13.5px!important}'+
+    '.sbx .sbx-s[href*="kalendar"] .sbx-b{top:auto!important;bottom:44px!important}'+
+    '.sbx .sbx-s[href*="kalendar"]>.st-rib{bottom:9px!important}';
   (document.head||document.documentElement).appendChild(s);
 })();
