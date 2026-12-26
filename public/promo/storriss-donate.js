@@ -14,3 +14,15 @@ if(p)p.textContent='Storriss розвивається завдяки грант�
 if(e.tagName==='INPUT'){if(/Обрати сумму/i.test(e.value))e.value=e.value.replace('сумму','суму')}
 else if(!e.children.length&&/Обрати сумму/i.test(e.textContent))e.textContent=e.textContent.replace('сумму','суму')});links()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
+
+;(function(){
+  function h1(){
+    if(location.pathname!=='/donate'||document.querySelector('h1'))return;
+    var e=document.querySelector('.subscr-main__selected');if(!e)return;
+    var c=getComputedStyle(e),h=document.createElement('h1');
+    h.className=e.className;h.textContent=e.textContent.trim();
+    ['fontFamily','fontSize','fontWeight','lineHeight','color','textTransform','letterSpacing','marginTop','marginBottom','paddingTop','paddingBottom'].forEach(function(k){h.style[k]=c[k]});
+    e.parentNode.replaceChild(h,e);
+  }
+  if(document.readyState==='complete')h1();else window.addEventListener('load',h1);
+})();
