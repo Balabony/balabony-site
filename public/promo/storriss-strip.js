@@ -527,15 +527,28 @@ m.setAttribute('content',t)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 
-/* підзаголовок під фото історії: виділяємо кольором */
+/* підзаголовок під фото в історіях чотирьох газет (H2, кольоровий) */
 (function(){
 if(!/^\/posts\//.test(location.pathname))return;
+var T={
+'ЖИТТЯ':'Життєві історії з газети «Життя»: читати українською про кохання, сім’ю та долю',
+'ЖИТТЯ. ІСТОРІЇ':'Історії з життя від газети «Життя. Історії»: читати українською про родину, кохання та вибір',
+'ЖИТТЄВІ ІСТОРІЇ':'Життєві історії українською: читати про людські долі, кохання та прощення',
+'НАЙКРАЩІ ЖІНОЧІ ІСТОРІЇ':'Жіночі історії з життя: читати українською про кохання, сім’ю та жіночу долю'};
 function run(){
-var p=[].filter.call(document.querySelectorAll('.post-page__content p'),function(e){var t=e.textContent.trim();return t.length<200&&/з газети/i.test(t)&&/українською\.?$/i.test(t)})[0];
-if(!p)return;
-var s={'display':'block','margin':'6px 0 18px','padding':'12px 16px','background':'#eef7f0','border-left':'5px solid #e2b04a','border-radius':'0 12px 12px 0','color':'#0c6b35','font-family':'Lora,Georgia,serif','font-size':'19px','font-weight':'700','line-height':'1.45','text-align':'left'};
-[p].concat([].slice.call(p.querySelectorAll('*'))).forEach(function(e){
-if(e===p)Object.keys(s).forEach(function(k){e.style.setProperty(k,s[k],'important')});
-else['color','font-family','font-size','font-weight','line-height'].forEach(function(k){e.style.setProperty(k,'inherit','important')})})}
+if(document.querySelector('.st-seo'))return;
+var src=document.querySelector('.author-source');if(!src)return;
+var m=src.textContent.match(/газета\s*[«"]([^»"]+)[»"]/i);if(!m)return;
+var t=T[m[1].replace(/\s+/g,' ').trim().toUpperCase()];if(!t)return;
+var box=document.querySelector('.post-page__content .post-page__content')||document.querySelector('.post-page__content');if(!box)return;
+var h=document.createElement('h2');h.className='st-seo';h.textContent=t;
+var s={'display':'block','clear':'both','margin':'6px 0 18px','padding':'12px 16px','background':'#eef7f0','border':'0','border-left':'5px solid #e2b04a','border-radius':'0 12px 12px 0','color':'#0c6b35','font-family':'Lora,Georgia,serif','font-size':'19px','font-weight':'700','line-height':'1.45','text-align':'left','text-transform':'none'};
+Object.keys(s).forEach(function(k){h.style.setProperty(k,s[k],'important')});
+var old=[].filter.call(box.querySelectorAll('p'),function(e){var x=e.textContent.trim();return x.length<200&&/з газети/i.test(x)&&/українською\.?$/i.test(x)})[0];
+if(old){old.replaceWith(h);return}
+var first=box.firstElementChild;
+while(first&&/^(STYLE|SCRIPT)$/.test(first.tagName))first=first.nextElementSibling;
+if(first&&(first.tagName==='IMG'||first.querySelector('img'))&&first.textContent.trim().length<120)box.insertBefore(h,first.nextSibling);
+else box.insertBefore(h,first)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,300)});else setTimeout(run,300);
 })();
