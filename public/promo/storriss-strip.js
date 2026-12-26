@@ -731,3 +731,26 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
     '.sbx .sbx-s[href*="kalendar"]>.st-rib{bottom:9px!important}';
   (document.head||document.documentElement).appendChild(s);
 })();
+
+;(function(){
+  if(location.pathname!=='/'||document.querySelector('.st-np'))return;
+  var big=document.querySelector('.post_main__big');if(!big)return;
+  var s=document.createElement('style');
+  s.textContent='.st-np,.st-np *{box-sizing:border-box}'+
+    '.st-np{display:block;width:100%;max-width:100%;overflow:hidden;margin:16px 0;padding:14px 14px 16px;border-radius:14px;text-align:center;text-decoration:none!important;background:linear-gradient(160deg,#04333a,#0f6f7a);color:#fff!important;font-family:Montserrat,Arial,sans-serif}'+
+    '.st-np b{display:block;font:700 19px/1.25 Lora,Georgia,serif;color:#ffe9a8}'+
+    '.st-np .st-np-t{display:block;font-size:13px;line-height:1.4;margin:6px 0 10px;color:#fff}'+
+    '.st-np .st-np-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}'+
+    '.st-np .st-np-l i{display:flex;align-items:center;justify-content:center;min-width:0;height:44px;padding:4px 6px;background:#fff;border-radius:8px}'+
+    '.st-np .st-np-l img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:36px!important;margin:0!important;object-fit:contain}'+
+    '.st-np .st-np-b{display:inline-block;max-width:100%;padding:9px 20px;border-radius:30px;background:linear-gradient(#ffe59a,#f0a92c);color:#3a1d05;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase}'+
+    '@media(max-width:480px){.st-np .st-np-l{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+  document.head.appendChild(s);
+  var a=document.createElement('a');a.className='st-np';a.href='/pages/peredplata-na-vidannya';
+  a.innerHTML='<b>Наші газети на 2027 рік</b>'+
+    '<span class="st-np-t">Теплі історії та смачні рецепти для всієї родини. Передплата від 20 грн на місяць.</span>'+
+    '<span class="st-np-l">'+[['zhyttia','Газета «Життя»'],['zhyttia-istorii','Газета «Життя. Історії»'],['zhyttievi-istorii','Газета «Життєві історії»'],['duzhe-smachno','Газета «Дуже смачно!»']].map(function(n){
+      return '<i><img src="/storage/peredplata-2027/logo-gazeta-'+n[0]+'.png" alt="'+n[1]+'"></i>'}).join('')+'</span>'+
+    '<span class="st-np-b">Обрати газету</span>';
+  big.appendChild(a);
+})();
