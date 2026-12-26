@@ -569,16 +569,34 @@ function go(){setTimeout(run,400);setTimeout(run,2000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 
-/* окремий банер: календар-планер 2027, купити онлайн */
+/* банери календаря-планера 2027: бічний і нижній, сторінки планера змінюються */
 (function(){
 var p=location.pathname;
 if(!(p==='/'||/^\/categories\//.test(p)||(/^\/posts\//.test(p)&&!/goroskop/.test(p))))return;
 if(Date.now()>=Date.parse('2027-03-01T00:00:00+02:00'))return;
+var B='https://balabony.com/promo/kalendar/',L='https://balabony.com/kalendar?utm_source=storriss&utm_medium=';
+var pics=[['sichen','січень'],['lyutyj','лютий'],['gruden','грудень'],['svyata','свята 2027 року']];
+var stack='<span class="k-s">'+pics.map(function(x,i){return '<img src="'+B+x[0]+'.webp" alt="Календар-планер 2027: '+x[1]+'" style="animation-delay:'+(i*3.5)+'s">'}).join('')+'</span>';
+var lights='<span class="k-g">'+new Array(15).join('<i></i>')+'</span>';
+var css='.st-kal a{position:relative;display:flex;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 80% 30%,#1b98a5,#0f6e79 45%,#063a41);border:1.5px solid #f4c553;box-shadow:0 10px 24px #0003;text-decoration:none!important;color:#fff;font-family:Montserrat,Arial,sans-serif}'
++'.st-kal .k-g{position:absolute;left:8px;right:8px;top:0;display:flex;justify-content:space-between;border-top:2px solid #06262b}.st-kal .k-g i{width:7px;height:10px;border-radius:50%;background:#ffd36b;box-shadow:0 0 9px 3px #ffd36b;animation:k-bl 1.6s infinite}.st-kal .k-g i:nth-child(3n){background:#ff6a5e;box-shadow:0 0 9px 3px #ff6a5e;animation-delay:.4s}.st-kal .k-g i:nth-child(3n+1){background:#8dff9a;box-shadow:0 0 9px 3px #8dff9a;animation-delay:.9s}'
++'.st-kal .k-h{display:block;font:700 28px/1.2 Lora,Georgia,serif;color:#ffe9a8;text-shadow:0 2px 6px #0007}.st-kal .k-p{display:block;font-size:14px;line-height:1.6;color:#fff}.st-kal .k-c{display:block;font:700 30px/1 Lora,Georgia,serif;color:#fff}.st-kal .k-c small{font:600 12px Montserrat,Arial,sans-serif;margin-left:8px;opacity:.9}.st-kal .k-b{display:inline-block;padding:13px 30px;border-radius:40px;background:linear-gradient(#ffe59a,#f0a92c);color:#3a1d05;font-weight:700;font-size:14px;text-transform:uppercase;box-shadow:0 4px 0 #9a6412}'
++'.st-kal .k-s{position:relative;display:block;width:100%;aspect-ratio:760/505;border:5px solid #fff;border-radius:6px;background:#fff;box-sizing:content-box;box-shadow:0 0 0 1px #0002,7px 7px 0 -1px #e8f6f8,13px 13px 0 -2px #cfeaee,0 14px 24px #0006}.st-kal .k-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:k-sl 14s infinite}'
++'#st-kal{clear:both}#st-kal a{align-items:center;gap:30px;max-width:870px;margin:28px auto 0;padding:32px 30px 26px}#st-kal .k-t{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px}#st-kal .k-w{width:46%;transform:rotate(2deg)}'
++'#st-kal-s{margin:0 0 20px}#st-kal-s a{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:30px 18px 20px}#st-kal-s .k-w{width:calc(100% - 22px);margin-right:10px;transform:rotate(-2deg)}#st-kal-s .k-h{font-size:22px}'
++'@keyframes k-sl{0%{opacity:0;transform:scale(1.04)}4%,25%{opacity:1;transform:none}29%,100%{opacity:0}}@keyframes k-bl{50%{opacity:.35}}'
++'@media(max-width:1199px){#st-kal-s{display:none}}@media(max-width:600px){#st-kal a{flex-direction:column;text-align:center;gap:16px;padding:30px 16px 22px}#st-kal .k-t{align-items:center}#st-kal .k-w{width:calc(100% - 24px)}#st-kal .k-h{font-size:23px}}'
++'@media(prefers-reduced-motion:reduce){.st-kal .k-g i,.st-kal .k-s img{animation:none}.st-kal .k-s img:first-child{opacity:1}}@media print{.st-kal{display:none}}';
+var price='<span class="k-c">400 грн<small>доставку оплачує отримувач</small></span>';
 function run(){
+if(!document.getElementById('st-kal-css')){var c=document.createElement('style');c.id='st-kal-css';c.textContent=css;document.head.appendChild(c)}
 var ft=document.querySelector('footer.footer')||document.querySelector('footer');
-if(!ft||document.getElementById('st-kal'))return;
-var w=document.createElement('div');w.id='st-kal';w.className='container';
-w.innerHTML='<style>#st-kal{clear:both}#st-kal a{display:flex;align-items:center;gap:24px;max-width:870px;margin:28px auto 0;padding:22px 26px;border-radius:18px;background:linear-gradient(135deg,#0f6e79,#0a4a52);border:1.5px solid #f4c553;box-shadow:0 10px 24px #0003;text-decoration:none!important;color:#fff;font-family:Montserrat,Arial,sans-serif}#st-kal .k-t{flex:1;display:block}#st-kal .k-h{display:block;font:700 28px/1.2 Lora,Georgia,serif;color:#ffe9a8;margin-bottom:8px}#st-kal .k-p{display:block;font-size:14px;line-height:1.6;margin-bottom:14px;color:#fff}#st-kal .k-b{display:inline-block;padding:13px 30px;border-radius:40px;background:linear-gradient(#ffe59a,#f0a92c);color:#3a1d05;font-weight:700;font-size:14px;text-transform:uppercase}#st-kal img{width:46%;max-width:380px;height:auto;border:5px solid #fff;border-radius:6px;transform:rotate(3deg);box-shadow:0 8px 20px #0005}@media(max-width:600px){#st-kal a{flex-direction:column-reverse;text-align:center;gap:16px;padding:18px 14px}#st-kal img{width:100%}#st-kal .k-h{font-size:23px}}@media print{#st-kal{display:none}}</style><a href="https://balabony.com/kalendar?utm_source=storriss&utm_medium=banner"><span class="k-t"><span class="k-h">Календар-планер 2027</span><span class="k-p">Формат А3, 15 сторінок на пружині.<br>400 грн, доставку оплачує отримувач.</span><span class="k-b">Купити онлайн</span></span><img src="https://balabony.com/kalendar/sichen.webp" alt="Календар-планер 2027: сторінка за січень" loading="lazy"></a>';
+if(ft&&!document.getElementById('st-kal')){var w=document.createElement('div');w.id='st-kal';w.className='container st-kal';
+w.innerHTML='<a href="'+L+'banner">'+lights+'<span class="k-t"><span class="k-h">Календар-планер 2027</span><span class="k-p">Формат А3, 15 сторінок на пружині.</span>'+price+'<span class="k-b">Купити онлайн</span></span><span class="k-w">'+stack+'</span></a>';
 ft.parentNode.insertBefore(w,ft)}
+var side=document.querySelector('.sidebar-banners')||document.querySelector('.sidebar__wrapper');
+if(side&&!document.getElementById('st-kal-s')){var d=document.createElement('div');d.id='st-kal-s';d.className='st-kal';
+d.innerHTML='<a href="'+L+'sidebar">'+lights+'<span class="k-h">Календар-планер 2027</span><span class="k-w">'+stack+'</span><span class="k-p">Формат А3, 15 сторінок на пружині</span>'+price+'<span class="k-b">Купити онлайн</span></a>';
+side.insertBefore(d,side.firstChild)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
