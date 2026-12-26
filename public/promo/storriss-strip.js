@@ -700,3 +700,18 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
 })();
 
 ;(function(){var s=document.createElement('script');s.src='https://balabony.com/promo/storriss-gazety.js';s.async=true;document.head.appendChild(s)})();
+
+;(function(){
+  function run(){
+    if(!/^\/posts\//.test(location.pathname))return;
+    var h=document.querySelector('h2.post-page__title');
+    if(h&&!h.textContent.trim())h.style.display='none';
+    var d=document.querySelector('meta[name="description"]');
+    if(!d){d=document.createElement('meta');d.name='description';document.head.appendChild(d)}
+    if(!d.content.trim()){
+      var p=[].filter.call(document.querySelectorAll('.post-page__content p'),function(x){return x.textContent.trim().length>60})[0];
+      if(p)d.content=p.textContent.replace(/\s+/g,' ').trim().slice(0,155);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
