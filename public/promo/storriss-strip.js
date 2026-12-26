@@ -658,3 +658,13 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(fu
 function run(){[].forEach.call(document.querySelectorAll('.sidebar-banner-i table'),function(t){if(t.querySelector('img[src*="logo-gazeta-"]'))make(t)})}
 if(document.readyState==='complete')setTimeout(run,300);else window.addEventListener('load',function(){setTimeout(run,300)});
 })();
+
+/* storriss.com: один H1 на сторінці (другий і наступні стають H2 без зміни вигляду) */
+(function(){function f(){
+if(!/^\/(categories|horoscope)(\/|$)/.test(location.pathname))return;
+[].slice.call(document.querySelectorAll('h1'),1).forEach(function(h){
+var s=getComputedStyle(h),n=document.createElement('h2');
+[].forEach.call(h.attributes,function(a){n.setAttribute(a.name,a.value)});
+['font-family','font-size','font-weight','line-height','color','margin-top','margin-bottom','padding-top','padding-bottom','text-transform','letter-spacing','text-align'].forEach(function(k){n.style.setProperty(k,s.getPropertyValue(k))});
+while(h.firstChild)n.appendChild(h.firstChild);h.parentNode.replaceChild(n,h)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();
