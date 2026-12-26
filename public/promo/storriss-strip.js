@@ -479,3 +479,13 @@ function chk(){var b=document.querySelector('.post-page__content');if(!b)return;
 var id=setInterval(function(){if(document.hidden)return;t++;chk();if(t>=30&&half){clearInterval(id);ev('chytannia_istorii')}},1000);
 addEventListener('scroll',chk,{passive:true})}
 })();
+
+/* чотири газетні підрубрики вгорі рубрики «Історії» */
+(function(){var L=[['zhittyevi-istoriyi-gazeta-zhittya','Газета «Життя»'],['gazeta-zhittya-istoriyi','«Життя. Історії»'],['gazeta-zhittyevi-istoriyi','«Життєві історії»'],['gazeta-najkrashi-zhinochi-istoriyi','«Найкращі жіночі історії»']];
+var m=location.pathname.match(/^\/categories\/([^\/]+)\/?$/);if(!m)return;var cur=m[1];if(cur!=='istoriyi'&&!L.some(function(l){return l[0]===cur}))return;
+function run(){var h=document.querySelector('h1.title_001')||document.querySelector('h1');if(!h||document.getElementById('st-sub'))return;
+var c=document.createElement('style');c.textContent='#st-sub{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;width:100%}#st-sub a{color:#fff!important;border:1px solid rgba(255,255,255,.75);border-radius:30px;padding:7px 16px;font:600 14px/1.3 Montserrat,Arial,sans-serif;text-decoration:none!important}#st-sub a.on{background:#fff;color:#0c4a34!important}';document.head.appendChild(c);
+var n=document.createElement('nav');n.id='st-sub';n.setAttribute('aria-label','Газети');L.forEach(function(l){var a=document.createElement('a');a.href='/categories/'+l[0];a.textContent=l[1];if(l[0]===cur)a.className='on';n.appendChild(a)});
+h.parentNode.insertBefore(n,h.nextSibling);
+var box=h.closest('.container')||h.parentNode;[].forEach.call(box.querySelectorAll('a[href*="/categories/"]'),function(a){if(n.contains(a))return;var u=a.closest('ul');if(u)u.style.setProperty('display','none','important')})}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else run()})();
