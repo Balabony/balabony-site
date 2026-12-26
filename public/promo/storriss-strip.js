@@ -738,13 +738,13 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go)
   var s=document.createElement('style');
   s.textContent='.st-np,.st-np *{box-sizing:border-box}'+
     '.st-np{display:block;width:100%;max-width:100%;overflow:hidden;margin:16px 0;padding:16px 14px 18px;border-radius:14px;border:1px solid #e3e3e3;border-top:5px solid #0bb04f;box-shadow:0 6px 18px #0000000f;text-align:center;text-decoration:none!important;background:#fff;color:#1d2b23!important;font-family:Montserrat,Arial,sans-serif}'+
-    '.st-np b{display:block;font:700 20px/1.25 Lora,Georgia,serif;color:#0c3b2e;text-wrap:balance}'+
-    '.st-np .st-np-t{display:block;font-size:13px;line-height:1.5;margin:7px 0 12px;color:#333}'+
+    '.st-np b{display:block;font:700 24px/1.25 Lora,Georgia,serif;color:#0c3b2e;text-wrap:balance}'+
+    '.st-np .st-np-t{display:block;font-size:16px;line-height:1.5;margin:7px 0 12px;color:#333}'+
     '.st-np .st-np-t span{display:block;text-wrap:balance}'+
     '.st-np .st-np-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px;align-items:center}'+
     '.st-np .st-np-l i{display:flex;align-items:center;justify-content:center;min-width:0;height:44px}'+
     '.st-np .st-np-l img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:44px!important;margin:0!important;border:0!important;border-radius:6px;object-fit:contain}'+
-    '.st-np .st-np-b{display:inline-block;max-width:100%;padding:10px 24px;border-radius:30px;background:#d63420;color:#fff;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase}'+
+    '.st-np .st-np-b{display:inline-block;max-width:100%;padding:10px 24px;border-radius:30px;background:#d63420;color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.5px;text-transform:uppercase}'+
     '@media(max-width:480px){.st-np .st-np-l{grid-template-columns:repeat(2,minmax(0,1fr))}}';
   document.head.appendChild(s);
   var a=document.createElement('a');a.className='st-np';a.href='/pages/peredplata-na-vidannya';
