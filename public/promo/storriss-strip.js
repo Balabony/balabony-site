@@ -493,3 +493,21 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else
 /* змішування історій у газетних рубриках */
 (function(){if(!/^\/categories\/(istoriyi|zhittyevi-istoriyi-gazeta-zhittya|gazeta-zhittya-istoriyi|gazeta-zhittyevi-istoriyi|gazeta-najkrashi-zhinochi-istoriyi)\/?$/.test(location.pathname))return;
 var s=document.createElement('script');s.src='https://balabony.com/promo/storriss-arkhiv.js?v=5';document.head.appendChild(s)})();
+
+/* посилання на ще не опубліковані історії: поки сторінка віддає 404, лишаємо текст без посилання */
+(function(){
+if(!/^\/posts\//.test(location.pathname))return;
+function run(){
+var seen={};
+[].forEach.call(document.querySelectorAll('.post-page__content a[href*="/posts/"]'),function(a){
+if(a.origin!==location.origin||a.pathname===location.pathname)return;
+(seen[a.pathname]=seen[a.pathname]||[]).push(a)});
+Object.keys(seen).slice(0,20).forEach(function(p){
+fetch(p,{method:'HEAD'}).then(function(r){
+if(r.status!==404)return;
+seen[p].forEach(function(a){
+var li=a.closest('li');
+if(li&&li.textContent.trim()===a.textContent.trim()){li.style.display='none';return}
+a.replaceWith.apply(a,[].slice.call(a.childNodes))})}).catch(function(){})})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
