@@ -1,14 +1,18 @@
 /* storriss.com: історії з архіву на головній, кожні 20 хвилин інші.
    Міняються і великі верхні картки, і стрічка під ними. */
 (function () {
-  if (location.pathname !== '/' || /[?&]page=/.test(location.search)) return;
+  var BASE = location.pathname;
+  var HOME = BASE === '/';
+  if (!(HOME || /^\/categories\/(istoriyi|zhittyevi-istoriyi-gazeta-zhittya|gazeta-zhittya-istoriyi|gazeta-zhittyevi-istoriyi|gazeta-najkrashi-zhinochi-istoriyi)\/?$/.test(BASE))) return;
+  if (/[?&]page=/.test(location.search) || window.__stArkhiv) return;
+  window.__stArkhiv = 1;
 
   var KEEP = 0;
   var hour = Math.floor(Date.now() / 1200000); // відрізок 20 хвилин
-  var KEY = 'stx-arkhiv4';
+  var KEY = 'stx-mix5:' + BASE;
 
   function load(page) {
-    return fetch('/?page=' + page, { credentials: 'omit' })
+    return fetch(BASE + '?page=' + page, { credentials: 'omit' })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (h) { return new DOMParser().parseFromString(h, 'text/html'); });
   }
@@ -66,38 +70,47 @@
       var n = parseInt(a.textContent, 10);
       if (n > last) last = n;
     });
-    if (last < 6) return;
+    if (last < 3) return;
 
-    // Кожна історія архіву має номер: 0 — найстаріша. Кожні 20 хвилин береться
-    // наступний відрізок номерів, тож повторів немає, доки не пройдено весь архів.
-    var PER = 6;
-    load(last).then(function (tail) {
-      var total = (last - 2) * PER + tail.querySelectorAll('.post_lis .post_2').length;
-      var need = tops.length + slots.length;
-      var step = need + 4; // запас на рецепти, які пропускаємо
-      if (total < step) return;
-      var want = [], pages = [];
-      for (var j = 0; j < step; j++) {
-        var num = (hour * step + j) % total;
-        var pos = total - 1 - num;
-        var pg = 2 + Math.floor(pos / PER);
-        want.push({ p: pg, i: pos % PER });
-        if (pages.indexOf(pg) < 0) pages.push(pg);
-      }
-      return Promise.all(pages.map(load)).then(function (docs) {
-        var chosen = [];
-        want.forEach(function (w) {
-          if (chosen.length >= need) return;
-          var it = docs[pages.indexOf(w.p)].querySelectorAll('.post_lis .post_2')[w.i];
-          var t = it && it.querySelector('.post_2__title');
-          if (!t || !it.querySelector('img') || /^\s*рецепт/i.test(t.textContent)) return;
+    // Змішування: кожні 20 хвилин беруться кілька сторінок з різних років архіву.
+    // Крок P взаємно простий з кількістю сторінок, тому всі вони проходяться по черзі без повторів.
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    var total = last - 1; // сторінки 2..last
+    var need = tops.length + slots.length;
+    var per = items.length || 6;
+    var count = Math.min(total, Math.max(3, Math.ceil(need / Math.min(per, 6)) + 1));
+    var P = 37;
+    while (gcd(P, total) !== 1) P += 2;
+    var pages = [];
+    for (var j = 0; j < count; j++) pages.push(2 + ((hour * count + j) % total) * P % total);
+
+    // поки йде заміна, не показуємо стару стрічку (не довше 4 секунд)
+    var hidden = [list].concat(tops);
+    function reveal() { hidden.forEach(function (e) { e.style.opacity = ''; }); }
+    hidden.forEach(function (e) { e.style.opacity = '0'; });
+    setTimeout(reveal, 4000);
+
+    Promise.all(pages.map(load)).then(function (docs) {
+      var groups = docs.map(function (d) { return [].slice.call(d.querySelectorAll('.post_lis .post_2')); });
+      var chosen = [], seen = {};
+      for (var i = 0; i < 40 && chosen.length < need; i++) {
+        groups.forEach(function (g) {
+          var it = g[i];
+          if (!it || chosen.length >= need) return;
+          var t = it.querySelector('.post_2__title'), img = it.querySelector('img');
+          if (!t || !img || /icon-view|\.svg/.test(img.getAttribute('src') || '')) return;
+          var name = t.textContent.trim().toUpperCase();
+          if (seen[name] || /^РЕЦЕПТ/.test(name)) return;
+          seen[name] = 1;
           chosen.push(it.outerHTML);
         });
-        if (!chosen.length) return;
+      }
+      if (chosen.length) {
         try { localStorage.setItem(KEY, JSON.stringify({ hour: hour, html: chosen })); } catch (e) {}
         show(chosen);
-      });
-    }).catch(function () {});
+      }
+      reveal();
+    }).catch(reveal);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
