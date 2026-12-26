@@ -629,3 +629,32 @@ if(at)at.parentNode.insertBefore(nav,at)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});else setTimeout(run,0);
 window.addEventListener('load',run);
 })();
+
+/* storriss.com: інтерактивний блок «Передплата газет» у правій колонці */
+(function(){
+var G={'zhyttia':['zhyttia',90189,'Життя','08270','#14a44d'],'zhyttievi-istorii':['zhyttievi',89775,'Життєві історії','06694','#e6007e'],'zhyttia-istorii':['zhyttia-istorii',89588,'Життя. Історії','49690','#3aaa35'],'duzhe-smachno':['smachno',92381,'Дуже смачно','99715','#d8232a']};
+var css='.st-gzr>div{font-size:16px!important;line-height:1.5!important}.st-gzr>div:first-child{font-size:25px!important;line-height:1.2!important}.st-gzr>div:nth-child(3) *{font-size:16.5px!important;line-height:1.45!important}.st-gzr>a{display:block;font-size:17px!important;padding:14px 10px!important;text-align:center}'
++'.gz{margin:12px 0;font-family:Montserrat,Arial,sans-serif}.gz-c{border:1.5px solid #e5e5e5;border-radius:14px;margin:0 0 10px;background:#fff;overflow:hidden;transition:border-color .3s,box-shadow .3s,transform .2s}.gz-c:hover{transform:translateY(-2px)}.gz-c.on{border-color:var(--k);box-shadow:0 10px 22px #0002}'
++'.gz-h{display:block;width:100%;background:none;border:0;padding:14px 12px 12px;cursor:pointer;text-align:center;color:#111}.gz-h img{display:block;margin:0 auto 8px;width:100%;max-width:200px;height:auto}.gz-n{display:block;font:700 19px/1.25 Lora,Georgia,serif}.gz-i{display:block;margin-top:4px;font-size:16px;color:#555}.gz-i b{font-size:19px;color:#c8312b;letter-spacing:1px}'
++'.gz-h:after{content:"";display:block;width:9px;height:9px;margin:8px auto 0;border-right:2.5px solid var(--k);border-bottom:2.5px solid var(--k);transform:rotate(45deg);transition:transform .3s}.gz-c.on .gz-h:after{transform:rotate(225deg)}'
++'.gz-b{max-height:0;opacity:0;visibility:hidden;text-align:center;transition:max-height .45s,opacity .45s,visibility .45s}.gz-c.on .gz-b{max-height:320px;opacity:1;visibility:visible}.gz-b img{display:block;margin:0 auto 6px;width:170px;height:170px}.gz-b small{display:block;font-size:13.5px;color:#666;margin-bottom:10px}.gz-b a{display:block;margin:0 12px 14px;padding:13px 8px;border-radius:30px;background:var(--k);color:#fff!important;font-weight:700;font-size:15px;text-decoration:none!important}'
++'@media(prefers-reduced-motion:reduce){.gz-c,.gz-b,.gz-h:after{transition:none}}';
+function make(table){
+var imgs=[].slice.call(table.querySelectorAll('img[src*="logo-gazeta-"]'));
+var items=imgs.map(function(i){var k=(i.getAttribute('src').match(/logo-gazeta-([a-z-]+)\.png/)||[])[1];return G[k]&&{g:G[k],logo:i.getAttribute('src')}}).filter(Boolean);
+if(items.length!==4)return;
+if(!document.getElementById('st-gz-css')){var c=document.createElement('style');c.id='st-gz-css';c.textContent=css;document.head.appendChild(c)}
+var box=document.createElement('div');box.className='gz';
+items.forEach(function(x){var g=x.g,d=document.createElement('div');d.className='gz-c';d.style.setProperty('--k',g[4]);
+d.innerHTML='<button type="button" class="gz-h" aria-expanded="false"><img alt="Газета «'+g[2]+'»"><span class="gz-n">«'+g[2]+'»</span><span class="gz-i">Індекс <b>'+g[3]+'</b></span></button><div class="gz-b"><img src="https://balabony.com/promo/qr/'+g[0]+'.png" alt="QR: передплата «'+g[2]+'»" loading="lazy"><small>Наведіть камеру телефона на код</small><a target="_blank" rel="noopener" href="https://peredplata.ukrposhta.ua/index.php?route=product/product&product_id='+g[1]+'">Передплатити онлайн</a></div>';
+d.querySelector('.gz-h img').src=x.logo;box.appendChild(d)});
+var root=table.parentElement;root.classList.add('st-gzr');root.replaceChild(box,table);
+var cards=[].slice.call(box.children),n=0,hold=false,touched=false;
+function open(i){n=i;cards.forEach(function(d,j){d.classList.toggle('on',j===i);d.firstChild.setAttribute('aria-expanded',j===i)})}
+cards.forEach(function(d,i){d.firstChild.onclick=function(){touched=true;open(i)}});
+box.onmouseenter=function(){hold=true};box.onmouseleave=function(){hold=false};
+open(0);
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(!hold&&!touched)open((n+1)%cards.length)},6000)}
+function run(){[].forEach.call(document.querySelectorAll('.sidebar-banner-i table'),function(t){if(t.querySelector('img[src*="logo-gazeta-"]'))make(t)})}
+if(document.readyState==='complete')setTimeout(run,300);else window.addEventListener('load',function(){setTimeout(run,300)});
+})();
