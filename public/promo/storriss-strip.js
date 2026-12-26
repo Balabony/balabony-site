@@ -552,3 +552,18 @@ if(first&&(first.tagName==='IMG'||first.querySelector('img'))&&first.textContent
 else box.insertBefore(h,first)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,300)});else setTimeout(run,300);
 })();
+
+/* прибираємо застарілий рядок про «20 ексклюзивних історій» в історіях */
+(function(){
+if(!/^\/posts\//.test(location.pathname))return;
+var R=/20\s+(?:(?:нових|авторських)\s+){0,2}ексклюзивних\s+історій/i;
+function run(){
+[].forEach.call(document.querySelectorAll('.post-page__content'),function(box){
+[].forEach.call(box.querySelectorAll('p,h2,h3,h4,h5,h6,div'),function(e){
+var t=e.textContent.replace(/\s+/g,' ').trim();
+if(t.length<120&&R.test(t)&&!e.querySelector('img,iframe,video,audio,input'))e.style.setProperty('display','none','important')});
+var w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var x=n.nodeValue.replace(/\s+/g,' ').trim();if(x.length<120&&R.test(x))n.nodeValue=''}})}
+function go(){setTimeout(run,400);setTimeout(run,2000)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
