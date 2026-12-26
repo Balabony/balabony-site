@@ -526,3 +526,16 @@ if(!m){m=document.createElement('meta');m.name='description';document.head.appen
 m.setAttribute('content',t)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+/* підзаголовок під фото історії: виділяємо кольором */
+(function(){
+if(!/^\/posts\//.test(location.pathname))return;
+function run(){
+var p=[].filter.call(document.querySelectorAll('.post-page__content p'),function(e){var t=e.textContent.trim();return t.length<200&&/з газети/i.test(t)&&/українською\.?$/i.test(t)})[0];
+if(!p)return;
+var s={'display':'block','margin':'6px 0 18px','padding':'12px 16px','background':'#eef7f0','border-left':'5px solid #e2b04a','border-radius':'0 12px 12px 0','color':'#0c6b35','font-family':'Lora,Georgia,serif','font-size':'19px','font-weight':'700','line-height':'1.45','text-align':'left'};
+[p].concat([].slice.call(p.querySelectorAll('*'))).forEach(function(e){
+if(e===p)Object.keys(s).forEach(function(k){e.style.setProperty(k,s[k],'important')});
+else['color','font-family','font-size','font-weight','line-height'].forEach(function(k){e.style.setProperty(k,'inherit','important')})})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,300)});else setTimeout(run,300);
+})();
