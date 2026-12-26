@@ -600,3 +600,32 @@ d.innerHTML='<a href="'+L+'sidebar">'+lights+'<span class="k-h">Календар
 side.insertBefore(d,side.firstChild)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+/* storriss.com: стрічка на банерах календаря та перелінковка на сторінках рубрик */
+(function(){
+var css='.st-rib{display:inline-block;padding:7px 22px;background:linear-gradient(#e8453c,#b3161c);color:#fff;font:700 13px/1.3 Montserrat,Arial,sans-serif;letter-spacing:.3px;text-align:center;white-space:nowrap;text-shadow:0 1px 2px #0006;border-top:1px solid #ffb3a8;border-bottom:1px solid #7c0d12;-webkit-clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,10px 50%);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,10px 50%)}'
++'#st-kal-s .st-rib{font-size:11.5px;padding:6px 16px}'
++'.stx-sb>.st-rib{position:absolute;top:26px;right:22px;z-index:4;pointer-events:none}'
++'.sbx-s>.st-rib{position:absolute!important;top:30px;left:50%;transform:translateX(-50%);z-index:3!important;font-size:11px;padding:4px 16px}'
++'@media(max-width:600px){.stx-sb>.st-rib{top:22px;right:10px;font-size:11px;padding:5px 14px}}'
++'.st-cl{margin:28px auto;clear:both;font-family:Montserrat,Arial,sans-serif}.st-cl b{display:block;font:700 22px Lora,Georgia,serif;margin:0 0 14px;border-top:3px solid #0bb14e;padding-top:14px}.st-cl a{display:inline-block;margin:0 8px 10px 0;padding:9px 18px;border:1.5px solid #0bb14e;border-radius:30px;color:#0a7a38;font-weight:600;font-size:14px;text-decoration:none}.st-cl a:hover{background:#0bb14e;color:#fff}';
+var C='/categories/',P='/pages/';
+var story=[[C+'istoriyi','Усі історії'],[C+'zhittyevi-istoriyi-gazeta-zhittya','Газета «Життя»'],[C+'gazeta-zhittya-istoriyi','Життя. Історії'],[C+'gazeta-zhittyevi-istoriyi','Життєві історії'],[C+'gazeta-najkrashi-zhinochi-istoriyi','Найкращі жіночі історії'],[C+'seriali','Серіали'],[C+'doli','Історії кохання'],[P+'spovid','Сповідь'],[P+'citati','Цитати'],[P+'tvorchi-konkursi','Конкурси'],[P+'peredplata-na-vidannya','Передплата']];
+var food=[[C+'duzhe-smachno','Дуже смачно'],[C+'pershi-stravi','Перші страви'],[C+'drugi-stravi','Другі страви'],[C+'recepti-salativ','Рецепти салатів'],[C+'kulinarni-recepti','Кулінарні рецепти'],[C+'smakoliki','Смаколики'],[P+'tvorchi-konkursi','Конкурси'],[P+'peredplata-na-vidannya','Передплата']];
+function ribbon(host,first){if(!host||host.querySelector('.st-rib'))return;var s=document.createElement('span');s.className='st-rib';s.textContent='Підтримайте журналістів!';if(first)host.insertBefore(s,first===true?host.firstChild:first);else host.appendChild(s)}
+function run(){
+if(!document.getElementById('st-rib-css')){var c=document.createElement('style');c.id='st-rib-css';c.textContent=css;document.head.appendChild(c)}
+ribbon(document.querySelector('#st-kal .k-t'),true);
+ribbon(document.querySelector('#st-kal-s a'),document.querySelector('#st-kal-s .k-h'));
+[].forEach.call(document.querySelectorAll('a.stx-cv'),function(a){ribbon(a.parentNode)});
+[].forEach.call(document.querySelectorAll('a.sbx-s[href*="/kalendar"]'),function(a){ribbon(a)});
+var p=location.pathname.replace(/\/$/,'');
+if(p.indexOf(C)!==0||document.querySelector('.st-cl'))return;
+var list=food.some(function(x){return x[0]===p})?food:story;
+var nav=document.createElement('nav');nav.className='container st-cl';nav.innerHTML='<b>Також на Storriss</b>';
+list.forEach(function(x){if(x[0]===p)return;var a=document.createElement('a');a.href=x[0];a.textContent=x[1];nav.appendChild(a)});
+var at=document.getElementById('st-kal')||document.querySelector('footer.footer')||document.querySelector('footer');
+if(at)at.parentNode.insertBefore(nav,at)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});else setTimeout(run,0);
+window.addEventListener('load',run);
+})();
